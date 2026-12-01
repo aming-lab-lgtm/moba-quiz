@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F5F1E9" />
+<title>办公室生存图鉴 · 你是哪一号人物？</title>
+<meta name="description" content="28 道办公室情境题，测出你是 33 号人物中的哪一号，结果可保存为图片分享。仅供娱乐与自我观察。" />
+<meta property="og:title" content="办公室生存图鉴 · 你是哪一号人物？" />
+<meta property="og:description" content="有人靠能力，有人靠情商，有人靠精准摸鱼。你是哪一号？" />
+<style>
+/* =========================================================
+   设计令牌
+   ========================================================= */
+:root{
+  --paper:#F5F1E9;
+  --paper-2:#EFEAE0;
+  --card:#FFFDF8;
+  --ink:#233240;
+  --ink-2:#46586A;
+  --ink-3:#7E8D98;
+  --clay:#B06A47;
+  --clay-2:#8D5134;
+  --clay-tint:#FBEFE5;
+  --sage:#6A8A82;
+  --sage-tint:#EDF3F1;
+  --amber:#C08A4C;
+  --line:#E2DACD;
+  --line-2:#CFC4B2;
+
+  --f-serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --f-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+
+  --r-xl:22px; --r-l:16px; --r-m:12px; --r-s:9px;
+  --sh-1:0 1px 2px rgba(35,50,64,.04), 0 6px 18px -14px rgba(35,50,64,.35);
+  --sh-2:0 1px 2px rgba(35,50,64,.04), 0 22px 48px -32px rgba(35,50,64,.55);
+  --ease:cubic-bezier(.22,.72,.28,1);
+  --dur:.42s;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--f-sans);font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;min-height:100vh;
+}
+/* 纸张质感：极淡网点 + 顶部柔光 */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(35,50,64,.055) .6px,transparent .7px);
+  background-size:5px 5px;opacity:.5;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(130% 70% at 50% 0%, rgba(255,255,255,.65) 0%, transparent 58%);
+}
+img,svg{display:block;max-width:100%}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* 统一容器 */
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 20px}
+@media (max-width:380px){.wrap{padding:0 15px}}
+
+/* 小标签 */
+.eyebrow{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--sage);font-weight:600;
+}
+
+/* =========================================================
+   屏幕切换（关键修复：非激活屏一律不占位）
+   ========================================================= */
+.screen{display:none}
+.screen.is-active,.screen.is-leaving{display:block}
+.quiz.is-active,.quiz.is-leaving{display:flex;flex-direction:column}
+
+.screen.is-active{animation:screenIn var(--dur) var(--ease) both}
+.screen.is-leaving{
+  animation:screenOut .16s ease both;pointer-events:none;
+}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+@keyframes screenOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-7px)}}
+
+/* =========================================================
+   首页
+   ========================================================= */
+.cover{padding:38px 0 10px}
+.badge-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.stamp{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--line-2);border-radius:999px;
+  padding:5px 13px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;
+  color:var(--ink-3);background:rgba(255,253,248,.7);
+}
+.stamp b{color:var(--clay);font-weight:700;letter-spacing:0}
+
+.cover-card{
+  position:relative;overflow:hidden;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r-xl);
+  box-shadow:var(--sh-2);
+  padding:34px 32px 28px;
+}
+.cover-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(180deg,var(--clay),var(--amber) 55%,var(--sage));
+}
+.cover-card::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;
+  border:1px solid var(--line-2);opacity:.5;
+}
+@media (max-width:420px){.cover-card{padding:28px 22px 24px}}
+
+.cover-kicker{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--clay);margin:0 0 16px;
+}
+.cover h1{
+  font-family:var(--f-serif);font-weight:700;
+  font-size:clamp(29px,7.2vw,44px);line-height:1.25;letter-spacing:.02em;
+  margin:0 0 8px;text-wrap:balance;
+}
+.cover h1 .h1-main{display:block}
+.cover h1 .h1-sub{
+  display:block;font-size:.66em;line-height:1.35;color:var(--ink-2);
+  margin-top:.16em;letter-spacing:.03em;
+}
+.cover h1 em{
+  font-style:normal;color:var(--clay);position:relative;
+  display:inline-block;
+}
+.cover h1 em::after{
+  content:"";position:absolute;left:-1px;right:-1px;bottom:.02em;height:.3em;
+  background:rgba(192,138,76,.26);z-index:-1;border-radius:2px;
+}
+.cover .lede{
+  font-size:15.5px;line-height:1.85;color:var(--ink-2);
+  margin:16px 0 22px;max-width:32em;text-wrap:pretty;
+}
+.meta-list{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 24px;padding:0;list-style:none}
+.meta-list li{
+  font-size:12px;color:var(--ink-2);background:var(--sage-tint);
+  border:1px solid rgba(106,138,130,.22);border-radius:999px;padding:3px 11px;
+}
+
+/* 按钮体系 */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;cursor:pointer;
+  padding:14px 28px;font-size:15.5px;font-weight:600;letter-spacing:.02em;
+  background:var(--clay);color:#FFF9F3;
+  box-shadow:0 10px 22px -14px rgba(176,106,71,.95), inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .18s var(--ease), background .18s, box-shadow .18s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{background:var(--clay-2);transform:translateY(-1px);box-shadow:0 14px 26px -16px rgba(141,81,52,.95)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid rgba(106,138,130,.55);outline-offset:3px}
+.btn--block{width:100%}
+.btn--ghost{
+  background:transparent;color:var(--ink);border:1px solid var(--line-2);box-shadow:none;
+}
+.btn--ghost:hover{background:rgba(226,218,205,.5);color:var(--ink);transform:none;box-shadow:none}
+.btn--sm{padding:10px 18px;font-size:14px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.link-btn[disabled]{opacity:.4;cursor:not-allowed}
+
+/* 图鉴目录 */
+.catalog{margin-top:32px}
+.catalog-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.catalog-head h2{
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);margin:0;font-weight:600;
+}
+.catalog-head .line{flex:1;height:1px;background:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-size:12.5px;color:var(--ink-2);border:1px solid var(--line);
+  background:rgba(255,253,248,.72);border-radius:7px;padding:3px 9px;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.chip:hover{color:var(--clay);border-color:rgba(176,106,71,.36);background:#fff}
+
+/* =========================================================
+   答题页
+   ========================================================= */
+.quiz{padding:0 0 40px}
+.quiz-head{
+  position:sticky;top:0;z-index:6;
+  padding:14px 0 14px;margin-bottom:4px;
+  background:linear-gradient(180deg,var(--paper) 76%,rgba(245,241,233,0));
+  backdrop-filter:blur(4px);
+}
+.prog__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px}
+.prog__count{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;color:var(--ink-3)}
+.prog__count b{
+  font-family:var(--f-sans);font-size:19px;font-weight:700;color:var(--clay);
+  letter-spacing:0;margin:0 3px;
+}
+.prog__pct{
+  font-family:var(--f-mono);font-size:11.5px;color:var(--sage);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;
+}
+.prog__track{
+  position:relative;height:7px;border-radius:99px;
+  background:rgba(35,50,64,.075);overflow:hidden;
+}
+.prog__fill{
+  height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--sage),var(--amber) 62%,var(--clay));
+  transition:width .55s var(--ease);
+  position:relative;
+}
+.prog__fill::after{
+  content:"";position:absolute;right:0;top:0;bottom:0;width:24px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));
+}
+.prog__ticks{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(to right, rgba(245,241,233,.95) 0 .8px, transparent .8px calc(100% / var(--total,28)));
+}
+
+.q-body{flex:1;padding:26px 0 0;will-change:transform,opacity}
+.q-body.anim{animation:qIn .4s var(--ease) both}
+@keyframes qIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.q-scene{
+  display:flex;align-items:center;gap:9px;
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--sage);margin:0 0 13px;
+}
+.q-scene::after{content:"";flex:1;height:1px;background:var(--line);max-width:120px}
+.q-title{
+  font-family:var(--f-serif);font-weight:700;
+  font-size:clamp(20px,4.5vw,27px);line-height:1.52;letter-spacing:.01em;
+  margin:0 0 24px;text-wrap:pretty;
+}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opts li{animation:optIn .42s var(--ease) both}
+@keyframes optIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.opt{
+  position:relative;display:flex;align-items:flex-start;gap:13px;width:100%;
+  text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-m);padding:15px 16px;cursor:pointer;color:var(--ink);
+  box-shadow:var(--sh-1);
+  transition:border-color .2s, transform .2s var(--ease), box-shadow .2s, background .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.opt::before{
+  content:"";position:absolute;left:0;top:50%;width:3px;height:0;border-radius:0 3px 3px 0;
+  background:var(--clay);transform:translateY(-50%);transition:height .25s var(--ease);
+}
+@media (hover:hover){.opt:hover{border-color:var(--line-2);transform:translateY(-1.5px);box-shadow:0 10px 22px -16px rgba(35,50,64,.6)}}
+.opt:focus-visible{outline:3px solid rgba(106,138,130,.5);outline-offset:2px}
+.opt__key{
+  flex:0 0 25px;height:25px;border-radius:50%;
+  display:grid;place-items:center;
+  font-family:var(--f-mono);font-size:11.5px;font-weight:700;
+  color:var(--sage);border:1px solid rgba(106,138,130,.38);background:var(--sage-tint);
+  transition:all .2s var(--ease);margin-top:1px;
+}
+.opt__text{font-size:15px;line-height:1.66;flex:1;color:var(--ink)}
+.opt.is-picked{border-color:var(--clay);background:var(--clay-tint);box-shadow:0 0 0 1px rgba(176,106,71,.3), 0 12px 24px -20px rgba(176,106,71,.9)}
+.opt.is-picked::before{height:62%}
+.opt.is-picked .opt__key{background:var(--clay);border-color:var(--clay);color:#FFF9F3}
+
+.quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:22px}
+.ghost-link{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 4px;cursor:pointer;
+  font-size:13px;color:var(--ink-3);border-radius:6px;transition:color .18s;
+}
+.ghost-link:hover{color:var(--clay)}
+.ghost-link:focus-visible{outline:2px solid rgba(106,138,130,.55);outline-offset:3px}
+.ghost-link[disabled]{opacity:.3;cursor:not-allowed}
+.hint{font-family:var(--f-mono);font-size:11px;color:var(--ink-3);letter-spacing:.04em}
+
+/* =========================================================
+   结果页 · 可截图的主卡
+   ========================================================= */
+.result{padding:20px 0 40px}
+
+.sharecard{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#FFFDF8 0%,#FCF8F1 100%);
+  border:1px solid var(--line);
+  border-radius:var(--r-xl);
+  box-shadow:var(--sh-2);
+  padding:26px 24px 22px;
+}
+.sharecard::before{
+  content:"";position:absolute;inset:8px;border:1px solid rgba(207,196,178,.5);
+  border-radius:calc(var(--r-xl) - 8px);pointer-events:none;
+}
+.sharecard::after{
+  content:"";position:absolute;left:50%;top:-120px;width:340px;height:240px;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(192,138,76,.16),transparent);
+  pointer-events:none;
+}
+@media (max-width:420px){.sharecard{padding:22px 18px 18px}}
+
+.sc-top{
+  position:relative;display:flex;align-items:flex-start;justify-content:space-between;
+  gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);
+}
+.sc-brand{
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);line-height:1.7;
+}
+.sc-brand b{color:var(--ink);font-weight:600;letter-spacing:.14em}
+.sc-no{
+  text-align:right;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;
+  color:var(--ink-3);line-height:1.7;
+}
+.sc-no b{display:block;font-family:var(--f-serif);font-size:17px;letter-spacing:0;color:var(--clay)}
+
+.sc-main{position:relative;padding:22px 0 8px;text-align:center}
+.sc-icon{
+  width:60px;height:60px;margin:0 auto 14px;border-radius:50%;
+  display:grid;place-items:center;font-size:27px;line-height:1;
+  background:radial-gradient(circle at 32% 28%, #FFF6EA, var(--clay-tint));
+  border:1px solid rgba(176,106,71,.28);
+  box-shadow:0 8px 18px -14px rgba(176,106,71,.9);
+}
+.rname{
+  font-family:var(--f-serif);font-weight:700;
+  font-size:clamp(38px,9.6vw,56px);line-height:1.14;letter-spacing:.05em;
+  margin:0 0 12px;color:var(--ink);
+}
+.sc-rule{
+  width:40px;height:3px;border-radius:99px;margin:0 auto 14px;
+  background:linear-gradient(90deg,var(--clay),var(--amber));
+}
+.verdict{
+  font-size:14.5px;line-height:1.95;color:var(--ink-2);
+  margin:0 auto 16px;max-width:23em;text-wrap:pretty;
+}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.tag{
+  font-size:11.5px;letter-spacing:.04em;padding:3px 11px;border-radius:999px;
+  color:var(--clay-2);background:rgba(251,239,229,.9);
+  border:1px solid rgba(176,106,71,.3);
+}
+
+/* 雷达 + 维度条（独立区块，不再挤在海报里） */
+.sc-viz{position:relative;display:grid;gap:18px;padding:4px 0 0}
+@media (min-width:700px){
+  .sc-viz{grid-template-columns:232px 1fr;align-items:center;gap:24px}
+}
+.radar-wrap{display:grid;place-items:center}
+#r-radar{width:min(240px,64vw);height:auto}
+
+.dims{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.dim__top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.dim__name{font-size:12.5px;color:var(--ink-2);letter-spacing:.01em}
+.dim__name i{
+  font-family:var(--f-mono);font-size:9.5px;color:var(--sage);font-style:normal;
+  margin-right:6px;letter-spacing:.1em;
+}
+.dim__val{font-family:var(--f-mono);font-size:11.5px;color:var(--ink);font-weight:600}
+.dim__bar{height:6px;border-radius:99px;background:rgba(35,50,64,.07);overflow:hidden}
+.dim__fill{
+  height:100%;border-radius:99px;transform-origin:left center;
+  animation:growBar .8s var(--ease) both;
+}
+@keyframes growBar{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
+.dim:nth-child(odd) .dim__fill{background:linear-gradient(90deg,#A9C0B9,var(--sage))}
+.dim:nth-child(even) .dim__fill{background:linear-gradient(90deg,#E2B78C,var(--clay))}
+
+.sc-foot{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;border-top:1px solid var(--line);padding-top:13px;
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.sc-foot b{color:var(--clay);letter-spacing:.1em;font-weight:600}
+
+/* 隐藏副属性 */
+.side-note{
+  margin:12px 0 0;padding:11px 14px;
+  font-size:12.5px;line-height:1.75;color:var(--ink-2);
+  background:rgba(237,243,241,.7);border:1px dashed rgba(106,138,130,.42);
+  border-radius:var(--r-m);
+}
+.side-note b{color:var(--sage);font-weight:600;letter-spacing:.04em}
+.side-note[hidden]{display:none}
+
+/* 分析区块 */
+.block{margin-top:22px}
+.block__head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.block__head .idx{
+  font-family:var(--f-mono);font-size:9.5px;color:var(--sage);letter-spacing:.18em;
+}
+.block__head h2{
+  font-family:var(--f-serif);font-size:17.5px;margin:0;font-weight:700;letter-spacing:.02em;
+}
+.block__head .line{flex:1;height:1px;background:var(--line)}
+
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);
+  padding:18px 18px;box-shadow:var(--sh-1);
+}
+.cols{display:grid;gap:12px}
+@media (min-width:660px){.cols--2{grid-template-columns:1fr 1fr}}
+.mini{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);
+  padding:16px 17px;box-shadow:var(--sh-1);
+}
+.mini h3{
+  margin:0 0 10px;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--sage);font-weight:600;
+}
+.mini--down{background:#FFFBF3;border-color:#E9DBC4}
+.mini--down h3{color:var(--amber)}
+.tick{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tick li{position:relative;padding-left:20px;font-size:13.5px;line-height:1.72;color:var(--ink-2)}
+.tick li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1.5px;background:var(--sage)}
+.mini--down .tick li::before{background:var(--amber)}
+.tick b{color:var(--ink);font-weight:600}
+
+.quote{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-left:3px solid var(--sage);border-radius:var(--r-l);
+  padding:18px 20px;box-shadow:var(--sh-1);margin-top:22px;
+}
+.quote::before{
+  content:"同事眼中的你";position:absolute;top:-8px;left:16px;
+  background:var(--paper);padding:0 8px;
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.18em;color:var(--sage);
+}
+.quote p{margin:0;font-family:var(--f-serif);font-size:15px;line-height:1.95;color:var(--ink-2);text-wrap:pretty}
+
+.six{display:grid;gap:10px}
+@media (min-width:660px){.six{grid-template-columns:1fr 1fr}}
+.six-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);
+  padding:15px 16px;box-shadow:var(--sh-1);
+}
+.six-item dt{
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--clay);margin-bottom:6px;
+}
+.six-item dd{margin:0;font-size:13.5px;line-height:1.78;color:var(--ink-2);text-wrap:pretty}
+
+.manual{counter-reset:m;display:grid;gap:10px}
+.manual-item{
+  counter-increment:m;position:relative;padding:15px 16px 15px 52px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);
+  box-shadow:var(--sh-1);
+}
+.manual-item::before{
+  content:counter(m,decimal-leading-zero);position:absolute;left:15px;top:15px;
+  width:25px;height:25px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--f-mono);font-size:10.5px;font-weight:700;
+  color:#FFF9F3;background:var(--clay);
+}
+.manual-item h4{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--ink)}
+.manual-item p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.76}
+
+/* 动作区 */
+.actions{display:grid;gap:10px;margin-top:26px}
+@media (min-width:600px){.actions{grid-template-columns:1.35fr 1fr;align-items:stretch}}
+.actions .btn{width:100%}
+.actions__more{
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  margin-top:14px;flex-wrap:wrap;
+}
+.link-btn{
+  font-size:13px;color:var(--ink-3);cursor:pointer;padding:6px 2px;
+  border-bottom:1px solid transparent;transition:color .18s,border-color .18s;
+}
+.link-btn:hover{color:var(--clay);border-color:rgba(176,106,71,.4)}
+.fineprint{
+  margin:18px 0 0;font-size:11.5px;line-height:1.85;color:var(--ink-3);text-align:center;
+}
+
+/* =========================================================
+   保存结果 · 预览层
+   ========================================================= */
+.sheet{
+  position:fixed;inset:0;z-index:80;display:none;
+  align-items:center;justify-content:center;padding:18px;
+  background:rgba(24,34,42,.62);backdrop-filter:blur(6px);
+}
+.sheet.is-on{display:flex;animation:fadeIn .22s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet__inner{
+  width:min(420px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px;
+  animation:sheetIn .3s var(--ease) both;
+}
+@keyframes sheetIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.sheet__frame{
+  overflow:auto;-webkit-overflow-scrolling:touch;border-radius:16px;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.7);background:#F5F1E9;
+}
+.sheet__frame img{width:100%;height:auto;display:block}
+.sheet__hint{margin:0;text-align:center;font-size:12px;color:rgba(255,255,255,.78);line-height:1.6}
+.sheet__btns{display:grid;grid-template-columns:1.3fr 1fr;gap:9px}
+.sheet__btns .btn--ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.sheet__btns .btn--ghost:hover{background:rgba(255,255,255,.2);color:#fff}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+  background:var(--ink);color:#F7F2E8;font-size:13px;
+  padding:10px 18px;border-radius:999px;box-shadow:var(--sh-2);
+  opacity:0;pointer-events:none;transition:opacity .24s,transform .24s;z-index:99;
+  max-width:88vw;text-align:center;
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* 页脚 */
+.site-foot{
+  position:relative;z-index:1;max-width:920px;margin:0 auto;
+  padding:26px 20px 38px;border-top:1px solid var(--line);
+  color:var(--ink-3);font-size:12px;line-height:1.9;
+}
+.site-foot p{margin:0 0 6px}
+.site-foot strong{color:var(--ink-2);font-weight:600}
+.site-foot .mono{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--line-2);margin-top:10px;
+}
+
+/* 结果区块入场 */
+.reveal{animation:riseIn .55s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ================= 首页 ================= -->
+  <section id="screen-intro" class="screen is-active" aria-labelledby="intro-title">
+    <div class="cover">
+      <div class="badge-row">
+        <span class="eyebrow">Office Survival Archive · V1.0</span>
+        <span class="stamp">收录 <b>33</b> 号人物</span>
+      </div>
+
+      <div class="cover-card">
+        <p class="cover-kicker">办公室生存图鉴 / 第 001 号档案</p>
+        <h1 id="intro-title">
+          <span class="h1-main">办公室生存图鉴</span>
+          <span class="h1-sub">你是哪<em>一号人物</em>？</span>
+        </h1>
+        <p class="lede">有人靠能力，有人靠情商，有人靠精准摸鱼。<br />在办公室这片生态里，你到底靠什么活下来？</p>
+
+        <ul class="meta-list">
+          <li>28 道情境题</li>
+          <li>约 4–6 分钟</li>
+          <li>结果可保存为图片</li>
+          <li>仅供娱乐与自我观察</li>
+        </ul>
+
+        <button class="btn btn--block" id="btn-start" type="button">
+          开始测试
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="hint" style="margin:11px 0 0;text-align:center">答案只在你的浏览器里计算，不上传、不收集任何个人信息</p>
+      </div>
+
+      <div class="catalog">
+        <div class="catalog-head"><h2>图鉴目录 · Specimen Index</h2><span class="line"></span></div>
+        <div class="chips" id="catalog"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 答题页 ================= -->
+  <section id="screen-quiz" class="screen quiz" aria-labelledby="q-title">
+    <div class="quiz-head">
+      <div class="prog__row">
+        <span class="prog__count">第<b id="q-num">1</b>/ 28 题</span>
+        <span class="prog__pct" id="q-pct">0%</span>
+      </div>
+      <div class="prog__track" role="progressbar" aria-valuemin="0" aria-valuemax="28" aria-valuenow="1" aria-label="答题进度" id="q-bar">
+        <div class="prog__fill" id="q-fill"></div>
+        <div class="prog__ticks" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="q-body" id="q-body">
+      <p class="q-scene" id="q-scene">SITUATION 01</p>
+      <h2 class="q-title" id="q-title" aria-live="polite"></h2>
+      <ul class="opts" id="q-opts" role="radiogroup" aria-labelledby="q-title"></ul>
+    </div>
+
+    <div class="quiz-foot">
+      <button class="ghost-link" id="btn-back" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H6M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        上一步
+      </button>
+      <span class="hint" id="q-tip">选择后自动进入下一题</span>
+    </div>
+  </section>
+
+  <!-- ================= 结果页 ================= -->
+  <section id="screen-result" class="screen result" aria-labelledby="r-name">
+
+    <article class="sharecard" id="sharecard">
+      <div class="sc-top">
+        <div class="sc-brand">办公室生存图鉴<br /><b>OFFICE SURVIVAL ARCHIVE</b></div>
+        <div class="sc-no">SPECIMEN<b id="r-no">No. 01</b><span id="r-total">/ 33</span></div>
+      </div>
+
+      <div class="sc-main">
+        <div class="sc-icon" id="r-icon" aria-hidden="true">🌾</div>
+        <h1 class="rname" id="r-name">墙头草</h1>
+        <div class="sc-rule" aria-hidden="true"></div>
+        <p class="verdict" id="r-verdict"></p>
+        <div class="tags" id="r-tags"></div>
+      </div>
+
+      <div class="sc-foot">
+        <span>与这份档案 <b id="r-match">88%</b> 重合</span>
+        <span>你是哪一号人物？</span>
+      </div>
+    </article>
+
+    <p class="side-note" id="r-side" hidden></p>
+
+    <div class="block reveal" style="--d:.04s">
+      <div class="block__head"><span class="idx">01</span><h2>你的职场属性</h2><span class="line"></span></div>
+      <div class="panel">
+        <div class="sc-viz">
+          <div class="radar-wrap">
+            <svg id="r-radar" viewBox="0 0 240 240" role="img" aria-label="八维度倾向雷达图"></svg>
+          </div>
+          <ul class="dims" id="r-dims"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="block reveal" style="--d:.05s">
+      <div class="block__head"><span class="idx">02</span><h2>强项与盲区</h2><span class="line"></span></div>
+      <div class="cols cols--2">
+        <div class="mini">
+          <h3>你在办公室的强项</h3>
+          <ul class="tick" id="r-strengths"></ul>
+        </div>
+        <div class="mini mini--down">
+          <h3>你可能踩的坑</h3>
+          <ul class="tick" id="r-risks"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="--d:.1s">
+      <div class="quote"><p id="r-colleague"></p></div>
+    </div>
+
+    <div class="block reveal" style="--d:.15s">
+      <div class="block__head"><span class="idx">03</span><h2>行为与协作分析</h2><span class="line"></span></div>
+      <dl class="six" id="r-six"></dl>
+    </div>
+
+    <div class="block reveal" style="--d:.2s">
+      <div class="block__head"><span class="idx">04</span><h2>你的生存说明书</h2><span class="line"></span></div>
+      <div class="manual" id="r-manual"></div>
+    </div>
+
+    <div class="actions reveal" style="--d:.24s">
+      <button class="btn" id="btn-save" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        保存结果
+      </button>
+      <button class="btn btn--ghost" id="btn-retest" type="button">重新测试</button>
+    </div>
+    <div class="actions__more reveal" style="--d:.28s">
+      <button class="link-btn" id="btn-home" type="button">回到首页</button>
+      <button class="link-btn" id="btn-copy" type="button">复制文字版</button>
+    </div>
+
+    <p class="fineprint">
+      结果是你在这 28 个情境中的相对倾向，不代表你在所有公司、所有阶段都如此。<br />
+      维度分数只呈现倾向强弱，不构成对任何人的能力评价。
+    </p>
+  </section>
+
+</div>
+
+<footer class="site-foot">
+  <p><strong>关于这个测试</strong>　《办公室生存图鉴：你是哪一号人物？》是一款娱乐型人格测试，不是职业能力测评，结果不用于招聘、绩效评价或任何真实员工分类。</p>
+  <p><strong>隐私</strong>　所有作答与计算都在你的浏览器本地完成，不采集姓名、手机号、邮箱，不向任何服务器发送答案，无第三方追踪。</p>
+  <p class="mono">Office Survival Archive · V1.0 · For fun &amp; self-observation only</p>
+</footer>
+
+<!-- 保存结果预览层 -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__inner">
+    <div class="sheet__frame"><img id="sheet-img" alt="我的办公室生存图鉴结果图" /></div>
+    <p class="sheet__hint" id="sheet-hint">长按图片可保存到相册</p>
+    <div class="sheet__btns">
+      <button class="btn" id="sheet-download" type="button">保存到本地</button>
+      <button class="btn btn--ghost" id="sheet-close" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   《办公室生存图鉴：你是哪一号人物？》—— 纯前端单页
+   数据驱动：题目 / 选项评分 / 维度 / 结果原型全部来自 DATA
+   ===================================================================== */
+const DATA = {"questions":[{"q":"刚进一个新团队，大家对一件事意见不一，你通常会？","opts":[{"t":"先听一圈，看看谁的判断更有依据。","s":{"A":1,"C":1}},{"t":"先确认目标和分工，避免最后责任不清。","s":{"B":1,"D":1}},{"t":"主动把大家的意见归纳一下，推动形成方案。","s":{"C":1,"E":1}},{"t":"先观察团队真正说了算的人是谁，再决定怎么参与。","s":{"A":1,"F":1}}]},{"q":"领导临时把一项不熟悉的任务交给你，你会？","opts":[{"t":"先接下来，边做边摸索。","s":{"D":1,"F":1}},{"t":"先问清交付标准、期限和责任边界。","s":{"B":1,"D":1}},{"t":"判断这是不是一个能展示能力的机会。","s":{"E":1,"G":1}},{"t":"先了解领导最在意什么，再决定投入多少精力。","s":{"A":1,"C":1}}]},{"q":"会议上你的方案被更资深的同事否定，你更可能？","opts":[{"t":"追问具体依据，能讨论就当场讨论。","s":{"E":1,"G":1}},{"t":"先不争，私下补充材料再沟通。","s":{"H":1,"B":1}},{"t":"顺着对方的意见调整，先让会议继续。","s":{"A":1,"C":1}},{"t":"记录分歧和决策结果，避免之后责任倒置。","s":{"B":1,"G":1}}]},{"q":"同事请你帮忙，但这件事明显不属于你的职责，你会？","opts":[{"t":"能帮一点是一点，关系以后还要相处。","s":{"C":1,"H":1}},{"t":"先确认自己的工作是否会受影响，再决定。","s":{"B":1,"D":1}},{"t":"帮忙可以，但会明确谁负责最终交付。","s":{"B":1,"E":1}},{"t":"看这件事是否能换来经验、资源或合作机会。","s":{"F":1,"A":1}}]},{"q":"部门里出现一场争执，你通常会？","opts":[{"t":"主动缓和气氛，让双方先冷静下来。","s":{"C":2}},{"t":"尽量不卷入，等事情自然过去。","s":{"H":1,"B":1}},{"t":"弄清楚争执背后的利益和真实诉求。","s":{"A":1,"F":1}},{"t":"提出规则或流程，避免同类问题再发生。","s":{"E":1,"D":1}}]},{"q":"你完成了一项重要工作，汇报时你会？","opts":[{"t":"主动说明成果、过程和自己的贡献。","s":{"G":2}},{"t":"把结果交上去，觉得成果自然会被看见。","s":{"D":1,"H":1}},{"t":"强调团队共同完成，不突出个人。","s":{"C":1,"H":1}},{"t":"保留过程记录，关键节点和责任贡献都写清楚。","s":{"B":1,"G":1}}]},{"q":"你发现同事在领导面前把团队成果说成自己的，你会？","opts":[{"t":"当场补充事实，说明具体分工。","s":{"G":1,"E":1}},{"t":"私下找对方沟通，先给彼此台阶。","s":{"C":1,"H":1}},{"t":"以后关键工作都留好记录，不再口头约定。","s":{"B":2}},{"t":"评估这是不是值得争的场合，再决定行动。","s":{"A":1,"F":1}}]},{"q":"临近下班，突然出现一个紧急任务，你会？","opts":[{"t":"先判断是否真紧急，再协调优先级。","s":{"B":1,"E":1}},{"t":"先做完再说，不想让别人失望。","s":{"D":1,"C":1}},{"t":"看看是否有人能分担，避免一个人扛。","s":{"C":1,"B":1}},{"t":"如果经常如此，会考虑这份工作是否值得继续。","s":{"F":1,"G":1}}]},{"q":"团队里有个消息还没正式公布，但大家都在私下讨论，你会？","opts":[{"t":"先核实信息，不急着传播。","s":{"H":1,"B":1}},{"t":"多听听不同人的说法，拼出完整情况。","s":{"A":1,"C":1}},{"t":"把消息告诉可能受影响的人，但会说明未证实。","s":{"C":1,"G":1}},{"t":"不参与闲聊，等正式通知。","s":{"D":1,"H":1}}]},{"q":"领导问你对一个新制度的看法，你会？","opts":[{"t":"直接说出问题和改进建议。","s":{"G":1,"E":1}},{"t":"先理解领导推行制度的目的，再提意见。","s":{"A":1,"C":1}},{"t":"只谈自己负责部分的实际影响。","s":{"B":1,"D":1}},{"t":"暂时不表态，先观察执行效果。","s":{"H":1,"A":1}}]},{"q":"同事在工作群里发了一句容易引起误会的话，你会？","opts":[{"t":"马上解释清楚，避免误会扩大。","s":{"C":1,"G":1}},{"t":"私聊对方提醒，不在群里把事情闹大。","s":{"C":1,"H":1}},{"t":"只回复与工作有关的事实。","s":{"B":1,"D":1}},{"t":"先看看其他人如何反应，再决定是否回应。","s":{"A":1,"H":1}}]},{"q":"你最不喜欢哪种工作状态？","opts":[{"t":"每天重复同样的事，看不到成长。","s":{"F":1,"E":1}},{"t":"职责模糊，出了问题却要承担责任。","s":{"B":2}},{"t":"团队气氛紧张，沟通处处碰壁。","s":{"C":1,"H":1}},{"t":"计划总变、标准不清，无法稳定交付。","s":{"D":1,"H":1}}]},{"q":"如果有机会负责一个小项目，你最先做什么？","opts":[{"t":"拆目标、排进度、明确负责人。","s":{"E":1,"D":1}},{"t":"先找关键人沟通，争取支持。","s":{"C":1,"G":1}},{"t":"评估风险和资源，确定值不值得做。","s":{"F":1,"B":1}},{"t":"先做一个小样或试点，用结果验证方向。","s":{"F":1,"E":1}}]},{"q":"同事总喜欢把问题丢给你，你会？","opts":[{"t":"逐渐减少无边界帮忙，明确拒绝。","s":{"B":2}},{"t":"教会对方方法，减少以后重复求助。","s":{"D":1,"E":1}},{"t":"找机会和对方建立互惠合作。","s":{"C":1,"A":1}},{"t":"嘴上答应，实际只做自己能承受的部分。","s":{"A":1,"H":1}}]},{"q":"你发现某个流程明显低效，但目前没人提出，你会？","opts":[{"t":"主动整理问题并提出优化方案。","s":{"E":1,"G":1}},{"t":"先观察是否有更大的制度原因。","s":{"A":1,"F":1}},{"t":"把自己负责的环节做得更顺即可。","s":{"D":1,"H":1}},{"t":"找相关同事一起推动，避免单打独斗。","s":{"C":1,"E":1}}]},{"q":"公司内部出现一个晋升或调岗机会，你会？","opts":[{"t":"主动表达意愿，争取面谈。","s":{"G":1,"F":1}},{"t":"先研究岗位要求，补齐短板再申请。","s":{"D":1,"F":1}},{"t":"了解机会背后的团队环境和实际权限。","s":{"A":1,"B":1}},{"t":"如果风险太高，宁愿暂时留在熟悉岗位。","s":{"H":1,"D":1}}]},{"q":"你在工作中犯了一个小错误，第一反应是？","opts":[{"t":"马上说明情况并给出补救方案。","s":{"E":1,"H":1}},{"t":"先确认影响范围和事实，再汇报。","s":{"B":1,"D":1}},{"t":"担心别人怎么看自己，反复回想。","s":{"H":1,"C":1}},{"t":"先解决问题，等有完整信息再统一说明。","s":{"D":1,"A":1}}]},{"q":"团队需要有人做一件没人愿意接的杂事，你会？","opts":[{"t":"如果对团队有帮助，我愿意先顶上。","s":{"D":1,"C":1}},{"t":"确认是否轮值或有明确补偿，再决定。","s":{"B":1,"H":1}},{"t":"主动提出轮换机制，让任务公平分配。","s":{"E":1,"G":1}},{"t":"判断这件事能否成为自己建立影响力的机会。","s":{"F":1,"G":1}}]},{"q":"领导情绪明显不好，讲话也比较冲，你会？","opts":[{"t":"先把事情做好，不把情绪带进来。","s":{"D":1,"H":1}},{"t":"减少正面冲突，选择合适时机沟通。","s":{"A":1,"C":1}},{"t":"就事论事，必要时明确表达边界。","s":{"B":1,"G":1}},{"t":"判断问题是否长期存在，并评估离开的可能。","s":{"F":1,"H":1}}]},{"q":"你更愿意成为团队里的哪种人？","opts":[{"t":"大家遇到难题会第一个想到的人。","s":{"D":1,"C":1}},{"t":"能推动方向、做关键决策的人。","s":{"E":1,"G":1}},{"t":"掌握信息、看清局势的人。","s":{"A":1,"F":1}},{"t":"有自己的节奏，不被无关事务牵着走的人。","s":{"B":1,"H":1}}]},{"q":"一个跨部门合作项目进度落后，你会？","opts":[{"t":"主动拉齐信息，找出卡点和负责人。","s":{"C":1,"E":1}},{"t":"先完成自己部分，留下交付记录。","s":{"D":1,"B":1}},{"t":"判断关键部门和关键人物，优先协调他们。","s":{"A":1,"G":1}},{"t":"重新评估目标，必要时提出缩小范围。","s":{"F":1,"E":1}}]},{"q":"你收到一项模糊的口头指令，细节不完整，你会？","opts":[{"t":"复述自己的理解，请对方确认。","s":{"B":1,"C":1}},{"t":"先按经验做起来，过程中再调整。","s":{"D":1,"F":1}},{"t":"发文字确认目标、时间和交付物。","s":{"B":2}},{"t":"先摸清对方真正想要的结果。","s":{"A":1,"E":1}}]},{"q":"面对办公室里的人情往来，你的态度更接近？","opts":[{"t":"愿意经营关系，平时多互动。","s":{"C":2}},{"t":"礼貌往来，但不让人情影响原则。","s":{"B":1,"H":1}},{"t":"重点维护对工作有协同价值的关系。","s":{"A":1,"F":1}},{"t":"不太擅长经营，觉得把事做好就行。","s":{"D":1,"H":1}}]},{"q":"你看到一个新工具或新方法，可能提高工作效率，你会？","opts":[{"t":"马上试用，看看能不能解决问题。","s":{"F":1,"E":1}},{"t":"先研究稳定性和学习成本。","s":{"D":1,"B":1}},{"t":"分享给团队，争取一起改进流程。","s":{"C":1,"G":1}},{"t":"先收藏，等有明确需求再学。","s":{"H":1,"D":1}}]},{"q":"如果团队突然换了领导，你最先关注？","opts":[{"t":"新领导的做事风格和关注重点。","s":{"A":2}},{"t":"岗位职责、流程和考核会不会变化。","s":{"B":1,"D":1}},{"t":"团队关系和关键协作对象会怎么变。","s":{"C":1,"F":1}},{"t":"自己有没有机会承担更重要的工作。","s":{"E":1,"G":1}}]},{"q":"同事当众夸你能力强，你通常会？","opts":[{"t":"自然接住，也补充自己做了什么。","s":{"G":2}},{"t":"把功劳分给合作伙伴。","s":{"C":1,"H":1}},{"t":"笑笑带过，不太习惯被关注。","s":{"H":1,"D":1}},{"t":"顺势表达自己接下来想承担的挑战。","s":{"E":1,"F":1}}]},{"q":"你发现一项工作可能出现责任争议，你会提前做什么？","opts":[{"t":"把任务拆分、负责人和节点写清楚。","s":{"B":2}},{"t":"主动和相关人确认共识。","s":{"C":1,"E":1}},{"t":"保留过程材料和关键沟通记录。","s":{"B":1,"G":1}},{"t":"尽量避免接手这类边界不清的任务。","s":{"H":1,"F":1}}]},{"q":"如果明天可以改变自己在职场中的一件事，你会选择？","opts":[{"t":"更敢于表达，不让成果被忽略。","s":{"G":1,"E":1}},{"t":"更懂得拒绝，不再什么都接。","s":{"B":1,"H":1}},{"t":"更会协调关系，减少无谓摩擦。","s":{"C":1,"A":1}},{"t":"更愿意冒险，争取更大的发展空间。","s":{"F":1,"E":1}}]}],"results":[{"id":"sp01","name":"墙头草","icon":"🌾","w":4.8,"dims":[80,45,62,50,42,58,38,60],"verdict":"顺势观察、适时调整，先看风向再选择站位。","kw":["风向感知","灵活站位","低冲突"],"plus":"适应快、少做无谓冲突。","minus":"容易被认为缺少立场。","tip":"关键原则提前想清楚，策略可以变，底线不要变。","colleague":"开会时他很少第一个表态，但往往第二个发言，而且说的正好是多数人的方向。你以为他没主意，其实他早就在心里排好了优先级——只是不想为一件小事和任何人结仇。"},{"id":"sp02","name":"职场老油条","icon":"🥖","w":4.2,"dims":[70,78,55,68,45,35,42,78],"verdict":"熟悉组织运行规则，懂得把力气花在刀刃上。","kw":["规则熟手","精力管理","不接无谓活"],"plus":"经验感强、节奏稳定。","minus":"可能过度求稳、失去新鲜感。","tip":"每季度主动接一件能增长能力的新任务。","colleague":"他做事不慌，交期永远留一天缓冲，会上从不承诺超出范围的事。新人觉得他不够热血，可真出了乱子，往往是他在旁边提醒：这活儿当初是谁签的字。"},{"id":"sp03","name":"端水大师","icon":"⚖️","w":4.0,"dims":[68,55,92,58,50,35,42,70],"verdict":"擅长平衡各方感受，让合作关系不至于失控。","kw":["平衡术","谁也不得罪","决断偏慢"],"plus":"协调、倾听、缓和矛盾。","minus":"容易为了不得罪人而回避决断。","tip":"关系可以照顾，标准必须明确。","colleague":"他记得每个人的忌口和雷区，能把一场吵架谈成一次下午茶。只是每次需要有人拍板时，他都笑着说大家再想想，于是事情常常又往后推了三天。"},{"id":"sp04","name":"背锅侠","icon":"🍳","w":4.0,"dims":[48,35,70,82,40,30,28,42],"verdict":"责任心强、容易接住别人遗漏的事情。","kw":["有求必应","责任兜底","边界模糊"],"plus":"愿意承担、团队依赖度高。","minus":"边界不清，贡献与责任容易失衡。","tip":"接任务时同步确认负责人、交付标准和授权。","colleague":"临时任务一来，第一个回“行”的总是他。他做得多、说得少，出了问题翻会议记录，名字也常常是他的。大家都知道找他靠谱，只是没人算过他的工时。"},{"id":"sp05","name":"隐形人","icon":"👻","w":4.0,"dims":[42,72,38,75,30,28,22,78],"verdict":"低调完成任务，不太主动争取关注。","kw":["低调交付","不抢镜","成果易被忽略"],"plus":"安静、稳定、不惹无谓麻烦。","minus":"成果容易被忽略。","tip":"每周用三句话汇报进展和结果。","colleague":"项目复盘翻记录才发现，最难的那块是他做的。他从不主动说，也不爱在群里发言，以至于领导偶尔会问一句：这位同事是哪个组的。"},{"id":"sp06","name":"气氛组","icon":"🎈","w":3.0,"dims":[55,42,90,48,52,38,70,72],"verdict":"善于活跃气氛，让团队相处更轻松。","kw":["高亲和力","办公室阳光","话题发动机"],"plus":"亲和力、感染力。","minus":"可能被当成只会热闹、不够专业。","tip":"把关系优势转化为协作成果。","colleague":"他一进办公室，气氛就松了一档。团建靠他破冰，加班靠他讲段子。只是评审会上，他讲完笑话才发现自己的方案还没开始讲。"},{"id":"sp07","name":"摸鱼宗师","icon":"🐟","w":3.5,"dims":[55,82,40,58,42,35,30,80],"verdict":"重视效率与个人节奏，擅长避免无效消耗。","kw":["精力刺客","无效事务屏蔽","边界清醒"],"plus":"懂得分配精力、识别低价值事务。","minus":"可能错过展示和成长机会。","tip":"摸掉低效，不要摸掉关键能力建设。","colleague":"他能在两小时内干完别人一天的活，剩下的时间用来研究空气炸锅食谱。奇怪的是产出从不掉链子——只是那些没意义的周会，他永远是最后一个开摄像头的人。"},{"id":"sp08","name":"人形打印机","icon":"🖨️","w":4.5,"dims":[38,58,48,95,35,25,25,68],"verdict":"执行准确、响应及时，善于按要求完成任务。","kw":["稳定交付","零差错","被动执行"],"plus":"可靠、细致、交付稳定。","minus":"容易停留在被动执行。","tip":"每次完成任务后多问一句“有没有更好的做法”。","colleague":"交给他做的事你可以完全放心：格式、编号、附件一个都不会漏。只是当你问“有没有更好的做法”，他会很认真地回答：需求里没写。"},{"id":"sp09","name":"笑面虎","icon":"🐯","w":2.8,"dims":[75,72,65,48,58,52,48,75],"verdict":"外表温和，内心有判断，懂得控制表达节奏。","kw":["情绪稳定","深藏判断","节奏控制"],"plus":"情绪管理、观察力、策略感。","minus":"过度隐藏真实想法会损害信任。","tip":"重要分歧用事实表达，不必总靠猜。","colleague":"他永远笑着说没问题，你觉得他很好说话。直到某次资源分配，你才发现关键节点早就被他悄悄定好了，而你只是在按他的节奏走。"},{"id":"sp10","name":"和事佬","icon":"🕊️","w":3.8,"dims":[50,45,92,52,38,25,35,78],"verdict":"天然希望大家好好合作，不愿关系破裂。","kw":["关系润滑","天然缓冲带","不爱当裁判"],"plus":"愿意倾听、缓和冲突。","minus":"容易把别人的矛盾揽到自己身上。","tip":"协调可以做，裁判不必当。","colleague":"两个部门吵到脸红，他一进来先给双方倒水。他真心希望大家好好相处，最后往往自己成了传话的人，两头都欠他人情，也两头都落埋怨。"},{"id":"sp11","name":"情报局局长","icon":"🕵️","w":2.5,"dims":[90,58,70,42,52,65,45,70],"verdict":"信息敏感，擅长观察变化、拼接线索。","kw":["信息网络","局势嗅觉","观察多于行动"],"plus":"洞察环境、信息整合。","minus":"信息收集多、实际行动少。","tip":"把观察转成可验证的判断和行动。","colleague":"公司还没发通知，他已经在茶水间知道了大概。他手里有一张看不见的关系图：谁跟谁不对付、哪个项目要黄，他都清楚——只是很少把知道的说全。"},{"id":"sp12","name":"八面玲珑","icon":"🐙","w":3.0,"dims":[72,48,95,52,58,45,62,72],"verdict":"与不同类型的人都能找到沟通方式。","kw":["沟通适配","人脉经营","精力消耗"],"plus":"沟通适配、人脉连接。","minus":"容易疲于维系关系。","tip":"区分友好关系、合作关系和真正信任关系。","colleague":"跟技术聊技术，跟销售聊客户，跟老板聊战略，他切换得毫无痕迹。他的微信置顶有三十多个群，代价是每天回家都像被抽干了电。"},{"id":"sp13","name":"孤勇者","icon":"🗡️","w":2.5,"dims":[35,78,30,58,82,65,78,52],"verdict":"倾向独立判断，不太愿意随大流。","kw":["独立判断","敢说真话","协作成本高"],"plus":"独立、敢表达。","minus":"可能低估协作成本。","tip":"坚持观点时，也给别人参与和修正的空间。","colleague":"他不太参加午饭局，会上一句“我觉得这个方案有问题”能让全场安静三秒。他说的常常是对的，只是没人愿意在那一刻站到他旁边。"},{"id":"sp14","name":"甩锅艺术家","icon":"🫕","w":2.2,"dims":[58,98,42,48,55,28,62,65],"verdict":"对责任归属高度敏感，擅长把边界说清楚。","kw":["责任边界","风险预警","防御过度"],"plus":"风险意识、责任边界。","minus":"过度防御会让合作变得僵硬。","tip":"先明确分工，再共同解决问题。","colleague":"任务还没开始，他已经把责任矩阵发到群里，还抄送了三级领导。项目成了是团队功劳，出了岔子，邮件链能精确到某年某月某人说的某一句话。"},{"id":"sp15","name":"领导的嘴替","icon":"📢","w":2.0,"dims":[72,55,78,62,72,42,78,70],"verdict":"善于理解管理者关注点，并转化成团队能执行的表达。","kw":["向上沟通","目标翻译","过度揣摩"],"plus":"向上沟通、目标翻译。","minus":"可能过度揣摩上意。","tip":"把推测变成确认，不要替别人脑补需求。","colleague":"领导刚说半句，他已经把后半句翻译成了任务清单。团队靠他省下很多来回，只是偶尔他会替老板决定一些老板自己都还没想好的事。"},{"id":"sp16","name":"螺丝钉","icon":"🔩","w":4.6,"dims":[38,65,52,92,35,22,32,82],"verdict":"稳定可靠，愿意把岗位职责内的事情做好。","kw":["岗位稳定","流程守门","边界清晰"],"plus":"稳定、守流程、交付可靠。","minus":"容易被岗位边界限制。","tip":"在稳定交付之外，积累一项可迁移技能。","colleague":"他负责的那一段永远不出错，交接文档写得比说明书还细。只是当组织要调整方向时，他需要比别人多花一点时间，才能确认自己还在不在齿轮上。"},{"id":"sp17","name":"潜伏的CEO","icon":"♟️","w":1.8,"dims":[72,68,55,62,88,78,72,68],"verdict":"有长期野心，当前更愿意积累资源和判断。","kw":["长期野心","全局视角","启动偏慢"],"plus":"全局意识、长期规划。","minus":"容易想得远、行动启动慢。","tip":"把大目标拆成一个月内能验证的小项目。","colleague":"他在会上话不多，但每次提问都问到商业模式。你以为他只是个普通专员，直到有一天瞥见他电脑里那份写了三年的行业分析。"},{"id":"sp18","name":"夺权派","icon":"👑","w":1.4,"dims":[52,62,58,58,98,65,82,60],"verdict":"不满足于只执行，希望参与决策和资源分配。","kw":["主导欲强","决策推动","空间挤压"],"plus":"主导意愿、推动力。","minus":"可能让协作伙伴感到被控制。","tip":"先用结果赢得授权，而不是先争位置。","colleague":"讨论超过十分钟，他就会说“那我们定一下”。他讨厌悬而未决，也不太在意这个决定最后由谁宣布——只要事情按他的方向走。"},{"id":"sp19","name":"项目永动机","icon":"⚙️","w":3.2,"dims":[50,48,68,90,88,52,65,62],"verdict":"遇到任务会自动进入推进模式，擅长把事情往前推。","kw":["推进力","自动补位","默认救火队"],"plus":"执行、推进、解决问题。","minus":"容易把自己变成团队的默认救火队。","tip":"推动项目时同步建立机制，不要只靠个人燃烧。","colleague":"哪个环节卡住，他就会出现在那里，然后默默把活干了。项目能上线多半靠他，只是他请假的那一周，团队才发现流程里到处是他的手。"},{"id":"sp20","name":"机会主义者","icon":"🎣","w":2.5,"dims":[82,52,48,48,72,92,58,55],"verdict":"对机会、资源和回报敏感，愿意根据收益调整方向。","kw":["机会嗅觉","快速转向","积累偏浅"],"plus":"机会识别、灵活调整。","minus":"可能频繁切换，积累不够深。","tip":"给机会设筛选标准，避免只追逐短期诱惑。","colleague":"哪个项目有资源他就往哪走，转身比谁都快。他确实抓到过几次好机会，只是每次刚做出点东西，人已经在新战场上了。"},{"id":"sp21","name":"斜杠野心家","icon":"🚀","w":3.0,"dims":[55,72,48,62,75,90,72,62],"verdict":"希望工作之外还有自己的项目、技能或收入来源。","kw":["多元探索","副业驱动","精力分散"],"plus":"探索欲、成长动力。","minus":"精力分散。","tip":"主业先稳住现金流，副线一次只验证一个方向。","colleague":"白天写需求文档，晚上剪视频、做播客、报名网课，日程表比总监还满。主业没掉队，但你总觉得他有一半的灵魂在别处上班。"},{"id":"sp22","name":"会议终结者","icon":"🔚","w":2.8,"dims":[42,62,52,72,90,48,82,72],"verdict":"不喜欢空转，倾向把讨论变成决策和行动。","kw":["结论导向","效率强迫","跳过共识"],"plus":"效率、结论导向。","minus":"可能过快跳过讨论和共识。","tip":"先确认关键分歧，再推动结论。","colleague":"别人还在铺垫背景，他已经问“所以我们要决定什么”。他砍掉了无数无效会议，也偶尔砍掉了别人准备很久的表达欲。"},{"id":"sp23","name":"规则破局者","icon":"🧨","w":2.0,"dims":[58,55,42,48,92,88,72,58],"verdict":"会质疑低效规则，愿意寻找新的解决路径。","kw":["质疑现状","创新冲动","忽视约束"],"plus":"创新、问题意识。","minus":"容易忽视组织约束。","tip":"先做小范围试点，用证据推动改变。","colleague":"“为什么一定要这样”是他最常说的话。他确实改掉了两个没人敢碰的老流程，也顺便得罪了当初设计这两个流程的人。"},{"id":"sp24","name":"人间清醒","icon":"🧊","w":3.4,"dims":[82,82,58,58,68,58,55,92],"verdict":"能看见情绪和利益之外的现实，不轻易被带节奏。","kw":["判断清楚","情绪稳定","略带疏离"],"plus":"判断清楚、情绪相对稳定。","minus":"容易显得疏离或过于旁观。","tip":"清醒之后仍要选择行动。","colleague":"他很少被情绪带走，也很难被画饼打动。你跟他吐槽，他会先问“这件事你能控制的部分是什么”，听完你反而不太想吐槽了。"},{"id":"sp25","name":"老板雷达","icon":"📡","w":2.0,"dims":[92,45,68,52,55,45,62,72],"verdict":"对管理者的关注点、情绪和优先级变化很敏感。","kw":["上意敏感","快速响应","自我判断偏弱"],"plus":"环境感知、快速响应。","minus":"过度关注领导反馈，忽略自己的判断。","tip":"把注意力从“领导怎么想”拉回“目标是什么”。","colleague":"领导眉头一皱，他就知道方案要改。他的响应速度全组第一，只是当被问到“你自己怎么看”，他常常要愣上两秒。"},{"id":"sp26","name":"工位钉子户","icon":"🪑","w":3.8,"dims":[42,72,48,78,30,18,28,85],"verdict":"追求稳定、熟悉和可预期，不轻易折腾。","kw":["稳定舒适","低折腾","成长停滞"],"plus":"稳定、耐心、熟悉流程。","minus":"可能因舒适区而错过发展。","tip":"保留稳定，同时给自己设一个低风险成长目标。","colleague":"他在这个工位坐了五年，抽屉里有全套备用文具和三种茶叶。他熟悉每个流程的坑，也熟悉每个坑之后可以怎么绕过去。"},{"id":"sp27","name":"职场NPC","icon":"🤖","w":3.4,"dims":[32,58,38,82,25,20,20,62],"verdict":"按流程完成日常任务，偏好明确规则和低复杂度环境。","kw":["规则执行","低存在感","稳定可预期"],"plus":"适应重复性工作、执行明确要求。","minus":"主动性和参与感不足。","tip":"每周主动优化一件小事，逐步增加掌控感。","colleague":"他每天九点零五到、六点零五走，任务派下来就完成，不多说一句。团队运转需要他这样的人，只是年会上主持人念到他名字时，大家会愣一下。"},{"id":"sp28","name":"气运打工人","icon":"🍀","w":2.2,"dims":[68,58,48,52,48,58,35,75],"verdict":"常能在复杂局面里避开部分麻烦，带点随机应变。","kw":["随机应变","恢复力强","运气成分"],"plus":"灵活、恢复快、不容易被一次挫折击倒。","minus":"容易把改善寄托在运气上。","tip":"把偶然的好运总结成可复用的方法。","colleague":"同样的事，别人踩坑他绕开，裁员名单里也总差他一个。他自己也说不清为什么，只说是运气还行，然后继续该干嘛干嘛。"},{"id":"sp29","name":"办公室外交官","icon":"🤝","w":2.6,"dims":[72,58,98,58,68,48,68,78],"verdict":"擅长跨团队沟通，能在不同立场之间搭桥。","kw":["跨部门搭桥","谈判力","中间人宿命"],"plus":"协调、谈判、关系维护。","minus":"容易成为所有人的中间人。","tip":"明确沟通目标和权限，不替各方承担全部责任。","colleague":"两个部门谈崩了三次，第四次他组了个局，饭吃完事情就定了。他是所有人的中间人，也常常是最后那个还在回消息的人。"},{"id":"sp30","name":"野生管理层","icon":"🧭","w":2.4,"dims":[58,52,75,82,88,48,58,62],"verdict":"没有正式头衔，却习惯主动统筹、提醒和操心全局。","kw":["隐形统筹","主动补位","授权模糊"],"plus":"组织意识、责任感、推进力。","minus":"容易越权或承担隐形管理劳动。","tip":"主动统筹前先确认授权与资源。","colleague":"他没有头衔，却在提醒所有人交周报、跟进供应商、追进度。团队靠他运转，只是当有人问“这是谁的职责”，气氛会短暂尴尬一下。"},{"id":"sp31","name":"精神股东","icon":"📈","w":2.0,"dims":[62,42,58,62,78,58,68,48],"verdict":"对组织发展投入情绪和想法，常常操心超出岗位的事。","kw":["主人翁意识","情绪投入","回报不对等"],"plus":"投入感、主人翁意识。","minus":"付出与回报可能不对等。","tip":"热情要有边界，额外贡献要争取资源或认可。","colleague":"公司战略调整，他比创始人还焦虑，连夜写了三页建议。他很在意这家公司往哪走，尽管股价、分红和他都没什么关系。"},{"id":"sp32","name":"反内耗战士","icon":"🛡️","w":3.2,"dims":[55,88,48,68,65,48,55,95],"verdict":"倾向把注意力放在可控事项，不愿长期纠缠情绪。","kw":["边界感强","恢复力好","感受被压下"],"plus":"恢复力、边界感、务实。","minus":"可能过快压下真实感受。","tip":"不内耗不等于不沟通，重要问题仍需解决。","colleague":"他不参与办公室的阴阳怪气，也不接“你怎么想”的情绪试探。下班后消息不回，第二天照常交付，仿佛昨天那场风波从没发生过。"},{"id":"sp33","name":"终极工具人","icon":"🧰","w":3.0,"dims":[52,35,72,92,52,38,42,58],"verdict":"技能面广、响应快，常被不同人找来解决各种问题。","kw":["多面手","响应极快","标签模糊"],"plus":"多面手、适应快、解决问题。","minus":"工作范围不断膨胀，专业标签模糊。","tip":"把常做的杂事沉淀成流程，并明确优先级。","colleague":"PPT、数据、对接、救场，什么都能找他。他的存在让团队运转顺畅，只是年底写总结时，他很难用一句话说清自己到底负责什么。"}]};
+
+const DIMS = ['A','B','C','D','E','F','G','H'];
+const TOTAL = DATA.questions.length;
+const STORE_KEY = 'office_survival_v1';
+const AUTONEXT_MS = 200;
+const AMP = 1.5;                 // 原型距离放大系数
+const PRIOR_BAND = [35, 75];     // 先验权重映射区间
+const SIDE_THRESHOLD = 1.0;      // 一二名分差小于此值 → 显示隐藏副属性
+
+const DIM_INFO = {
+  A:{name:'适应与变通', en:'ADAPT', short:'适应',
+     high:'你会读空气，遇到局势变化能调整表达与站位，不太会硬碰硬。',
+     low:'你更愿意按既定原则办事，不喜欢临时改口，也不太吃“看情况”这一套。',
+     strength:'局势一变就能换打法，不会在一棵树上吊死',
+     pitfall:'太讲原则，遇到变化容易显得不配合',
+     fix:'遇到变化先问一句“目标变了吗”，再决定要不要调整做法',
+     ctx:'局势不明、需要快速调整'},
+  B:{name:'边界与自保', en:'BOUNDARY', short:'边界',
+     high:'你对责任、时间、权限很敏感，习惯把丑话说在前头，也记得留痕。',
+     low:'你常常先答应再想办法，边界靠事后补救，容易被追加任务。',
+     strength:'责任和时间有边界，不容易被无限追加任务',
+     pitfall:'边界松，容易被当成免费劳动力',
+     fix:'接活前用一句话确认：谁负责、什么时候要、做到什么程度算完成',
+     ctx:'责任容易扯不清、需要提前立规矩'},
+  C:{name:'人际与协商', en:'RAPPORT', short:'人际',
+     high:'你擅长缓和气氛、找到共同点，是团队里的润滑剂和翻译器。',
+     low:'你更愿意就事论事，不太花力气经营关系，也不太爱寒暄。',
+     strength:'能把对立的两方重新拉回同一张桌子',
+     pitfall:'关系账不经营，需要协作时没人替你说话',
+     fix:'每周主动约一个不太熟的同事聊十分钟，把协作关系往前推一格',
+     ctx:'需要跨人协作、气氛紧张'},
+  D:{name:'执行与稳定', en:'RELIABILITY', short:'执行',
+     high:'你交付稳定、流程清楚，是那种“交给他就放心”的人。',
+     low:'你对琐碎细节和流程的耐心有限，更愿意抓大方向和关键节点。',
+     strength:'交付可预期，是团队的稳定器',
+     pitfall:'流程感偏弱，交付偶尔靠最后一搏',
+     fix:'把任务拆成三个可交付的小节点，按节点交付，而不是等最后一刻',
+     ctx:'需要持续交付、不能出岔子'},
+  E:{name:'主动与掌控', en:'INITIATIVE', short:'主动',
+     high:'你愿意推动事情、做决定，遇到悬而未决会主动拍板。',
+     low:'你更愿意配合团队节奏，不急着抢方向盘，也不爱出头定调。',
+     strength:'敢于推动和拍板，能把讨论变成行动',
+     pitfall:'习惯等安排，机会来了也容易被别人拿走',
+     fix:'下次讨论卡住时，试着说出“我建议我们先定 A 方案”',
+     ctx:'需要有人拍板、把事情往前推'},
+  F:{name:'风险与机会', en:'UPSIDE', short:'机会',
+     high:'你对机会和新路径有胃口，愿意为可能性承担一定不确定性。',
+     low:'你偏好确定和可预期，不轻易下注，也更少被新故事打动。',
+     strength:'愿意试新路径，容易抓住别人不敢碰的机会',
+     pitfall:'只做确定的事，成长曲线会慢慢变平',
+     fix:'每季度给自己安排一个有失败可能的小实验，成本控制在一周内',
+     ctx:'出现新机会、需要下判断'},
+  G:{name:'可见度与表达', en:'VISIBILITY', short:'表达',
+     high:'你会主动呈现成果和观点，不等着被别人看见。',
+     low:'你更习惯用结果说话，不爱主动展示，也不太会争功劳。',
+     strength:'成果和观点说得出去，不容易被埋没',
+     pitfall:'做了不说，功劳容易被别人代收',
+     fix:'每周用三句话同步进展：做了什么、卡在哪、下一步要什么支持',
+     ctx:'需要被看见、需要争取资源'},
+  H:{name:'情绪与抗压', en:'RESILIENCE', short:'抗压',
+     high:'你在冲突和压力下相对稳定，不容易被情绪和评价带走。',
+     low:'外界的情绪、评价和不确定性对你有明显影响，容易被消耗。',
+     strength:'压力下不失速，情绪不容易外溢',
+     pitfall:'外界评价影响大，内耗成本偏高',
+     fix:'给自己设一个“情绪不过夜”的规则：当天的火，当天用事实说清',
+     ctx:'压力大、情绪浓度高'}
+};
+
+const SCENES = [
+  '新人入局','临时任务','方案被否','职责之外','部门争执','汇报成果','功劳归属','临下班',
+  '非正式消息','制度意见','群里误会','最讨厌的状态','负责小项目','边界试探','流程低效','晋升机会',
+  '小失误','没人愿接的活','领导情绪','团队角色','跨部门协作','模糊指令','人情往来','新工具',
+  '换领导','被当众夸','责任争议','想改变的一件事'
+];
+
+/* ---------------- 状态 ---------------- */
+const state = {
+  idx: 0,
+  answers: new Array(TOTAL).fill(null),
+  order: [],
+  result: null
+};
+
+/* ---------------- 工具 ---------------- */
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function el(tag, cls, txt){
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt != null) n.textContent = txt;
+  return n;
+}
+
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('is-on'), 2400);
+}
+
+/* ---------------- 屏幕切换 ---------------- */
+function show(id){
+  const cur = document.querySelector('.screen.is-active');
+  const next = document.getElementById(id);
+  if (!next || cur === next) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const done = () => {
+    if (cur) cur.classList.remove('is-active', 'is-leaving');
+    next.classList.add('is-active');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  if (!cur || reduce) { done(); return; }
+  if (cur.classList.contains('is-leaving')) { done(); return; }
+  cur.classList.add('is-leaving');
+  setTimeout(done, 150);
+}
+
+/* ---------------- 维度统计 ---------------- */
+const STATS = (function(){
+  const out = {};
+  DIMS.forEach(d => {
+    let mu = 0, va = 0;
+    DATA.questions.forEach(q => {
+      const vals = q.opts.map(o => o.s[d] || 0);
+      const m = vals.reduce((a, b) => a + b, 0) / vals.length;
+      mu += m;
+      va += vals.reduce((a, v) => a + (v - m) * (v - m), 0) / vals.length;
+    });
+    out[d] = { mu, sd: Math.sqrt(va) || 1 };
+  });
+  return out;
+})();
+
+function rawScores(){
+  const raw = {}; DIMS.forEach(d => raw[d] = 0);
+  state.answers.forEach((ansIdx, qi) => {
+    if (ansIdx == null) return;
+    const s = DATA.questions[qi].opts[ansIdx].s;
+    Object.keys(s).forEach(k => { raw[k] += s[k]; });
+  });
+  return raw;
+}
+
+/* 标准化后用 tanh 平滑到 0–100：保留相对高低，又不会因题量差异虚高 */
+function dimScores(){
+  const raw = rawScores(), out = {};
+  DIMS.forEach(d => {
+    const z = (raw[d] - STATS[d].mu) / STATS[d].sd;
+    out[d] = Math.round(clamp(50 + 42 * Math.tanh(z / 2.2), 2, 98));
+  });
+  return out;
+}
+
+/* ---------------- 原型匹配 ---------------- */
+function computeResult(sc){
+  const ws = DATA.results.map(r => r.w);
+  const maxW = Math.max(...ws), minW = Math.min(...ws);
+  const scored = DATA.results.map(r => {
+    let sum = 0;
+    DIMS.forEach((d, i) => { sum += Math.abs(sc[d] - r.dims[i]); });
+    const match = Math.max(0, 100 - AMP * (sum / DIMS.length));
+    const prior = PRIOR_BAND[0] + (PRIOR_BAND[1] - PRIOR_BAND[0]) * (r.w - minW) / (maxW - minW);
+    return { r, match, prior, score: 0.88 * match + 0.12 * prior };
+  }).sort((a, b) => b.score - a.score);
+
+  const top = scored[0], second = scored[1];
+  return {
+    result: top.r,
+    match: top.match,
+    second: second.r,
+    showSide: (top.score - second.score) < SIDE_THRESHOLD,
+    sc
+  };
+}
+
+/* ---------------- 动态文案 ---------------- */
+const sortedDims = (sc) => DIMS.map(d => ({ k: d, v: sc[d] })).sort((a, b) => b.v - a.v);
+
+function buildStrengths(sc){
+  return sortedDims(sc).slice(0, 3)
+    .map(t => `<b>${DIM_INFO[t.k].name} ${t.v}</b>　${DIM_INFO[t.k].strength}。`);
+}
+
+function buildRisks(sc, r){
+  const list = sortedDims(sc).slice(-2).reverse()
+    .map(t => `<b>${DIM_INFO[t.k].name} ${t.v}</b>　${DIM_INFO[t.k].pitfall}。`);
+  list.push(`<b>本类型自带的盲区</b>　${r.minus}`);
+  return list;
+}
+
+function buildSix(sc, r){
+  const s = sortedDims(sc);
+  const t0 = s[0], t1 = s[1], l0 = s[s.length - 1];
+  const I0 = DIM_INFO[t0.k], I1 = DIM_INFO[t1.k], L0 = DIM_INFO[l0.k];
+
+  const collab = sc.C >= 60 && sc.H >= 60
+    ? '你在协作里通常扮演缓冲带：既能听懂情绪，也愿意给彼此台阶，冲突到你这里往往降一档。'
+    : sc.C >= 60
+      ? '你愿意主动沟通、找共同点，但对方的情绪浓度太高时，你会明显感到被消耗。'
+      : sc.H >= 60
+        ? '你不太热衷于饭局和寒暄，但在压力场面里足够稳，别人更愿意和你谈实际问题。'
+        : '你倾向自己把事情做完，协作对你来说是成本而不是资源，遇到分歧时容易选择回避。';
+
+  const pref = sc.D >= 65 && sc.B >= 60
+    ? '你喜欢目标、分工、交付标准都清楚的团队，最好还有一点点流程兜底。'
+    : sc.D >= 65
+      ? '你更在意“把事做完”，不太介意路径怎么变，只要最后能稳定交付。'
+      : sc.B >= 60
+        ? '你需要一个边界清楚的环境：职责写明白，临时加塞要有说法，否则你会迅速疲惫。'
+        : (sc.E >= 65 || sc.F >= 65)
+          ? '你偏好有空间、有变化的岗位，太稳定的流程反而让你觉得闷。'
+          : '你对环境的要求不高，但如果长期没有反馈和明确的评价标准，你会失去方向感。';
+
+  return [
+    { t:'行为风格', v:`你处理办公室问题的默认姿势是「${I0.name}」：${I0.high}同时「${I1.name}」也不低，${I1.high}` },
+    { t:'核心优势', v:`${r.plus}在本次作答中，你的${I0.name}（${t0.v}）和${I1.name}（${t1.v}）最突出，因此在${I0.ctx}的场景里，你更容易成为被需要的那个人。` },
+    { t:'容易踩的坑', v:`${r.minus}另外留意「${L0.name}」只有 ${l0.v} 分——${L0.low}` },
+    { t:'人际协作', v: collab },
+    { t:'工作偏好', v: pref },
+    { t:'升级建议', v:`${r.tip}想补一个互补能力，可以从「${L0.name}」开始：${L0.fix}。` }
+  ];
+}
+
+function buildManual(sc, r){
+  const s = sortedDims(sc);
+  const l0 = s[s.length - 1];
+  const lowName = DIM_INFO[l0.k].name;
+
+  const workStyle = sc.D >= 65
+    ? '把稳定性变成你的招牌：接手的事给出明确节点，让别人依赖你的节奏，而不是依赖你的加班。'
+    : '先补流程感：每次交付前过一遍自检清单（目标、口径、附件、收件人），减少无效返工。';
+
+  const boundary = sc.B >= 65
+    ? '你的边界已经比较清楚，注意别让“讲清楚”变成“先防御”：先确认分工，再一起解决问题。'
+    : '练一句万能开场：“我可以帮，但需要先确认我手头这件的优先级。”说完停顿三秒，不要立刻补充理由。';
+
+  const growth = sc.G >= 65
+    ? `你的表达已经够用，接下来拼深度：把「${DIM_INFO[s[0].k].name}」上的优势沉淀成可复制的方法，别只停留在个人手感。`
+    : `先解决“被看见”这件事：${DIM_INFO.G.fix}。${l0.k === 'G' ? '先让你的成果有名字，再谈别的。' : '另外留意「' + lowName + '」：' + DIM_INFO[l0.k].fix + '。'}`;
+
+  return [
+    { h:'工作方式', p: workStyle },
+    { h:'人际边界', p: boundary },
+    { h:'成长方向', p: growth }
+  ];
+}
+
+/* ---------------- 雷达图（页面内） ---------------- */
+function drawRadar(sc){
+  const svg = $('#r-radar');
+  const NS = 'http://www.w3.org/2000/svg';
+  const cx = 120, cy = 120, R = 76;
+  svg.innerHTML = '';
+
+  const pt = (i, ratio) => {
+    const ang = -Math.PI / 2 + i * Math.PI / 4;
+    return [cx + Math.cos(ang) * R * ratio, cy + Math.sin(ang) * R * ratio];
+  };
+
+  [1, .75, .5, .25].forEach((k, gi) => {
+    const p = document.createElementNS(NS, 'polygon');
+    p.setAttribute('points', DIMS.map((_, i) => pt(i, k).map(n => n.toFixed(1)).join(',')).join(' '));
+    p.setAttribute('fill', gi === 4 ? 'none' : (gi % 2 ? 'rgba(226,218,205,.18)' : 'none'));
+    p.setAttribute('stroke', gi === 0 ? '#CFC4B2' : '#E2DACD');
+    p.setAttribute('stroke-width', '0.8');
+    svg.appendChild(p);
+  });
+
+  DIMS.forEach((d, i) => {
+    const [x, y] = pt(i, 1);
+    const l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', cx); l.setAttribute('y1', cy);
+    l.setAttribute('x2', x.toFixed(1)); l.setAttribute('y2', y.toFixed(1));
+    l.setAttribute('stroke', '#E2DACD'); l.setAttribute('stroke-width', '0.8');
+    svg.appendChild(l);
+  });
+
+  const poly = document.createElementNS(NS, 'polygon');
+  const pts = DIMS.map((d, i) => pt(i, sc[d] / 100));
+  poly.setAttribute('points', pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' '));
+  poly.setAttribute('fill', 'rgba(176,106,71,.18)');
+  poly.setAttribute('stroke', '#B06A47');
+  poly.setAttribute('stroke-width', '1.7');
+  poly.setAttribute('stroke-linejoin', 'round');
+  svg.appendChild(poly);
+
+  // 从中心生长出来的入场动画
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce){
+    let t0 = null;
+    const dur = 620;
+    const step = (ts) => {
+      if (t0 === null) t0 = ts;
+      const k = clamp((ts - t0) / dur, 0, 1);
+      const e = 1 - Math.pow(1 - k, 3);
+      poly.setAttribute('points', pts.map(([x, y]) => {
+        const nx = cx + (x - cx) * e, ny = cy + (y - cy) * e;
+        return nx.toFixed(1) + ',' + ny.toFixed(1);
+      }).join(' '));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  DIMS.forEach((d, i) => {
+    const [x, y] = pt(i, sc[d] / 100);
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1));
+    c.setAttribute('r', '2.5'); c.setAttribute('fill', '#B06A47');
+    svg.appendChild(c);
+
+    const [lx, ly] = pt(i, 1.15);
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', lx.toFixed(1)); t.setAttribute('y', (ly + 3).toFixed(1));
+    t.setAttribute('text-anchor', Math.abs(lx - cx) < 6 ? 'middle' : (lx > cx ? 'start' : 'end'));
+    t.setAttribute('font-size', '9');
+    t.setAttribute('fill', '#7E8D98');
+    t.setAttribute('font-family', 'SFMono-Regular, Menlo, monospace');
+    t.textContent = DIM_INFO[d].short;
+    svg.appendChild(t);
+  });
+}
+
+/* ---------------- 渲染结果 ---------------- */
+function resultNo(r){
+  return String(DATA.results.findIndex(x => x.id === r.id) + 1).padStart(2, '0');
+}
+
+function renderResult(pack){
+  const r = pack.result, sc = pack.sc;
+
+  $('#r-no').textContent = 'No. ' + resultNo(r);
+  $('#r-icon').textContent = r.icon;
+  $('#r-name').textContent = r.name;
+  $('#r-verdict').textContent = r.verdict;
+
+  const tags = $('#r-tags'); tags.innerHTML = '';
+  r.kw.forEach(k => tags.appendChild(el('span', 'tag', k)));
+
+  $('#r-match').textContent = Math.round(pack.match) + '%';
+
+  const side = $('#r-side');
+  if (pack.showSide){
+    side.hidden = false;
+    side.innerHTML = '<b>隐藏副属性</b>　' + pack.second.icon + ' ' + pack.second.name +
+      '　' + pack.second.verdict;
+  } else side.hidden = true;
+
+  const dims = $('#r-dims'); dims.innerHTML = '';
+  DIMS.forEach(d => {
+    const li = el('li', 'dim');
+    li.innerHTML = '<div class="dim__top"><span class="dim__name"><i>' + d + '</i>' +
+      DIM_INFO[d].name + '</span><span class="dim__val">' + sc[d] + '</span></div>' +
+      '<div class="dim__bar"><div class="dim__fill" style="width:' + sc[d] + '%"></div></div>';
+    dims.appendChild(li);
+  });
+
+  drawRadar(sc);
+
+  $('#r-strengths').innerHTML = buildStrengths(sc).map(t => '<li>' + t + '</li>').join('');
+  $('#r-risks').innerHTML = buildRisks(sc, r).map(t => '<li>' + t + '</li>').join('');
+  $('#r-colleague').textContent = r.colleague;
+
+  $('#r-six').innerHTML = buildSix(sc, r)
+    .map(m => '<div class="six-item"><dt>' + m.t + '</dt><dd>' + m.v + '</dd></div>').join('');
+
+  $('#r-manual').innerHTML = buildManual(sc, r)
+    .map(m => '<div class="manual-item"><h4>' + m.h + '</h4><p>' + m.p + '</p></div>').join('');
+
+  // 重新触发入场动画
+  document.querySelectorAll('#screen-result .reveal').forEach(n => {
+    n.style.animation = 'none';
+    void n.offsetWidth;
+    n.style.animation = '';
+  });
+}
+
+/* ---------------- 完成答题 → 直接出结果 ---------------- */
+function finish(){
+  const empty = state.answers.findIndex(a => a == null);
+  if (empty !== -1){
+    state.idx = empty;
+    renderQuestion();
+    toast('还有题目没答完，已跳回第 ' + (empty + 1) + ' 题');
+    return;
+  }
+  const sc = dimScores();
+  const pack = computeResult(sc);
+  state.result = pack;
+  renderResult(pack);
+  saveSession();
+  show('screen-result');
+}
+
+/* ---------------- 答题渲染 ---------------- */
+function renderQuestion(){
+  const q = DATA.questions[state.idx];
+  const n = state.idx + 1;
+
+  $('#q-num').textContent = n;
+  $('#q-pct').textContent = Math.round(state.idx / TOTAL * 100) + '%';
+  $('#q-scene').textContent = 'SITUATION ' + String(n).padStart(2, '0') + ' · ' + (SCENES[state.idx] || '办公室情境');
+  $('#q-title').textContent = q.q;
+
+  $('#q-bar').setAttribute('aria-valuenow', n);
+  $('#q-fill').style.width = (state.idx / TOTAL * 100) + '%';
+
+  const box = $('#q-opts');
+  box.innerHTML = '';
+  state.order[state.idx].forEach((origIdx, pos) => {
+    const li = el('li');
+    li.style.animationDelay = (pos * 45) + 'ms';
+    const btn = el('button', 'opt');
+    btn.type = 'button';
+    btn.setAttribute('role', 'radio');
+    btn.setAttribute('aria-checked', state.answers[state.idx] === origIdx ? 'true' : 'false');
+    if (state.answers[state.idx] === origIdx) btn.classList.add('is-picked');
+    btn.innerHTML = '<span class="opt__key">' + 'ABCD'[pos] + '</span>' +
+      '<span class="opt__text">' + q.opts[origIdx].t + '</span>';
+    btn.addEventListener('click', () => pick(origIdx, btn));
+    li.appendChild(btn);
+    box.appendChild(li);
+  });
+
+  // 整块重播入场动画
+  const body = $('#q-body');
+  body.classList.remove('anim');
+  void body.offsetWidth;
+  body.classList.add('anim');
+
+  $('#btn-back').disabled = state.idx === 0;
+  $('#q-tip').textContent = state.idx === TOTAL - 1 ? '最后一题，选完直接出结果' : '选择后自动进入下一题';
+  saveSession();
+}
+
+let lock = false;
+function pick(origIdx, btn){
+  if (lock) return;
+  state.answers[state.idx] = origIdx;   // 覆盖式记录，重复点击不会重复加分
+  lock = true;
+  document.querySelectorAll('#q-opts .opt').forEach(b => b.classList.remove('is-picked'));
+  btn.classList.add('is-picked');
+
+  setTimeout(() => {
+    lock = false;
+    if (state.idx < TOTAL - 1){
+      state.idx++;
+      renderQuestion();
+    } else {
+      finish();
+    }
+  }, AUTONEXT_MS);
+}
+
+function goBack(){
+  if (state.idx === 0) return;
+  state.idx--;
+  renderQuestion();
+}
+
+/* ---------------- 会话存档 ---------------- */
+function saveSession(){
+  try {
+    sessionStorage.setItem(STORE_KEY, JSON.stringify({ answers: state.answers, idx: state.idx }));
+  } catch (e) {}
+}
+function loadSession(){
+  try {
+    const raw = sessionStorage.getItem(STORE_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (!d || !Array.isArray(d.answers) || d.answers.length !== TOTAL) return null;
+    return d;
+  } catch (e) { return null; }
+}
+function clearSession(){ try { sessionStorage.removeItem(STORE_KEY); } catch (e) {} }
+
+/* ---------------- 启动 / 重测 ---------------- */
+function shuffle(arr){
+  for (let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startTest(resume){
+  const saved = resume ? loadSession() : null;
+  state.answers = saved ? saved.answers.slice() : new Array(TOTAL).fill(null);
+  state.idx = saved ? clamp(saved.idx, 0, TOTAL - 1) : 0;
+  // 选项顺序打乱，但评分跟着选项对象走，不会错配
+  state.order = DATA.questions.map(q => shuffle(q.opts.map((_, i) => i)));
+  show('screen-quiz');
+  renderQuestion();
+}
+
+function retest(){
+  clearSession();
+  state.answers = new Array(TOTAL).fill(null);
+  state.idx = 0;
+  state.result = null;
+  startTest(false);
+  toast('已清空上一次的答案');
+}
+
+/* =====================================================================
+   保存结果：把结果页主卡绘制成 1080×1440 的分享图（3:4，适配小红书/朋友圈）
+   ===================================================================== */
+const CARD_W = 1080, CARD_H = 1440;
+
+function drawSpaced(ctx, text, x, y, spacing, align){
+  const chars = Array.from(text);
+  let total = 0;
+  chars.forEach(ch => { total += ctx.measureText(ch).width + spacing; });
+  total -= spacing;
+  let cur = align === 'right' ? x - total : align === 'center' ? x - total / 2 : x;
+  chars.forEach(ch => {
+    ctx.fillText(ch, cur, y);
+    cur += ctx.measureText(ch).width + spacing;
+  });
+  return total;
+}
+
+function wrapLines(ctx, text, maxWidth){
+  const NO_HEAD = '。，、；：？！）」』】…·%)';
+  const lines = [];
+  let line = '';
+  Array.from(text).forEach(ch => {
+    const test = line + ch;
+    if (line && ctx.measureText(test).width > maxWidth){
+      // 避头标点：把上一行最后一个字带下来
+      if (NO_HEAD.includes(ch) && line.length > 1){
+        const last = line.slice(-1);
+        lines.push(line.slice(0, -1));
+        line = last + ch;
+      } else {
+        lines.push(line);
+        line = ch;
+      }
+    } else {
+      line = test;
+    }
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawShareCard(pack){
+  const r = pack.result, sc = pack.sc;
+  const cv = document.createElement('canvas');
+  cv.width = CARD_W; cv.height = CARD_H;
+  const ctx = cv.getContext('2d');
+
+  const SERIF = '"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif';
+  const SANS = '-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif';
+  const MONO = '"SFMono-Regular",Menlo,Consolas,monospace';
+  const INK = '#233240', INK2 = '#46586A', INK3 = '#7E8D98';
+  const CLAY = '#B06A47', LINE = '#E2DACD';
+
+  // 底色 + 网点
+  ctx.fillStyle = '#F5F1E9';
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+  ctx.fillStyle = 'rgba(35,50,64,.055)';
+  for (let x = 6; x < CARD_W; x += 12){
+    for (let y = 6; y < CARD_H; y += 12){
+      ctx.beginPath(); ctx.arc(x, y, .9, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // 顶部柔光
+  const glow = ctx.createRadialGradient(CARD_W / 2, 60, 20, CARD_W / 2, 60, 620);
+  glow.addColorStop(0, 'rgba(255,255,255,.9)');
+  glow.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, CARD_W, 700);
+
+  // 内框
+  ctx.strokeStyle = LINE; ctx.lineWidth = 2;
+  const P = 44;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(P, P, CARD_W - P * 2, CARD_H - P * 2, 28);
+  else ctx.rect(P, P, CARD_W - P * 2, CARD_H - P * 2);
+  ctx.stroke();
+
+  // 顶部品牌行
+  ctx.fillStyle = INK3;
+  ctx.font = '600 22px ' + MONO;
+  drawSpaced(ctx, 'OFFICE SURVIVAL ARCHIVE', 96, 128, 3.4);
+  ctx.font = '600 22px ' + MONO;
+  ctx.textAlign = 'right';
+  drawSpaced(ctx, 'NO.' + resultNo(r) + ' / 33', CARD_W - 96, 128, 3.4, 'right');
+  ctx.textAlign = 'left';
+
+  ctx.strokeStyle = LINE; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(96, 160); ctx.lineTo(CARD_W - 96, 160); ctx.stroke();
+
+  // 图标
+  const icx = CARD_W / 2, icy = 268, icr = 62;
+  const g2 = ctx.createRadialGradient(icx - 20, icy - 22, 8, icx, icy, icr);
+  g2.addColorStop(0, '#FFF7EC');
+  g2.addColorStop(1, '#FBEFE5');
+  ctx.fillStyle = g2;
+  ctx.beginPath(); ctx.arc(icx, icy, icr, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(176,106,71,.3)'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.font = '58px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(r.icon, icx, icy + 3);
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+
+  // 结果名
+  ctx.textAlign = 'center';
+  ctx.fillStyle = INK;
+  ctx.font = '700 88px ' + SERIF;
+  drawSpaced(ctx, r.name, CARD_W / 2, 448, 2, 'center');
+
+  // 装饰短线
+  ctx.fillStyle = CLAY;
+  const lw = 56, lx = CARD_W / 2 - lw / 2;
+  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(lx, 480, lw, 5, 3); ctx.fill(); }
+  else ctx.fillRect(lx, 480, lw, 5);
+
+  // 判词
+  ctx.fillStyle = INK2;
+  ctx.font = '30px ' + SANS;
+  const vLines = wrapLines(ctx, r.verdict, 800).slice(0, 3);
+  let vy = 540;
+  vLines.forEach(l => { ctx.fillText(l, CARD_W / 2, vy); vy += 48; });
+
+  // 关键词
+  ctx.font = '600 24px ' + SANS;
+  const pills = r.kw.map(k => ({ k, w: ctx.measureText(k).width + 52 }));
+  const totalW = pills.reduce((a, p) => a + p.w, 0) + 14 * (pills.length - 1);
+  let px = CARD_W / 2 - totalW / 2;
+  const py = vy + 8;
+  pills.forEach(p => {
+    ctx.fillStyle = 'rgba(251,239,229,.95)';
+    ctx.strokeStyle = 'rgba(176,106,71,.32)'; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(px, py, p.w, 50, 25);
+    else ctx.rect(px, py, p.w, 50);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#8D5134';
+    ctx.textAlign = 'center';
+    ctx.fillText(p.k, px + p.w / 2, py + 33);
+    ctx.textAlign = 'left';
+    px += p.w + 14;
+  });
+
+  // 雷达图
+  const rcx = CARD_W / 2, rcy = 990, R = 168;
+  const angle = (i) => -Math.PI / 2 + i * Math.PI / 4;
+  const pointAt = (i, ratio) => [rcx + Math.cos(angle(i)) * R * ratio, rcy + Math.sin(angle(i)) * R * ratio];
+
+  [1, .75, .5, .25].forEach((k, gi) => {
+    ctx.beginPath();
+    DIMS.forEach((_, i) => {
+      const [x, y] = pointAt(i, k);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    if (gi % 2 === 0) { ctx.fillStyle = 'rgba(226,218,205,.22)'; ctx.fill(); }
+    ctx.strokeStyle = gi === 0 ? '#CFC4B2' : '#E2DACD';
+    ctx.lineWidth = 1.4; ctx.stroke();
+  });
+
+  DIMS.forEach((_, i) => {
+    const [x, y] = pointAt(i, 1);
+    ctx.beginPath(); ctx.moveTo(rcx, rcy); ctx.lineTo(x, y);
+    ctx.strokeStyle = '#E2DACD'; ctx.lineWidth = 1.4; ctx.stroke();
+  });
+
+  ctx.beginPath();
+  DIMS.forEach((d, i) => {
+    const [x, y] = pointAt(i, sc[d] / 100);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(176,106,71,.2)'; ctx.fill();
+  ctx.strokeStyle = CLAY; ctx.lineWidth = 3.4; ctx.lineJoin = 'round'; ctx.stroke();
+
+  DIMS.forEach((d, i) => {
+    const [x, y] = pointAt(i, sc[d] / 100);
+    ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fillStyle = CLAY; ctx.fill();
+
+    const [lx, ly] = pointAt(i, 1.16);
+    ctx.fillStyle = INK3;
+    ctx.font = '600 21px ' + SANS;
+    ctx.textAlign = Math.abs(lx - rcx) < 12 ? 'center' : (lx > rcx ? 'left' : 'right');
+    ctx.fillText(DIM_INFO[d].short, lx, ly + 7);
+    ctx.fillStyle = '#9AA7B0';
+    ctx.font = '500 18px ' + MONO;
+  });
+  ctx.textAlign = 'left';
+
+  // 底部
+  ctx.strokeStyle = LINE; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(96, 1272); ctx.lineTo(CARD_W - 96, 1272); ctx.stroke();
+
+  ctx.fillStyle = INK3;
+  ctx.font = '500 21px ' + MONO;
+  drawSpaced(ctx, 'MATCH ' + Math.round(pack.match) + '%', 96, 1322, 2.6);
+
+  ctx.fillStyle = CLAY;
+  ctx.font = '700 25px ' + SANS;
+  ctx.textAlign = 'right';
+  ctx.fillText('你是哪一号人物？', CARD_W - 96, 1322);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#A9B4BC';
+  ctx.font = '19px ' + SANS;
+  ctx.textAlign = 'center';
+  ctx.fillText('28 道办公室情境题 · 33 号人物 · 仅供娱乐与自我观察', CARD_W / 2, 1372);
+  ctx.textAlign = 'left';
+
+  return cv;
+}
+
+/* ---------------- 保存 / 分享 ---------------- */
+let lastCardUrl = null;
+
+function openSheet(canvas, name){
+  const url = canvas.toDataURL('image/png');
+  lastCardUrl = url;
+  $('#sheet-img').src = url;
+  const sheet = $('#sheet');
+  sheet.hidden = false;
+  sheet.classList.add('is-on');
+  document.body.style.overflow = 'hidden';
+
+  const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  $('#sheet-hint').textContent = isTouch
+    ? '长按图片保存到相册；也可以点下方按钮下载'
+    : '已生成 1080×1440 图片，可点下方按钮保存';
+}
+
+function closeSheet(){
+  const sheet = $('#sheet');
+  sheet.classList.remove('is-on');
+  sheet.hidden = true;
+  document.body.style.overflow = '';
+}
+
+function saveResult(){
+  if (!state.result){ toast('还没有结果可以保存'); return; }
+  const r = state.result.result;
+  try {
+    const cv = drawShareCard(state.result);
+    openSheet(cv, r.name);
+  } catch (e){
+    console.error(e);
+    toast('生成图片失败了，可以试试截图保存');
+  }
+}
+
+function downloadCard(){
+  if (!lastCardUrl) return;
+  const a = document.createElement('a');
+  a.href = lastCardUrl;
+  a.download = '办公室生存图鉴-' + (state.result ? state.result.result.name : '结果') + '.png';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  toast('已保存到下载文件夹');
+}
+
+function copyText(){
+  if (!state.result){ toast('还没有结果'); return; }
+  const r = state.result.result;
+  const text = '《办公室生存图鉴：你是哪一号人物？》\n'
+    + '我是第 ' + resultNo(r) + ' 号人物「' + r.name + '」\n'
+    + r.verdict + '\n'
+    + '关键词：' + r.kw.join(' / ');
+
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    toast(ok ? '文字版已复制' : '复制失败，请手动选择文字');
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(() => toast('文字版已复制'), fallback);
+  } else fallback();
+}
+
+/* ---------------- 事件 ---------------- */
+$('#btn-start').addEventListener('click', () => startTest(true));
+$('#btn-back').addEventListener('click', goBack);
+$('#btn-retest').addEventListener('click', retest);
+$('#btn-save').addEventListener('click', saveResult);
+$('#btn-home').addEventListener('click', () => { clearSession(); show('screen-intro'); });
+$('#btn-copy').addEventListener('click', copyText);
+$('#sheet-close').addEventListener('click', closeSheet);
+$('#sheet-download').addEventListener('click', downloadCard);
+$('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') closeSheet(); });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('#sheet').classList.contains('is-on')){ closeSheet(); return; }
+  if (!$('#screen-quiz').classList.contains('is-active') || lock) return;
+  const k = e.key.toUpperCase();
+  if (k.length === 1 && 'ABCD'.includes(k)){
+    const btns = document.querySelectorAll('#q-opts .opt');
+    const i = 'ABCD'.indexOf(k);
+    if (btns[i]) { e.preventDefault(); btns[i].click(); }
+  }
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); goBack(); }
+});
+
+/* ---------------- 初始化 ---------------- */
+(function init(){
+  const cat = $('#catalog');
+  DATA.results.forEach(r => cat.appendChild(el('span', 'chip', r.name)));
+  $('#r-total').textContent = '/ ' + DATA.results.length;
+  document.documentElement.style.setProperty('--total', TOTAL);
+
+  const qs = new URLSearchParams(location.search);
+  const rid = qs.get('r');
+  if (rid){
+    const r = DATA.results.find(x => x.id === rid);
+    if (r){
+      // 预览某个档案：按原型画像反推维度分，仅供查看，不算个人结果
+      const sc = {};
+      DIMS.forEach((d, i) => sc[d] = r.dims[i]);
+      const pack = computeResult(sc);
+      renderResult(pack);
+      $('#r-match').textContent = '示例';
+      $('#btn-save').disabled = true;
+      $('#btn-copy').disabled = true;
+      show('screen-result');
+      return;
+    }
+  }
+
+  const saved = loadSession();
+  if (saved && saved.answers.some(a => a != null)){
+    $('#btn-start').innerHTML = '继续上次测试 <span class="hint" style="color:#FFF9F3;opacity:.75">（第 ' +
+      (saved.idx + 1) + ' 题）</span>';
+  }
+})();
+</script>
+</body>
+</html>
