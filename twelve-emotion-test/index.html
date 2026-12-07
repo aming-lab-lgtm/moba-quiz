@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="十二系情感人格测试 · 32 道情境题，看见你在亲密关系里的自然反应。娱乐与自我觉察向，非心理诊断。">
+<title>十二系情感人格测试 · @山茶屿洺</title>
+<style>
+/* ============================================================
+   十二系情感人格测试 · 单文件本地版
+   莫兰迪色系 / 纯原生 HTML + CSS + JS / 数据仅存本地
+   ============================================================ */
+:root{
+  --bg:#F3F0EA;
+  --card:#FBF9F5;
+  --oat:#E8E1D7;
+  --green:#89968A;
+  --green-deep:#5E6B5F;
+  --blue:#8796A3;
+  --pink:#B99A9A;
+  --rose-deep:#8A6360;
+  --blue-deep:#5B6874;
+  --clay:#A78370;
+  --ink:#4D514E;
+  --ink-soft:#6B6F6B;
+  --muted:#67655E;
+  --line:#D8D3CB;
+  --line-soft:#E4DFD6;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(77,81,78,.04),0 8px 26px rgba(77,81,78,.05);
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.85;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+}
+/* 纸面质感：极淡的横向纹理，避免纯平 */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(0deg,rgba(77,81,78,.014) 0 1px,transparent 1px 4px);
+  opacity:.55;
+}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:.02em;margin:0;line-height:1.45}
+p{margin:0 0 1em}
+a{color:var(--green-deep);text-decoration:none;border-bottom:1px solid rgba(137,150,138,.4)}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+[hidden]{display:none !important}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(243,240,234,.86);
+  backdrop-filter:saturate(120%) blur(10px);
+  -webkit-backdrop-filter:saturate(120%) blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.topbar .inner{
+  max-width:760px;margin:0 auto;padding:11px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.brand{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:14px;letter-spacing:.06em;color:var(--ink)}
+.brand .at{color:var(--green-deep)}
+.brand .sep{color:var(--line);font-size:12px}
+.brand .sub{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.topnav{display:flex;gap:4px;flex-shrink:0}
+.topnav button{
+  background:none;border:1px solid transparent;border-radius:999px;
+  padding:5px 12px;font-size:12.5px;letter-spacing:.05em;color:var(--ink-soft);
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.topnav button:hover{background:var(--oat);color:var(--ink)}
+.topnav button[aria-current="true"]{border-color:var(--line);color:var(--ink);background:rgba(232,225,215,.6)}
+
+/* ---------- 通用组件 ---------- */
+.view{padding:40px 0 64px;position:relative;z-index:1}
+.card{
+  background:var(--card);
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:26px 26px;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:50px;padding:0 30px;
+  border-radius:999px;border:1px solid #687669;
+  background:#687669;color:#FCFBF8;
+  font-size:15.5px;letter-spacing:.09em;
+  transition:transform .16s ease,background .2s ease,box-shadow .2s ease,color .2s ease;
+  box-shadow:0 6px 18px rgba(104,118,105,.22);
+}
+.btn:hover{background:#5E6C60;border-color:#5E6C60;box-shadow:0 9px 22px rgba(104,118,105,.26)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none}
+.btn.ghost{
+  background:transparent;color:var(--ink);border-color:var(--line);
+  box-shadow:none;min-height:44px;padding:0 20px;font-size:14px;
+}
+.btn.ghost:hover{background:var(--oat);border-color:var(--line);color:var(--ink)}
+.btn.small{min-height:38px;padding:0 16px;font-size:13px}
+.btn.danger{background:transparent;border-color:#C2A5A0;color:#9A6B64;box-shadow:none}
+.btn.danger:hover{background:rgba(185,154,154,.14);border-color:#9A6B64}
+.eyebrow{
+  font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:14px;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(232,225,215,.5);
+  font-size:12.5px;letter-spacing:.05em;color:var(--ink-soft);
+}
+.chip.ghost{background:transparent}
+.rule{height:1px;background:var(--line-soft);border:0;margin:34px 0}
+.sig{font-family:var(--serif);letter-spacing:.1em;color:var(--muted);font-size:12.5px}
+.sig b{color:var(--green-deep);font-weight:600}
+.muted{color:var(--muted);font-size:13.5px;line-height:1.8}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* ---------- 首页 ---------- */
+.hero{padding:26px 0 8px}
+.hero .kicker{
+  font-size:11.5px;letter-spacing:.3em;color:var(--green-deep);margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(34px,7.2vw,52px);
+  line-height:1.24;letter-spacing:.04em;margin-bottom:16px;
+}
+.hero h1 .thin{display:block;font-size:.38em;letter-spacing:.34em;color:var(--muted);font-family:var(--sans);margin-top:16px;font-weight:400}
+.hero .lede{
+  font-size:16.5px;color:var(--ink-soft);max-width:34em;margin:0 0 26px;
+}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.start-block{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:12px}
+.resume-banner{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  background:rgba(232,225,215,.55);border:1px solid var(--line);
+  border-radius:12px;padding:16px 18px;margin:0 0 26px;
+}
+.resume-banner .t{font-size:14px;color:var(--ink)}
+.resume-banner .t span{color:var(--muted);font-size:12.5px;display:block;margin-top:3px}
+.resume-actions{display:flex;gap:8px;flex-wrap:wrap}
+.notes{margin-top:44px;display:grid;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+.notes .item{background:var(--card);padding:18px 20px}
+.notes .item h3{font-size:13px;letter-spacing:.12em;color:var(--green-deep);margin-bottom:6px;font-family:var(--sans);font-weight:600}
+.notes .item p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+
+/* ---------- 答题页 ---------- */
+.quiz-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.q-count{font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:var(--muted)}
+.q-count .now{color:var(--ink);font-size:20px;margin-right:2px}
+.q-scene{font-size:11.5px;letter-spacing:.16em;color:var(--green-deep)}
+.progress{height:2px;background:var(--line-soft);border-radius:2px;overflow:hidden;margin-bottom:34px}
+.progress .bar{height:100%;width:0;background:var(--green);transition:width .32s cubic-bezier(.4,0,.2,1)}
+.q-text{
+  font-size:clamp(20px,4.4vw,25px);line-height:1.68;letter-spacing:.015em;
+  margin-bottom:28px;min-height:2em;
+}
+.q-text .num{color:var(--line);font-family:var(--serif);margin-right:10px;font-size:.8em}
+.options{display:grid;gap:10px;margin-bottom:32px}
+.opt{
+  display:flex;align-items:flex-start;gap:14px;text-align:left;width:100%;
+  background:var(--card);border:1px solid var(--line-soft);border-radius:12px;
+  padding:17px 18px;color:var(--ink);font-size:15.5px;line-height:1.7;
+  transition:border-color .18s ease,background .18s ease,transform .12s ease,box-shadow .18s ease;
+  position:relative;
+}
+.opt:hover{border-color:#C8C1B5;background:#FEFDFA}
+.opt:active{transform:scale(.995)}
+.opt .key{
+  flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;letter-spacing:.04em;color:var(--muted);margin-top:1px;
+  transition:all .18s ease;font-family:var(--serif);
+}
+.opt .txt{flex:1}
+.opt[aria-checked="true"]{
+  border-color:var(--green);background:rgba(137,150,138,.09);
+  box-shadow:0 0 0 1px rgba(137,150,138,.35) inset;
+}
+.opt[aria-checked="true"] .key{background:var(--green-deep);border-color:var(--green-deep);color:#FCFBF8}
+.quiz-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.quiz-hint{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.quiz-brand{display:flex;justify-content:center;margin-top:38px}
+
+/* ---------- 结果页 ---------- */
+.cover{
+  padding:38px 30px 34px;
+  background:var(--card);
+  border:1px solid var(--line-soft);border-radius:16px;box-shadow:var(--shadow);
+  margin-bottom:18px;position:relative;overflow:hidden;
+}
+.cover::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(135,150,163,.16),rgba(135,150,163,0) 70%);
+}
+.cover .date{font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:16px}
+.cover h2{font-size:clamp(38px,9vw,56px);letter-spacing:.08em;line-height:1.2;margin-bottom:8px}
+.cover .en{font-size:11.5px;letter-spacing:.34em;color:var(--green-deep);margin-bottom:20px;text-transform:uppercase}
+.cover .tagline{font-size:16px;color:var(--ink-soft);max-width:30em;margin-bottom:26px;line-height:1.9}
+.top3{display:flex;flex-wrap:wrap;gap:8px}
+.top3 .chip{background:rgba(137,150,138,.1);border-color:rgba(137,150,138,.35);color:var(--ink)}
+.top3 .chip .p{color:var(--green-deep);font-size:11.5px}
+.duo-note{
+  margin-top:22px;padding:14px 16px;border-left:2px solid var(--pink);
+  background:rgba(185,154,154,.08);border-radius:0 8px 8px 0;
+  font-size:13.5px;color:var(--ink-soft);line-height:1.85;
+}
+.duo-note b{color:var(--rose-deep);font-weight:600}
+
+.block{margin-top:16px}
+.block-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.block-head .idx{font-family:var(--serif);font-size:12px;color:var(--line);letter-spacing:.1em}
+.block-head h3{font-size:19px;letter-spacing:.05em}
+.block p{font-size:15px;color:var(--ink-soft);line-height:1.95;margin:0 0 12px}
+.block p:last-child{margin-bottom:0}
+ul.clean{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.clean li{
+  position:relative;padding-left:18px;font-size:14.6px;color:var(--ink-soft);line-height:1.9;
+}
+ul.clean li::before{
+  content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;
+  background:var(--green);opacity:.65;
+}
+ul.clean.warn li::before{background:var(--clay);opacity:.7}
+.two-col{display:grid;gap:16px}
+@media(min-width:680px){.two-col{grid-template-columns:1fr 1fr}}
+.mini-card{
+  background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:20px 20px;
+}
+.mini-card h4{font-size:14px;letter-spacing:.1em;color:var(--green-deep);margin-bottom:10px;font-family:var(--sans);font-weight:600}
+.mini-card p{margin:0;font-size:14.2px;color:var(--ink-soft);line-height:1.9}
+.assist{display:grid;gap:14px}
+.assist .mini-card h4{color:var(--blue-deep)}
+.assist .mini-card .role{font-size:11.5px;letter-spacing:.16em;color:var(--muted);display:block;margin-bottom:6px}
+
+/* 分布图 */
+.dist-wrap{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:22px 20px 18px}
+.radar-box{display:flex;justify-content:center;margin-bottom:8px}
+canvas#radar{width:100%;max-width:420px;height:auto;display:block}
+.bars{display:grid;gap:9px;margin-top:6px}
+.bar-row{display:grid;grid-template-columns:72px 1fr 46px;align-items:center;gap:10px;font-size:13px}
+.bar-row .nm{color:var(--ink-soft);letter-spacing:.05em;white-space:nowrap}
+.bar-row .track{
+  display:block;position:relative;height:8px;background:var(--oat);
+  border-radius:99px;overflow:hidden;
+}
+.bar-row .fill{
+  display:block;height:100%;border-radius:99px;background:var(--green);
+  width:0;transition:width .7s cubic-bezier(.3,0,.2,1);
+}
+.bar-row.top .nm{color:var(--ink);font-weight:600}
+.bar-row.top .fill{background:var(--clay)}
+.bar-row .pct{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+
+/* 收尾 */
+.closing{
+  margin-top:30px;padding:30px 26px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(232,225,215,.55),rgba(232,225,215,.25));
+  border:1px solid var(--line-soft);text-align:center;
+}
+.closing p{font-family:var(--serif);font-size:16.5px;color:var(--ink);line-height:2;margin:0 0 18px}
+.result-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px;
+}
+.result-actions .btn{
+  width:100%;min-height:50px;padding:0 12px;font-size:14.5px;letter-spacing:.06em;
+}
+@media(max-width:360px){
+  .result-actions{grid-template-columns:1fr}
+}
+
+/* ---------- 历史记录 ---------- */
+.hist-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.hist-list{display:grid;gap:12px}
+.hist-item{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:18px 20px;
+}
+.hist-main{min-width:0}
+.hist-date{font-size:11.5px;letter-spacing:.12em;color:var(--muted);margin-bottom:5px}
+.hist-type{font-family:var(--serif);font-size:19px;letter-spacing:.06em;margin-bottom:4px}
+.hist-sub{font-size:12.5px;color:var(--muted)}
+.hist-acts{display:flex;gap:8px;flex-wrap:wrap}
+.empty{
+  text-align:center;padding:56px 20px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);
+}
+.empty p{margin-bottom:18px;font-size:14px}
+
+/* ---------- 弹窗 ---------- */
+.modal-mask{
+  position:fixed;inset:0;z-index:80;background:rgba(77,81,78,.32);
+  display:flex;align-items:center;justify-content:center;padding:22px;
+  animation:fade .18s ease both;
+}
+.modal{
+  width:100%;max-width:420px;background:var(--card);border-radius:16px;
+  border:1px solid var(--line-soft);box-shadow:0 24px 60px rgba(77,81,78,.2);
+  padding:26px 24px 20px;animation:pop .2s cubic-bezier(.2,.9,.3,1.2) both;
+}
+.modal h3{font-size:18px;margin-bottom:10px}
+.modal .body{font-size:14px;color:var(--ink-soft);line-height:1.9;margin-bottom:20px}
+.modal .body p{margin:0 0 8px}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+
+/* ---------- 提示条 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translate(-50%,14px);
+  background:rgba(77,81,78,.94);color:#F7F5F1;font-size:13.5px;
+  padding:11px 20px;border-radius:999px;z-index:90;opacity:0;pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 页脚 ---------- */
+.site-foot{
+  border-top:1px solid var(--line-soft);padding:26px 0 40px;margin-top:10px;position:relative;z-index:1;
+}
+.site-foot .inner{
+  max-width:760px;margin:0 auto;padding:0 22px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.site-foot .l{font-size:12px;color:var(--muted);letter-spacing:.06em;line-height:1.9}
+.site-foot .sig{font-size:12px}
+
+/* ---------- 打印 ---------- */
+@media print{
+  :root{--bg:#fff;--card:#fff}
+  body{background:#fff;color:#333;font-size:11.5pt}
+  body::before{display:none}
+  .topbar,.site-foot .l,.result-actions,.no-print,.modal-mask,.toast,.topnav{display:none !important}
+  .view{padding:0}
+  .cover,.card,.mini-card,.dist-wrap,.closing{box-shadow:none;border-color:#ddd;break-inside:avoid}
+  .cover{border-bottom:1px solid #ddd;border-radius:0;padding:0 0 18px}
+  .block{break-inside:avoid}
+  .closing{background:none}
+  a{color:#333;border:0}
+  .print-only{display:block !important}
+  .bars .fill{transition:none}
+}
+
+/* ---------- 动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+
+/* ---------- 窄屏 ---------- */
+@media(max-width:480px){
+  .wrap{padding:0 18px}
+  .topbar .inner{padding:10px 18px}
+  .brand .sub{display:none}
+  .view{padding:28px 0 52px}
+  .card,.cover{padding:22px 18px}
+  .opt{padding:15px 15px;font-size:15px;gap:11px}
+  .q-text{margin-bottom:22px}
+  .btn{width:100%;padding:0 20px}
+  .quiz-nav .btn{width:auto;min-width:104px}
+  .start-block .btn{width:100%}
+  .hist-item{padding:16px}
+  .bars .bar-row{grid-template-columns:62px 1fr 42px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <div class="brand">
+      <span class="at">@山茶屿洺</span>
+      <span class="sep">·</span>
+      <span class="sub">十二系情感人格测试</span>
+    </div>
+    <nav class="topnav" aria-label="主导航">
+      <button type="button" data-go="home">首页</button>
+      <button type="button" data-go="history">历史记录</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+  <!-- ================= 首页 ================= -->
+  <section class="view" id="view-home">
+    <div class="wrap">
+      <div class="hero">
+        <div class="kicker">TWELVE EMOTIONAL TENDENCIES</div>
+        <h1>十二系情感人格测试<span class="thin">在亲密关系里，你更像哪一种人</span></h1>
+        <p class="lede">
+          32 道情境题，关于暧昧、靠近、争执、疏离和重新连接。
+          它不是给你一个标签，而是帮你看见：在关系里，你通常会先做什么、怕什么、又想要什么。
+        </p>
+        <div class="meta-row">
+          <span class="chip">32 道情境题</span>
+          <span class="chip">约 8 分钟</span>
+        </div>
+
+        <div id="resumeBox" hidden></div>
+
+        <div class="start-block">
+          <button type="button" class="btn" id="btnStart">开始测试</button>
+          <span class="muted">没有对错，选最接近你第一反应的那一个。</span>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="item">
+          <h3>这是什么</h3>
+          <p>一款娱乐与自我觉察向的情感倾向测试，用十二个名字描述人在亲密关系中的不同策略。所有题目与文案均为原创，不参考、不复制任何现成测试的原题与报告。</p>
+        </div>
+        <div class="item">
+          <h3>它不是什么</h3>
+          <p>不是心理诊断，不是临床量表，也不具备科学测量效度。十二系没有高低好坏，任何一类都不等于“渣”“作”或“恋爱脑”。你随时可以不同意测试结果。</p>
+        </div>
+        <div class="item">
+          <h3>数据在哪里</h3>
+          <p>全部保存在你当前浏览器的本地存储中，不上传、不联网、不需要账号。清除浏览器数据、更换设备或使用无痕模式，可能导致记录丢失，且无法跨设备同步。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 答题页 ================= -->
+  <section class="view" id="view-quiz" hidden>
+    <div class="wrap">
+      <div class="quiz-top">
+        <div class="q-count"><span class="now" id="qNow">1</span>/ <span id="qTotal">32</span></div>
+        <div class="q-scene" id="qScene"></div>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="32" aria-valuenow="1" id="progressBar">
+        <div class="bar" id="progressFill"></div>
+      </div>
+
+      <div id="quizBody"></div>
+
+      <div class="quiz-nav">
+        <button type="button" class="btn ghost" id="btnPrev">上一题</button>
+        <span class="quiz-hint" id="quizHint">选择一项后继续</span>
+        <button type="button" class="btn" id="btnNext" disabled>下一题</button>
+      </div>
+
+      <div class="quiz-brand sig"><b>@山茶屿洺</b> · 十二系情感人格测试</div>
+    </div>
+  </section>
+
+  <!-- ================= 结果页 ================= -->
+  <section class="view" id="view-result" hidden>
+    <div class="wrap">
+      <div id="resultBody"></div>
+    </div>
+  </section>
+
+  <!-- ================= 历史记录 ================= -->
+  <section class="view" id="view-history" hidden>
+    <div class="wrap">
+      <div class="hist-head">
+        <div>
+          <div class="eyebrow">HISTORY</div>
+          <h2 style="font-size:26px">本机历史记录</h2>
+        </div>
+        <button type="button" class="btn ghost small" id="btnClearAll">清空全部</button>
+      </div>
+      <p class="muted" style="margin-bottom:22px">
+        只在这台设备的这个浏览器里保存，最多保留最近 30 条。删除后无法恢复。
+      </p>
+      <div class="hist-list" id="histList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="inner">
+    <div class="l">娱乐与自我觉察工具 · 非心理诊断<br>数据仅保存在当前浏览器</div>
+    <div class="sig">@山茶屿洺 · 让每一种情感，都有自己的名字</div>
+  </div>
+</footer>
+
+<div id="modalRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   数据层
+   ============================================================ */
+"use strict";
+
+var SCHEMA_VERSION = 1;
+var TEST_VERSION = "1.0.0";
+var REPORT_VERSION = "1.0.0";
+var KEY_PREFIX = "scsl.v1.";
+var K_PROGRESS = KEY_PREFIX + "progress";
+var K_HISTORY  = KEY_PREFIX + "history";
+var HISTORY_MAX = 30;
+
+/* ---------- 十二系人格定义 ---------- */
+var TYPE_ORDER = ["gravity","buoyancy","radio","deepsea","moonlight","landmine","yujiao","aoshen","sober","guardian","reliant","light"];
+
+var TYPES = {
+  gravity: {
+    name: "重力系", en: "GRAVITY", color: "#89968A",
+    tagline: "你给关系的是重量，也希望它被同样认真地接住。",
+    quote: "喜欢不是随口说的，是愿意为你调整生活的顺序。",
+    base: "你进入关系的方式是往下扎根。别人还在试探水温，你已经在想这段关系值不值得认真。你不擅长敷衍的亲密，一旦确认，会主动腾出时间、改掉习惯、把对方写进自己的计划里。你看重的不是热闹，而是两个人都清楚“我们是认真的”。这份重量让别人安心，也让你自己安心。代价是，你很难对“再看看”“随便吧”这样的态度保持平常心——对你来说，模糊本身就是一种回答。",
+    desire: "你希望被明确地选中：不是顺手，不是刚好，而是在有别的选项时依然选你。承诺被当真、计划里有你，会让你踏实下来。你不需要天天被表白，但需要知道这段关系在对方那里是有分量的。",
+    instinct: "暧昧时你会主动往前推一步；冲突时你倾向把问题摊开讲，而不是绕过去；对方退一步，你会先判断这是不是信号；关系升温时，你会自然而然地开始谈以后。你很少同时经营多条线，因为你在意的是深度，不是数量。",
+    worry: "你担心自己的认真被当成压力，担心“我太在意”变成关系里的负担；也怕在对方心里，自己只是“还不错”的那一个，随时可以被替换。你更怕的是，投入了很多之后才发现，两个人对这段关系的定义并不一样。",
+    misread: "你的坚持容易被看成控制，你的认真容易被当成“要求太多”。其实你只是需要确认，这份关系对双方都是重要的。当你说“我们能不能说清楚”时，你要的不是审问，而是一份对等的诚意。",
+    strengths: [
+      "说到做到，承诺在你这里有分量，对方不必反复确认你的态度。",
+      "冲突时愿意面对问题本身，不回避、不冷战，问题更容易真正被解决。",
+      "会主动为关系腾出时间与空间，让对方感到自己是被优先对待的。"
+    ],
+    blindspots: [
+      "容易把自己的节奏当成两个人的节奏，让对方有被推着走的感觉。",
+      "对方状态慢一点时，你容易把它解读成“不够爱”，于是更用力地推进。",
+      "习惯用“我们以后”表达在意，却很少说当下那句柔软的话。"
+    ],
+    manual: "对方可以这样对你：把决定说清楚，哪怕答案是“我需要一点时间”；重视你提出的计划，别用敷衍的“都行”回应。你可以这样表达：把“你应该懂”换成“我希望你能……”，让对方明白，那份重量来自在意，不是考核。",
+    fit: "与清醒系、守护系、电波系相处较顺：清醒系给你清晰的边界，让你不必靠试探获得安全感；守护系和电波系接得住你的认真，也愿意一起把话说透。",
+    friction: "与浮力系、轻浮系容易磨合：他们要空间、要轻盈，你要确定、要重量，节奏常常错位，你会觉得对方不上心，对方会觉得你太急。缓和建议是提前约定“多久确认一次”，把不确定变成可预期，而不是靠猜。",
+    growth: [
+      "把“确认”和“控制”分开：需要承诺时直接说需要，而不是用检查来获得安全感。",
+      "允许关系有慢的部分，慢不等于不认真，有些东西就是需要时间才长得出来。",
+      "在谈以后之前，先说一句当下真实的感受，让对方先感受到你，再听到你的计划。"
+    ],
+    outro: "你的重量不是负担，是有人愿意接住的东西。慢慢来，别把认真用成了自我消耗。",
+    modifier: "当你身上有重力系的成分，主人格会多一层“认真”的底色：让轻快的人开始考虑以后，让敏感的人多一份笃定，也让你在关系里更难接受敷衍。"
+  },
+
+  buoyancy: {
+    name: "浮力系", en: "BUOYANCY", color: "#8796A3",
+    tagline: "你需要的是能呼吸的亲密，而不是被爱淹没。",
+    quote: "亲近不等于贴着，留一点空隙，反而更想靠近。",
+    base: "你在关系里最自然的状态是轻的。你喜欢两个人在一起时的松弛感：可以一起笑、一起发呆，也可以各自忙各自的，晚一点再说话。你不认为“随时在线”等于在乎，也不觉得需要把每一分钟都交给对方。你给关系留出空隙，是因为你相信，真正稳定的东西不需要一直抓着。这份轻盈让相处变得舒服，也让你在压力大的关系里很快想退。你怕的不是亲密，是被吞没。",
+    desire: "你希望关系里有“不用解释的自由”：可以暂时不回消息，可以有自己的周末，也可以在不开心时先自己待一会儿，而不被理解成疏远。你要的亲密是有弹性的，靠得近，也散得开。",
+    instinct: "暧昧时你顺着感觉走，不太急着定义；冲突时你倾向先离开现场，等情绪落地再回来；对方靠得太近，你会本能地退半步；关系稳定后，你会先松一口气，然后才慢慢投入。",
+    worry: "你担心被说“不够爱”，担心自己的松弛被当成敷衍；也怕一旦表现得太认真，就失去了原本的空间。你更怕的是关系变成一张时刻要打卡的表格。",
+    misread: "你的“没事”常常被读成冷淡，你的留白常常被读成不在乎。其实你只是把情绪放在自己这里处理，处理完了，你还是会回来。你不是不靠近，只是不贴着。",
+    strengths: [
+      "相处不给人压力，对方在你身边容易放松，关系里的紧张感会被你稀释。",
+      "尊重彼此的独立性，不把关系变成捆绑，也不要求对方时时报备。",
+      "情绪来得快去得也快，不长期记仇，冲突后更容易重新开始。"
+    ],
+    blindspots: [
+      "退得太快时，对方会觉得被推开，却不知道发生了什么。",
+      "用“顺其自然”回避关键对话，小问题会拖成积压。",
+      "难过时习惯自己消化，对方失去了靠近你的机会，也就慢慢不再问了。"
+    ],
+    manual: "对方可以这样对你：给空间，但别消失；说清楚“我只是需要一会儿”，而不是突然沉默。你可以这样表达：把“别管我”换成“我需要半小时，之后我们聊”，让对方知道，那段空隙不是拒绝。",
+    fit: "与清醒系、轻浮系、电波系较适配：清醒系懂边界，不会把你的空间当成问题；轻浮系和电波系都不急着占有，节奏容易对上。",
+    friction: "与重力系、依赖系容易磨合：他们需要确定感和高频回应，你的“再等等”会被读成不在意，而他们的靠近又让你想退。缓和建议是约定一个最低联系频率，把自由放进可预期的框架里。",
+    growth: [
+      "练习说出“我在意，只是我需要空间”，别让沉默替你把话说完。",
+      "重要的事不要等“自然发生”，主动约一次对话，把主动权拿在手里。",
+      "留意自己退后的那个动作，问问那是需要空间，还是在躲。"
+    ],
+    outro: "轻不是不认真，是你爱人的方式。给自己留白，也给对方一个可以落脚的地方。",
+    modifier: "当你身上有浮力系的成分，主人格会被松绑一些：让紧绷的人学会留白，让沉重的关系多一点呼吸，也让你在压力上来时先退半步。"
+  },
+
+  radio: {
+    name: "电波系", en: "SIGNAL", color: "#7E8C99",
+    tagline: "你要的不是陪伴，是有人真的接收到你。",
+    quote: "聊到凌晨三点不稀奇，稀奇的是他听懂了你没说出口的那半句。",
+    base: "你判断一段关系的方式是“能不能聊到一起”。对你来说，同频比热烈更重要：一个眼神、一句只有你们懂的话、一段舒服的沉默，都比表面的甜蜜更有分量。你会为了一次真正的交流记很久，也会因为对方听不懂而迅速冷却。你需要的关系是有精神密度的，能讨论、能交换、能在对方身上看见新的自己。你的门槛不在外形和条件，而在“和你说话的时候，他是不是真的在”。",
+    desire: "你希望被理解到语言之外：不用解释太多，对方就能接住你的意思；你希望关系里一直有新的东西可以聊，两个人都在长，而不是只剩日常。",
+    instinct: "暧昧时你先看交流质量，聊得动才走得近；冲突时你想把逻辑和感受都讲清楚；对方敷衍回应，你会很快失去兴趣；关系深入后，你更在意有没有共同的精神生活。",
+    worry: "你怕自己说得太多、太深，让对方觉得累；也怕在一段关系里，最后只剩下柴米油盐，没有一句真正的话。你更怕的是，两个人明明在一起，却各自孤独。",
+    misread: "你的“想聊清楚”容易被当成较真，你的挑剔容易被当成难相处。其实你只是需要被真的听懂——你不是在考对方，你是在确认我们还连着。",
+    strengths: [
+      "能给对方带来新的视角和想法，关系里有持续的活水。",
+      "擅长把感受说清楚，很多误会因为你的表达而提前化解。",
+      "重视精神上的忠诚，不容易被表面的热闹打动，也不轻易敷衍。"
+    ],
+    blindspots: [
+      "对“没共鸣”过于敏感，可能错过一个正在慢慢靠近、只是表达方式不同的人。",
+      "习惯用讨论处理情绪，而对方那一刻可能只需要被抱一下。",
+      "要求偏高，容易让对方有“永远答不对”的压力，久了就不敢开口。"
+    ],
+    manual: "对方可以这样对你：认真回应你说的话，哪怕只是“我听到了”；不懂就问，别假装懂，你一眼就能看出来。你可以这样表达：把“你不懂我”换成“我想说的是……你听到的是不是这个意思”，把共鸣变成两个人一起搭的东西。",
+    fit: "与深海系、月光系、重力系较适配：深海系懂沉默里的内容，月光系接得住你的细腻，重力系愿意认真对待每一次对话。",
+    friction: "与轻浮系、浮力系容易磨合：他们更在意当下的轻松，你的深度追问会显得有压力。缓和建议是把“深聊”和“随便聊”分开，不必每次都要对方站在同一层，也不必把浅聊当成背叛。",
+    growth: [
+      "允许一些对话是浅的，浅也是一种靠近，不是每一次都要抵达深处。",
+      "情绪上来时先说“我需要什么”，而不是先分析问题，人比道理先到。",
+      "把“他不懂”当成邀请，而不是判决，给彼此一点调频的时间。"
+    ],
+    outro: "你想要的从来不是热闹，是被接收。会有人愿意调到你这一频道，只是需要一点时间。",
+    modifier: "当你身上有电波系的成分，主人格会加上“被理解”的刚需：让行动派学会开口表达，让沉默的人找到语言，也让你对敷衍格外敏感。"
+  },
+
+  deepsea: {
+    name: "深海系", en: "DEEP SEA", color: "#6F7F8A",
+    tagline: "你的感情都在很深的地方，只是不常浮上来。",
+    quote: "我不是没有说，我是在等一个安全的时刻。",
+    base: "你的情绪来得深，也收得住。别人看到的是你的平静，你自己知道水面下有多少东西在流动。你习惯先消化，再决定要不要说；不是不信任，而是你需要确认，说出来不会被轻看。你对关系的投入是缓慢而彻底的：一旦把人放进心里，就很难真的移开。你不太会争，也不太会闹，但你会记得每一件小事。你的沉默不是空白，是正在整理。你不擅长在人多的时候表达，却能在只有两个人的房间里，说出很重的话。",
+    desire: "你希望有人愿意等你开口，不催、不逼，也不因为你话少就走开；你希望自己的深沉被当成一种质地，而不是需要被纠正的缺陷。你要的不是热闹的回应，而是那种“我一直在”的确定。",
+    instinct: "暧昧时你观察很久才动，动之前已经在心里走过一遍；冲突时你先退到心里，把话反复掂量；失望时你不说，只是慢慢安静下来；亲密升级时，你会一点点交出更里面的部分。",
+    worry: "你担心说出来被敷衍，担心太浓的情绪吓到对方；也怕自己永远是那个“看起来没事”的人，久而久之，连自己都信了。你更怕的是，有一天想说，却发现已经没有人在听。",
+    misread: "你的克制常被读成冷淡，你的不争常被读成不在乎。其实你只是把重量放在了看不见的地方——你不是没有情绪，你是把情绪都收在了水面以下。",
+    strengths: [
+      "情绪稳定，不会把波动甩给对方，在你身边容易感到安全。",
+      "记得细节，往往比对方自己更早察觉他不对劲。",
+      "一旦承诺就很稳，不轻易动摇，也不轻易放弃。"
+    ],
+    blindspots: [
+      "长期不说，对方会以为你真的没事，慢慢就不再问了。",
+      "把“等对方懂”当成默契的考验，委屈会一点点积累。",
+      "难过时用沉默表达，对方接收到的是距离，而不是求助。"
+    ],
+    manual: "对方可以这样对你：给一点耐心，不追问，但要留着门；注意到你的安静，轻声问一次，不用逼答案。你可以这样表达：从“我没事”往前一步，说“我有点低落，现在还说不清，但我想让你知道”。",
+    fit: "与电波系、月光系、守护系较适配：他们不急着要答案，愿意陪你在深处待一会儿，也听得懂你没说完的话。",
+    friction: "与轻浮系、地雷系容易磨合：一个太快，一个太急，都会让你的深水起浪。缓和建议是明确告诉对方你的节奏——你需要时间，但不是拒绝；说清楚一次，比让对方猜十次都有用。",
+    growth: [
+      "把“说了也没用”换成“我先说一句试试”，很多门是从一句话开始开的。",
+      "允许自己在安全的人面前不完整，不必每次都做那个最稳的人。",
+      "情绪积压到临界之前，主动开一次口，而不是等到不得不爆发。"
+    ],
+    outro: "你的深不是问题，是容量。总有人愿意潜下来，只是你得让他知道水在哪里。",
+    modifier: "当你身上有深海系的成分，主人格会变得更稳、更深，也更不容易被表面的热闹带走，同时更倾向于把话咽回去。"
+  },
+
+  moonlight: {
+    name: "月光系", en: "MOONLIGHT", color: "#B99A9A",
+    tagline: "你会为一句晚安、一段路、一次被记住的细节心动很久。",
+    quote: "感情不在大事里，在那些别人不在意的小地方。",
+    base: "你对情感的感知很细，容易被氛围、光线、一句恰到好处的话打动。你在意的不是排场，而是“有没有被放在心上”的证据：记得你不吃什么、路过时牵一下手、在普通的日子说一句只有你们懂的话。你会为关系制造温度，也期待对方愿意一起维护这些小小的仪式。你的浪漫不是幼稚，是你理解亲密的方式——把普通的日子过出一点光。代价是，当细节缺席时，你会比别人更早感到冷。",
+    desire: "你希望自己的细腻被珍惜，而不是被说“想太多”；你希望关系里一直有被认真对待的小事，让日子有被记住的地方。你要的不是贵重的礼物，而是被放在心上的证据。",
+    instinct: "暧昧时你会用小心思试探，比如分享一首歌；冲突后你会记得对方有没有哄你、怎么哄的；纪念日、天气、一首旧歌，都会牵动你的情绪；关系久了，你依然需要一点仪式感。",
+    worry: "你怕自己的在意显得矫情，怕付出的小心思被当成理所当然；也怕日子久了，一切都变得随便，连一句认真的话都省了。你更怕的是，热情还在，但对方已经不看向你了。",
+    misread: "你被说“太敏感”“要求多”，其实你要的从来不是贵重的东西，而是被记得。当你在意一个日期时，你在意的不是日期本身，是那天有没有人跟你一样记得。",
+    strengths: [
+      "能让关系保持温度，不至于陷入枯燥的日常，是关系里的“氛围担当”。",
+      "观察细腻，常在对的时候给出刚刚好的回应，让人感到被看见。",
+      "擅长把爱表达成具体的事，让抽象的感情有落点。"
+    ],
+    blindspots: [
+      "太在意细节，容易把一次疏忽放大成“不爱了”，让自己先难过。",
+      "期待对方自动懂，落空时又不直说，于是变成无声的失望。",
+      "情绪起伏受环境影响，对方会有“跟不上你节奏”的疲惫。"
+    ],
+    manual: "对方可以这样对你：记住那些小偏好，偶尔主动做一件“没必要但用心”的事。你可以这样表达：把“你根本不在意”换成“我很喜欢上次你……那种感觉，可以多一点吗”，让对方知道该怎么爱你，而不是先被指责。",
+    fit: "与电波系、深海系、守护系较适配：他们愿意认真对待你说的每一句，也接得住你的温度，不会把仪式当成麻烦。",
+    friction: "与清醒系、轻浮系容易磨合：一个太务实，一个太随性，都会让你的期待落空。缓和建议是把仪式需求说得具体——“这个日子对我重要”，别让它只存在于期待里。",
+    growth: [
+      "把“猜到才算爱”换成“说出来也能被爱”，直接一点不会让浪漫打折。",
+      "允许对方用他的方式表达，而不只是你熟悉的那种方式。",
+      "把一部分温度先给自己，你也可以是那个为自己点灯的人。"
+    ],
+    outro: "你能看见别人看不见的光，这很珍贵。只是别忘了，也让自己被照亮。",
+    modifier: "当你身上有月光系的成分，主人格会多一分柔软和诗意：让理性的人开始心动，让务实的关系多出一些被记住的时刻。"
+  },
+
+  landmine: {
+    name: "地雷系", en: "SENSITIVE", color: "#A78370",
+    tagline: "你不是爱想多，你只是对关系里的信号太敏感。",
+    quote: "我不怕坏消息，我怕的是不知道发生了什么。",
+    base: "你对关系中的变化非常敏锐：一个语气、一个停顿、一次没被回应，你都能察觉。这份敏锐让你很会保护自己——一旦感觉不对，防线会先立起来。你不是要吵架，你只是想确认自己是安全的。在不确定里，你的想象会跑得比事实快，于是容易先紧张、先试探、先退。你需要的其实很简单：清楚、稳定、不含糊。有人愿意把话说明白，你就会慢慢放下戒备。",
+    desire: "你希望关系是清晰的：说清楚、给回应、不玩暗示；你希望自己的警觉被理解成在意，而不是被当成“有病”或“作”。你要的是一份可以放心不再警戒的安全感。",
+    instinct: "暧昧时你反复确认信号，一句回复能想很久；误会时你先假设最坏的那种可能；争执时语气会先变硬，把防线立起来；对方冷淡，你会立刻开始排查原因，甚至连带回想最近所有细节。",
+    worry: "你怕被瞒着、被敷衍、被慢慢冷掉却不被告知；也怕自己反应过度，把本来没事的关系推远。你更怕的是，等你想确认时，对方已经不想解释了。",
+    misread: "你的警觉被读成“作”或“控制”，其实你只是需要确定——确定了你比谁都稳，也比谁都忠诚。你的追问不是不信任，是不想活在猜测里。",
+    strengths: [
+      "对关系的变化反应快，很多问题是你先察觉到的。",
+      "在意细节，对方的疏漏、情绪的变化，你往往第一个注意到。",
+      "一旦确认安全，会非常忠诚、非常投入，把关系守得很紧。"
+    ],
+    blindspots: [
+      "在信息不足时先下结论，容易误伤，也容易把自己吓到。",
+      "用试探代替询问，对方会觉得一直在被考验。",
+      "防御启动时说的话，事后自己也会后悔，但话已经出去了。"
+    ],
+    manual: "对方可以这样对你：有变化就提前说，哪怕只是“我今天有点累”；说到做到，别用模糊留白。你可以这样表达：把“你是不是不想理我”换成“我有点不安，能告诉我现在是什么情况吗”，让警觉变成沟通，而不是审问。",
+    fit: "与清醒系、重力系、守护系较适配：他们愿意把话说清楚，也接得住你的不安，不会用模糊来测试你。",
+    friction: "与轻浮系、浮力系容易磨合：他们的随性和留白，会不断触发你的警报，而你的追问又会让他们更想退。缓和建议是提前谈好“什么叫正常的忙”，把不确定变成约定。",
+    growth: [
+      "在下结论之前，先问一句事实，想象和事实之间的差距常常比你想的大。",
+      "分清“他在忙”和“他不在乎”，这两件事差得很远，别让前者替后者背锅。",
+      "把防线往后放半步，给自己一次被安心的机会，不是每次都要先武装。"
+    ],
+    outro: "你的敏感不是毛病，是你保护重要东西的方式。会有人愿意把话说清楚，让你不用一直警戒。",
+    modifier: "当你身上有地雷系的成分，主人格会更警觉、更保护自己，也更难被糊弄，代价是更容易在不确定里先疼一下。"
+  },
+
+  yujiao: {
+    name: "郁娇系", en: "TENDER", color: "#C0A3A6",
+    tagline: "你很在意，只是常常绕着说。",
+    quote: "我说“随便”的时候，其实希望你多问一句。",
+    base: "你细腻、矛盾，也很在意对方的反应。你想被读懂，又怕说得太直白显得需要太多；于是很多话会绕一圈才出口，很多需要会变成一个试探、一句反话、一次沉默。你不是不坦诚，而是太怕被拒绝。你在关系里会反复确认自己是否被在意，一个及时的回应就能让你安心很久，一次忽略也能让你低落很久。你的柔软是真的，你的别扭也是真的，它们来自同一件事：你很想被认真对待。",
+    desire: "你希望有人愿意多问一句、多等一会儿，听出你话里的另一层；你希望自己的需要被当成正常的，而不是麻烦。你要的不是被哄，是被认真读懂一次。",
+    instinct: "暧昧时你用暗示试探，等对方先表态；不开心时你先说“没事”；对方没接住，你会更往里收，话越来越少；被认真回应时，你会一下子软下来，把心里的话都说了。",
+    worry: "你怕自己太黏、太情绪化，怕需要太多会把人推走；也怕一直懂事，最后没人知道你也会难过。你更怕的是，自己一次次忍着，最后连想要什么都说不清了。",
+    misread: "你的迂回被读成“难搞”，你的试探被读成“作”。其实你只是不敢直接要——你怕要了之后被拒绝，所以宁愿先绕一圈，看看对方有没有心。",
+    strengths: [
+      "共情力强，能敏锐地感受到对方的情绪，也愿意为此调整自己。",
+      "很用心，记得对方说过的话，会把在意落在细节上。",
+      "被好好对待时，会回报加倍的温柔，让关系变得很暖。"
+    ],
+    blindspots: [
+      "用反话和沉默表达需要，对方很难接对，接错了你更委屈。",
+      "把“他没猜到”当成“他不在意”，委屈越积越深。",
+      "过度体谅，把自己的真实感受一直往后放，最后连自己都忽略了自己。"
+    ],
+    manual: "对方可以这样对你：多问一句“真的吗”，别把“没事”当真；给回应，哪怕很短，也别让它悬着。你可以这样表达：练习把“你猜”换成“我想要……”，直接说出来的需要，反而更容易被满足，也更不容易失望。",
+    fit: "与守护系、依赖系、月光系较适配：他们愿意多问一句，也接得住你的细腻，不会嫌你想太多。",
+    friction: "与清醒系、轻浮系容易磨合：一个讲效率，一个怕沉重，你的迂回会被误读成麻烦。缓和建议是把需要说得具体一点，减少对方的猜测成本，也减少自己的落空。",
+    growth: [
+      "每天练习一次直接表达，不用反话，也不用等对方猜。",
+      "把“他不懂我”换成“我还没说清楚”，把主动权拿回来。",
+      "允许自己的需要存在，不必先证明它合理，才敢开口。"
+    ],
+    outro: "你的细腻不是负担，是你能爱得很深的原因。慢一点，把话说出口，会有人接住。",
+    modifier: "当你身上有郁娇系的成分，主人格会更柔软、更在意回应，也更容易在该直说的时候绕远路。"
+  },
+
+  aoshen: {
+    name: "傲沉系", en: "RESERVED", color: "#8C8A85",
+    tagline: "你嘴上说没事，手上却在替对方做事。",
+    quote: "我不太会说想你，但我会把你要的东西放在你桌上。",
+    base: "你看起来独立、稳，甚至有点冷。你不太擅长示弱，也不喜欢把需要挂在嘴边；在意一个人的时候，你更愿意用行动表达：记住、做到、出现。你的柔软藏在很深的地方，只有真正靠近的人才看得见。你不是不需要，只是觉得说出来太赤裸。于是在关系里，你常常是那个“看起来最不需要照顾”的人，实际上也最希望有人主动问一句。你的骄傲和你的柔软，其实是同一件事。",
+    desire: "你希望有人不用你开口就能看见你的付出，也希望在脆弱时被允许不坚强，而不用先解释。你要的不是被照顾得很周到，而是有人知道，你也会有撑不住的时候。",
+    instinct: "暧昧时你按兵不动，先看对方走几步；冲突时你先硬起来，把情绪收回去；难过时你说“没事”；对方主动靠近，你会慢慢放下防线，但嘴上还是不承认。",
+    worry: "你怕示弱之后不被珍惜，怕自己的需要被当成软弱；也怕一直做那个“很能扛”的人，最后真的没人问你要不要帮忙。你更怕的是，自己一旦松口，就再也端不住。",
+    misread: "你的独立被读成不需要，你的嘴硬被读成不在乎。其实你只是不会说——你做的事里全是在意，只是没有一个字写在明面上。",
+    strengths: [
+      "靠得住，答应的事一定做到，是关系里最稳的那块地基。",
+      "情绪稳，不会把压力转嫁给对方，遇到事第一反应是解决。",
+      "用行动表达在意，比语言更实在，也更不容易被时间冲淡。"
+    ],
+    blindspots: [
+      "什么都不说，对方会真的以为你不需要，于是不再主动。",
+      "用冷淡保护自己，容易把人推远，也把想靠近的人挡在门外。",
+      "把“我先低头”当成输，错过最好的修复时机。"
+    ],
+    manual: "对方可以这样对你：主动一点，别等你说；看见你做的事，并且说出来。你可以这样表达：从“还行”开始，加一句“其实我有点在意”，不需要一次说很多，一句就够对方接住。",
+    fit: "与深海系、守护系、清醒系较适配：他们不逼你，也看得懂行动里的意思，不会因为你不说就以为你无所谓。",
+    friction: "与依赖系、郁娇系容易磨合：他们需要明确的回应，你的沉默会被读成拒绝，而他们的追问又让你更想关上门。缓和建议是把“做”分一点给“说”，哪怕只是三个字。",
+    growth: [
+      "每周说一次真实的感受，哪怕只有一句，让语言也参与进来。",
+      "把示弱当成信任，而不是失败，能说的人其实更勇敢。",
+      "在硬起来之前，先问自己真正怕的是什么，通常不是对方，是失望。"
+    ],
+    outro: "你的温柔不需要证据，也不必总是藏在行动里。偶尔说出来，会有人等着听。",
+    modifier: "当你身上有傲沉系的成分，主人格会多一层克制的壳：让它不那么容易被看穿，也让它在受伤时先选择沉默。"
+  },
+
+  sober: {
+    name: "清醒系", en: "LUCID", color: "#7C8A7D",
+    tagline: "你可以很爱一个人，但不会因此丢掉自己。",
+    quote: "我愿意靠近，但我要知道我还是我。",
+    base: "你在关系里保持清醒。你会投入，也会保留判断；你愿意为对方调整，但不会为了留住谁而委屈自己的底线。你重视边界、尊重和现实：说清楚、做到、别消耗。你不喜欢含糊的暧昧，也不喜欢用情绪要挟。你的稳定让人觉得可靠，也让人觉得“有点难靠近”。其实你不是不热烈，只是你的热烈有前提——这段关系得是健康的、对等的、说得清的。你也会心动，也会想念，只是你习惯先确认，这份心动不会让你失去自己。",
+    desire: "你希望关系里两个人都完整：可以亲近，也可以有自己的空间、朋友和判断，不必为了爱放弃自我。你希望被爱，但不希望被需要到失去自己。",
+    instinct: "暧昧时你先观察是否对等，对方是否言行一致；冲突时你想解决问题，而不是争输赢；对方越界，你会明确说出来；关系变味时，你会先评估，再决定去留。",
+    worry: "你怕自己在感情里失去判断，怕被情绪拖着走；也怕付出之后发现关系并不对等，自己成了那个一直在妥协的人。你更怕的是，清醒久了，别人以为你不需要被爱。",
+    misread: "你的理性被读成冷淡，你的边界被读成不够爱。其实你只是不愿意用消耗换亲密——你要的是长久，不是一时的轰烈。",
+    strengths: [
+      "判断清晰，不容易被情绪或话术带偏，关键时刻能稳住。",
+      "尊重对方，也不允许自己被消耗，关系更容易保持健康。",
+      "遇到问题能冷静处理，是关系里的稳定器，也是那个能把话说清的人。"
+    ],
+    blindspots: [
+      "过度理性时，对方感受不到温度，会觉得你在评估而不是在爱。",
+      "习惯先评估再靠近，容易错过那些需要“先走近一点才看得清”的时刻。",
+      "边界说得太硬，会被听成拒绝，其实你只是需要被尊重。"
+    ],
+    manual: "对方可以这样对你：把话说清楚，尊重你的时间和选择；不要用情绪施压，那只会让你退得更远。你可以这样表达：在说“不行”的时候补一句“但我愿意……”，让边界带上温度，对方才知道门在哪里。",
+    fit: "与浮力系、重力系、电波系较适配：前者懂边界，后两者愿意把话讲明白，也尊重你的判断。",
+    friction: "与郁娇系、依赖系容易磨合：他们需要更多情绪回应，你的理性会被读成不在乎。缓和建议是先接情绪，再谈道理——顺序对了，道理才进得去。",
+    growth: [
+      "在分析之前，先说一句感受，让对方先感到你在，而不是在评估。",
+      "允许自己在安全的人面前不那么正确，偶尔不理智也没关系。",
+      "把边界表达成邀请，而不是围墙，门开着，人才敢走近。"
+    ],
+    outro: "清醒不是不爱，是你爱得有分寸。愿你在守住自己的同时，也允许被靠近。",
+    modifier: "当你身上有清醒系的成分，主人格会守住底线：让它在投入时不容易失去自己，也可能在需要温度的时候显得太冷静。"
+  },
+
+  guardian: {
+    name: "守护系", en: "GUARDIAN", color: "#9A8E7E",
+    tagline: "你习惯先照顾别人，也希望有人记得你也会累。",
+    quote: "我不太会说，但你需要的时候我都在。",
+    base: "你在关系里很自然地进入“照顾者”的位置：记得对方的日程、注意到情绪的变化、把麻烦的事先揽过来。你的爱是具体的，落在行动上。你不觉得这有什么，甚至会觉得“这本来就是我该做的”。但你也希望被看见——不是被感谢，而是有人知道，你也会累，也需要被照顾。你很少主动开口要，因为你怕给人添麻烦。于是你给得越多，越容易被当成理所当然。",
+    desire: "你希望自己的付出被看见，也希望在撑不住的时候，有人主动接过你手里的东西，而不用你先说“我不行了”。你要的不是回报，是有人记得你也在场。",
+    instinct: "暧昧时你先替对方考虑，怕给人添麻烦；冲突时你倾向先缓和，做那个让步的人；对方有难，你会立刻上手，不问值不值得；关系久了，你容易把自己放在最后。",
+    worry: "你怕自己不够好、不够有用；怕一旦不付出，就不被需要；也怕承认累会被说矫情。你更怕的是，撑了很久，却没人发现你一直在撑。",
+    misread: "你的照顾被当成“应该的”，你的不抱怨被当成“没问题”。其实你也在等一句“你辛苦了”，只是你从来不说。",
+    strengths: [
+      "可靠、细心，是关系里最稳的那一个，很多事有你就不慌。",
+      "愿意承担，遇到事不逃，也不把责任推给对方。",
+      "共情强，能及时接住对方的情绪，让人有被照顾的安全感。"
+    ],
+    blindspots: [
+      "过度付出，容易养成对方的依赖，也一点点压垮自己。",
+      "从不开口要，委屈会慢慢变成怨，最后一次性爆出来。",
+      "用照顾换取安全感，久了关系会失衡，你会觉得自己一直在给。"
+    ],
+    manual: "对方可以这样对你：主动分担，不用等你开口；看见并说出你的付出，别让它变成背景。你可以这样表达：把“我来吧”换成“这次你能帮我吗”，让对方有机会照顾你，也让你不必一直一个人扛。",
+    fit: "与依赖系、郁娇系、重力系较适配：他们愿意接受你的好，也愿意回给你，不会把你的付出当成理所当然。",
+    friction: "与轻浮系、傲沉系容易磨合：一个不太接得住照顾，一个不愿示弱，你的付出会落空。缓和建议是把照顾变成双向的约定，而不是单方面的习惯。",
+    growth: [
+      "练习说“我需要帮忙”，这不是失败，是给对方一个靠近的机会。",
+      "把一部分照顾留给自己，你也值得被自己好好对待。",
+      "留意自己是不是在用付出换安全感，那种交换久了会累。"
+    ],
+    outro: "你值得被照顾，不只是因为你能照顾别人。把手松开一点，会有人接住。",
+    modifier: "当你身上有守护系的成分，主人格会多一份责任感和照顾欲：让它更愿意为对方多做一点，也更容易把自己的需要排在后面。"
+  },
+
+  reliant: {
+    name: "依赖系", en: "ATTACHED", color: "#B0A48F",
+    tagline: "你要的安心很简单：有人在，且回应稳定。",
+    quote: "我不需要轰轰烈烈，我需要你每天大概都在。",
+    base: "你在关系里很看重陪伴和回应。稳定的联系、及时的回复、日常的分享，会让你觉得踏实；忽冷忽热则很容易让你不安。你不是不能独立，而是当你把一个人放进生活里，就会自然地想和他共享日常。你需要被确认：确认自己是被需要的、被记得的、被放在心上的。这份需要让你很会照顾关系的温度，也让你在不确定里容易慌。你要的其实不多，只是“稳定”这两个字。",
+    desire: "你希望关系是可预期的：有回应、有陪伴、有日常；你希望在需要的时候，对方在。你要的不是时刻黏着，而是知道对方不会突然消失。",
+    instinct: "暧昧时你容易先投入，先动心的人往往是你；对方冷淡，你会反复确认，一遍遍看聊天记录；冲突后你想尽快和好，怕拖着就散了；关系稳定时，你会很安心，也很愿意分享一切。",
+    worry: "你怕被冷落、被替代、被慢慢忽略；也怕自己太需要，让对方觉得累。你更怕的是，自己已经很努力地不给压力，最后还是被嫌黏。",
+    misread: "你的黏被读成“没有自我”，你的需要被读成“负担”。其实你只是把关系当成了生活的一部分——你不是要占据对方，是想和他一起过日子。",
+    strengths: [
+      "让人感到被需要、被重视，对方在你这里很有存在感。",
+      "很会维护日常的温度，关系不容易变冷，也不容易断联。",
+      "投入真诚，愿意为对方调整，也愿意把生活打开给对方看。"
+    ],
+    blindspots: [
+      "过度依赖回应，情绪容易被对方的节奏牵动，一天的心情跟着消息走。",
+      "把“没回消息”放大成“不爱了”，先把自己吓一遍。",
+      "为了留住关系，容易压着自己的需要，久了会不平衡。"
+    ],
+    manual: "对方可以这样对你：保持稳定的联系，哪怕只是简单说一句；有变化提前说，别突然消失。你可以这样表达：把“你怎么不理我”换成“我今天有点想你，想听你说说话”，让需要变得柔软，也更容易被接住。",
+    fit: "与守护系、重力系、月光系较适配：他们稳定、愿意回应，也享受被需要，能给你可预期的陪伴。",
+    friction: "与浮力系、轻浮系容易磨合：他们需要空间，你的高频需要会形成压力，而他们的退又会让你更慌。缓和建议是建立“最低陪伴约定”，把安全感放在可预期里，而不是放在每一次回复上。",
+    growth: [
+      "练习自己待一会儿，把安全感分一点给自己，不必全押在对方身上。",
+      "把“他没回”和“他不在乎”分开，中间还有很多种可能。",
+      "发展属于自己的生活重心，关系才不会是你唯一的支点。"
+    ],
+    outro: "你需要陪伴，这不是软弱。愿你在被回应里安心，也能在自己身上找到一部分踏实。",
+    modifier: "当你身上有依赖系的成分，主人格会加上对陪伴的渴望：让它更愿意靠近、更需要确认，也更难忍受忽冷忽热。"
+  },
+
+  light: {
+    name: "轻浮系", en: "LIGHT", color: "#A9B0A0",
+    tagline: "你喜欢关系里的新鲜和轻盈，不喜欢太早被定义。",
+    quote: "我不是不想认真，我只是想先看看我们能走多远。",
+    base: "你偏爱轻松、有趣、有新鲜感的互动。你喜欢和人聊天、玩、探索，也享受那种“还没被定义”的自由。你不太喜欢过早的沉重期待，一被追问“我们到底是什么关系”，你会本能地想退一步。这不是不负责任，而是你需要先确认：这段关系是有意思的、是让彼此都变好的。你很容易让人开心，也很容易被误解成“不认真”。其实你只是不愿意用承诺绑住还没长成的东西。",
+    desire: "你希望关系里一直有新鲜感，也希望被允许慢慢来：不用一开始就承诺永远，可以一起看看会走到哪。你要的不是随便，是不被过早定义的空间。",
+    instinct: "暧昧时你享受过程，不太急着给答案；被追问定义，你会想退；冲突时你用轻松化解，不太愿意把事情弄得很重；关系稳定后，你需要新的东西来维持热度。",
+    worry: "你怕被绑住、被要求、被过早定义；也怕自己的随性伤害到认真的人。你更怕的是，有一天发现自己一直在换，却从没真正进去过。",
+    misread: "你的轻松被读成“不靠谱”，你的慢被读成“不上心”。其实你只是用自己的节奏在靠近——你不是在逃，你是在确认。",
+    strengths: [
+      "会制造快乐，让关系不沉闷，和你在一起总能有点新鲜的事。",
+      "适应力强，不给人压力，也不轻易把气氛弄僵。",
+      "愿意尝试新东西，关系里有活力，不容易陷入重复。"
+    ],
+    blindspots: [
+      "回避定义，会让认真的人没有安全感，最后对方先走。",
+      "用玩笑带过严肃话题，问题会一直堆着，直到堆不下去。",
+      "热度一过就想换，容易错过那些需要时间才显出的好。"
+    ],
+    manual: "对方可以这样对你：别急着要答案，用一起做事代替追问；把期待说清楚，但留出空间。你可以这样表达：把“别问这么多”换成“我还在感受，但我愿意继续”，让对方知道你不是在逃，只是还在路上。",
+    fit: "与浮力系、清醒系、月光系较适配：他们不急着绑住你，也能给你新鲜和温度，节奏不会互相挤压。",
+    friction: "与重力系、依赖系容易磨合：他们要确定，你要自由，节奏容易对不上，你要空间，他们要答案。缓和建议是给出一个阶段性的答案，而不是一直悬着，悬着对谁都不公平。",
+    growth: [
+      "认真不等于沉重，可以既轻松又确定，这两件事不冲突。",
+      "在关键问题上别用玩笑躲开，笑过去的问题还会回来。",
+      "分清“不合适”和“还没开始就想跑”，别把后者当成前者。"
+    ],
+    outro: "轻盈是你的天赋，不必为了谁变得沉重。只是别忘了，有些好的东西，需要多留一会儿才看得见。",
+    modifier: "当你身上有轻浮系的成分，主人格会加上新鲜和松弛：让沉重的关系有喘息的空间，也可能在需要承诺时本能地想溜。"
+  }
+};
+
+/* ---------- 32 道原创情境题 ---------- */
+var QUESTIONS = [
+  { id:"q01", scene:"初识与暧昧", text:"刚认识一个让你有点心动的人，你最可能先做的是——",
+    options:[
+      { t:"找机会多聊几次，顺便看看对方是不是也认真", s:{ gravity:2, sober:2 } },
+      { t:"顺着当下的气氛来，不急着给这段关系下定义", s:{ buoyancy:2, light:2, moonlight:1 } },
+      { t:"发一点点信号，试探对方接不接", s:{ yujiao:2, landmine:2 } },
+      { t:"不动声色地记住对方说过的小事", s:{ deepsea:2, aoshen:2, guardian:1 } }
+    ] },
+
+  { id:"q02", scene:"联系频率", text:"对方连续两天没有主动找你，你会——",
+    options:[
+      { t:"会想是不是哪里出了问题，忍不住反复看聊天框", s:{ landmine:2, reliant:2 } },
+      { t:"也忙自己的事，想起来就聊，不觉得这是什么大事", s:{ buoyancy:2, sober:1 } },
+      { t:"想找，但忍住了，等对方先开口", s:{ aoshen:2, yujiao:1 } },
+      { t:"直接问一句：这两天还好吗", s:{ guardian:2, gravity:1, radio:1 } }
+    ] },
+
+  { id:"q03", scene:"表达好感", text:"你心里已经有数了。让对方知道这件事，你会——",
+    options:[
+      { t:"找一件具体的事替对方做掉，不用说太多", s:{ aoshen:2, guardian:2 } },
+      { t:"找个时间把感受说清楚，不绕弯", s:{ gravity:2, sober:2 } },
+      { t:"分享一首歌、一张照片，等对方听懂", s:{ radio:2, moonlight:2 } },
+      { t:"先看对方的反应，再决定要不要说", s:{ deepsea:2, landmine:1 } }
+    ] },
+
+  { id:"q04", scene:"关系确认", text:"相处了一阵，你希望确定关系的方式是——",
+    options:[
+      { t:"认真谈一次，把彼此的想法都说透", s:{ gravity:2, sober:1, radio:1 } },
+      { t:"顺其自然，走着走着就在一起了", s:{ buoyancy:2, light:2 } },
+      { t:"需要一个有仪式感的时刻，才算真的开始", s:{ moonlight:2, reliant:1 } },
+      { t:"先确认对方是真的选择我，而不是刚好是我", s:{ landmine:2, yujiao:1, gravity:1 } }
+    ] },
+
+  { id:"q05", scene:"约会与仪式感", text:"一次理想的约会，在你心里是这样的——",
+    options:[
+      { t:"提前安排好，路线和时间都想过", s:{ guardian:2, gravity:1 } },
+      { t:"临时起意，走到哪算哪，反而有意思", s:{ light:2, buoyancy:2 } },
+      { t:"找个安静的地方，聊很久很久", s:{ radio:2, deepsea:1 } },
+      { t:"有点小心思，比如一束花、一段绕远的路", s:{ moonlight:2, yujiao:1 } }
+    ] },
+
+  { id:"q06", scene:"边界与个人空间", text:"对方说这周想自己待几天，你的第一反应是——",
+    options:[
+      { t:"完全理解，正好我也需要一点自己的时间", s:{ buoyancy:2, sober:2 } },
+      { t:"嘴上说好，心里还是有点空", s:{ yujiao:2, reliant:2 } },
+      { t:"问清楚是发生了什么事，还是只是需要休息", s:{ landmine:2, sober:1 } },
+      { t:"说一句好，想我了随时找我", s:{ guardian:2, gravity:1 } }
+    ] },
+
+  { id:"q07", scene:"误会", text:"对方的一句话让你不太舒服，但你不确定是不是自己想多了——",
+    options:[
+      { t:"先自己消化，想想会不会是误会", s:{ deepsea:2, aoshen:1 } },
+      { t:"直接问清楚，不想靠猜", s:{ sober:2, gravity:2 } },
+      { t:"反复回想那句话，越想越不安", s:{ landmine:2, yujiao:2 } },
+      { t:"用玩笑带过去，看看对方接不接", s:{ light:1, buoyancy:2 } }
+    ] },
+
+  { id:"q08", scene:"争执", text:"真的吵起来了，你的第一反应是——",
+    options:[
+      { t:"把话说清楚，解决问题比面子重要", s:{ gravity:2, sober:2 } },
+      { t:"先离开现场，冷静下来再谈", s:{ deepsea:2, aoshen:2 } },
+      { t:"说着说着就软了，怕真的伤到这段关系", s:{ reliant:2, guardian:1 } },
+      { t:"语气变硬，先把防线立起来", s:{ landmine:2, aoshen:1 } }
+    ] },
+
+  { id:"q09", scene:"冷处理", text:"对方突然变得很冷淡，你会——",
+    options:[
+      { t:"给一点时间，也留一个明确的台阶", s:{ sober:2, gravity:1 } },
+      { t:"主动靠近，哪怕只说一句软话", s:{ reliant:2, guardian:1 } },
+      { t:"装作不在意，等对方先动", s:{ aoshen:2, buoyancy:1 } },
+      { t:"心里翻来覆去，猜是不是要结束了", s:{ yujiao:2, landmine:2, deepsea:1 } }
+    ] },
+
+  { id:"q10", scene:"道歉与修复", text:"你意识到这次是自己错了——",
+    options:[
+      { t:"直接说对不起，并说清楚自己错在哪", s:{ sober:2, gravity:2 } },
+      { t:"先做点什么弥补，那三个字反而说不出口", s:{ aoshen:2, guardian:1 } },
+      { t:"希望对方先给个台阶，我再顺势说", s:{ yujiao:2, reliant:1 } },
+      { t:"说清楚以后怎么改，不想只停在一句道歉", s:{ radio:1, gravity:1, sober:1 } }
+    ] },
+
+  { id:"q11", scene:"信任", text:"判断一段关系靠不靠谱，你最看重的是——",
+    options:[
+      { t:"说到做到，长期稳定，不用反复确认", s:{ gravity:2, guardian:1 } },
+      { t:"我难受的时候，他到底在不在", s:{ reliant:2, guardian:1 } },
+      { t:"我们能不能一直聊到一起去", s:{ radio:2, deepsea:1 } },
+      { t:"他愿不愿意尊重我的空间和选择", s:{ buoyancy:2, sober:2 } }
+    ] },
+
+  { id:"q12", scene:"嫉妒", text:"看到对方和别人走得很近——",
+    options:[
+      { t:"会直接说出我的在意，不藏着", s:{ gravity:2, reliant:1 } },
+      { t:"先观察，别急着下结论", s:{ sober:2, deepsea:1 } },
+      { t:"心里发紧，但嘴上说没事", s:{ landmine:2, aoshen:1 } },
+      { t:"用开玩笑的方式点一下，气氛别太沉", s:{ light:2, moonlight:1 } }
+    ] },
+
+  { id:"q13", scene:"脆弱时刻", text:"状态很差的一个晚上，你会——",
+    options:[
+      { t:"找个人待着，哪怕什么都不说", s:{ reliant:2, buoyancy:1 } },
+      { t:"自己扛过去，第二天照常出现", s:{ aoshen:2, deepsea:1 } },
+      { t:"希望有人问一句“你还好吗”", s:{ yujiao:2, guardian:1 } },
+      { t:"主动告诉对方：我今天需要你", s:{ gravity:1, reliant:1, sober:1 } }
+    ] },
+
+  { id:"q14", scene:"支持与照顾", text:"对方生病或者很低落，你更习惯——",
+    options:[
+      { t:"直接把事情安排好，药、饭、时间都替他想到", s:{ guardian:2, gravity:1 } },
+      { t:"安静地陪着，不太说话，但在旁边", s:{ deepsea:1, reliant:2 } },
+      { t:"想办法逗对方开心，让气氛轻一点", s:{ light:2, moonlight:1 } },
+      { t:"先问对方需要什么，不擅自替他决定", s:{ sober:2, buoyancy:1 } }
+    ] },
+
+  { id:"q15", scene:"未来规划", text:"聊到以后的时候，你的状态是——",
+    options:[
+      { t:"会想得很具体：时间、城市、怎么安排", s:{ gravity:2, guardian:1 } },
+      { t:"希望两个人各自都有想做的事，不必绑在一起", s:{ buoyancy:2, sober:2 } },
+      { t:"想先听听对方怎么想，再慢慢对上", s:{ radio:2, deepsea:1 } },
+      { t:"有点怕被“以后”这两个字绑住", s:{ light:2, buoyancy:1 } }
+    ] },
+
+  { id:"q16", scene:"关系变化", text:"关系突然升温的时候，你的第一反应是——",
+    options:[
+      { t:"很想确认这份热是不是真的", s:{ landmine:1, gravity:1, moonlight:1 } },
+      { t:"享受当下，不太想急着定义", s:{ light:2, buoyancy:2 } },
+      { t:"有点紧张，怕自己表现得不够好", s:{ yujiao:2, reliant:1 } },
+      { t:"提醒自己别丢了自己的节奏", s:{ sober:2, aoshen:1 } }
+    ] },
+
+  { id:"q17", scene:"分离与结束", text:"你们要分开一段时间，你会——",
+    options:[
+      { t:"约定好联系的频率和方式，心里才踏实", s:{ gravity:1, guardian:1, reliant:1 } },
+      { t:"各过各的，回来再聊", s:{ buoyancy:2, sober:1 } },
+      { t:"会难过，但不太会说出口", s:{ deepsea:2, aoshen:2 } },
+      { t:"想留一点专属的仪式，比如同一首歌", s:{ moonlight:2, radio:1 } }
+    ] },
+
+  { id:"q18", scene:"重新建立连接", text:"分开很久之后，对方突然联系你——",
+    options:[
+      { t:"先看对方是不是真心的，不急着回应", s:{ sober:1, landmine:1 } },
+      { t:"想见一面，把当时没说完的话说清楚", s:{ gravity:2, radio:1 } },
+      { t:"心里还有波澜，但表面装作平常", s:{ aoshen:2, deepsea:1 } },
+      { t:"挺好奇的，愿意聊聊看", s:{ light:2, buoyancy:1 } }
+    ] },
+
+  { id:"q19", scene:"心动的证据", text:"你怎么知道自己是真的心动了——",
+    options:[
+      { t:"开始不自觉地计划和他有关的事", s:{ gravity:1, guardian:1, moonlight:1 } },
+      { t:"特别想和他说一些别人听不懂的话", s:{ radio:2 } },
+      { t:"情绪开始被他的一句话牵动", s:{ yujiao:2, reliant:2 } },
+      { t:"会下意识把他放进自己的日常里", s:{ deepsea:1, reliant:1, guardian:1 } }
+    ] },
+
+  { id:"q20", scene:"回复的节奏", text:"对方回得很慢，但每条都写得很认真——",
+    options:[
+      { t:"也认真回，慢一点没关系", s:{ deepsea:1, radio:1, sober:1 } },
+      { t:"会觉得被认真对待，心里很暖", s:{ moonlight:1, reliant:2 } },
+      { t:"会想他是不是在犹豫什么", s:{ landmine:2 } },
+      { t:"不太在意节奏，聊得开心就行", s:{ buoyancy:2, light:1 } }
+    ] },
+
+  { id:"q21", scene:"独处与陪伴", text:"周末空出一整天，你更希望——",
+    options:[
+      { t:"有个大概的安排，别太随意", s:{ guardian:1, gravity:1 } },
+      { t:"什么都不定，看当天想干嘛", s:{ buoyancy:2, light:2 } },
+      { t:"一个人待着也很好，不必非要有人陪", s:{ sober:2, aoshen:1 } },
+      { t:"希望对方主动来找我", s:{ reliant:2, yujiao:1 } }
+    ] },
+
+  { id:"q22", scene:"不安的来源", text:"下面哪件事最会让你心里发慌——",
+    options:[
+      { t:"对方态度不明确，什么都模棱两可", s:{ landmine:1, sober:1, gravity:1 } },
+      { t:"感觉自己不被需要了", s:{ guardian:1, reliant:1 } },
+      { t:"太近了，近到没有自己的位置", s:{ buoyancy:2, sober:1 } },
+      { t:"说了很多，但没有被真正听懂", s:{ radio:2, deepsea:1, yujiao:1 } }
+    ] },
+
+  { id:"q23", scene:"深夜聊天", text:"聊到很晚，你的状态是——",
+    options:[
+      { t:"舍不得结束，把心里的话都说出来", s:{ reliant:1, radio:1, gravity:1 } },
+      { t:"会悄悄记住对方说的每一句", s:{ moonlight:1, deepsea:1 } },
+      { t:"适可而止，留一点余地", s:{ aoshen:1, sober:1 } },
+      { t:"明天还要上班，开心就好，不必太深", s:{ light:1, buoyancy:1 } }
+    ] },
+
+  { id:"q24", scene:"被夸奖", text:"听到一句很真诚的夸奖，你会——",
+    options:[
+      { t:"开心，但有点不知道怎么接", s:{ yujiao:2, aoshen:1 } },
+      { t:"会记很久，连当时的语气都记得", s:{ moonlight:2, deepsea:1 } },
+      { t:"顺势开个玩笑带过去", s:{ light:2, buoyancy:1 } },
+      { t:"会想，我有没有也让他被看见", s:{ guardian:2, radio:1 } }
+    ] },
+
+  { id:"q25", scene:"你为关系做的事", text:"你为这段关系做的那些事——",
+    options:[
+      { t:"很少说，觉得做了就够了", s:{ aoshen:2, guardian:1 } },
+      { t:"会有点希望对方能注意到", s:{ reliant:2, yujiao:1 } },
+      { t:"会直接说出来，让对方知道", s:{ sober:1, gravity:1 } },
+      { t:"做的时候自己开心，不太图回应", s:{ buoyancy:2, moonlight:1 } }
+    ] },
+
+  { id:"q26", scene:"关系的重量", text:"你希望一段关系在你生活里有多重——",
+    options:[
+      { t:"值得认真对待，愿意为它调整生活的顺序", s:{ gravity:2, guardian:2 } },
+      { t:"是生活的一部分，但不是全部", s:{ buoyancy:2, sober:1 } },
+      { t:"要有精神上的分量，能聊到一起", s:{ radio:1, deepsea:1 } },
+      { t:"轻轻的就很好，不用太沉", s:{ light:2, buoyancy:1 } }
+    ] },
+
+  { id:"q27", scene:"对方的情绪", text:"对方突然情绪很重，你会——",
+    options:[
+      { t:"会被带着难受，但还是会陪着", s:{ reliant:2, guardian:1, deepsea:1 } },
+      { t:"先稳住自己，再帮对方理清楚", s:{ sober:2, gravity:1 } },
+      { t:"有点慌，怕是因为我", s:{ landmine:2, yujiao:1 } },
+      { t:"用轻松的方式把气氛拉回来", s:{ light:1, buoyancy:1 } }
+    ] },
+
+  { id:"q28", scene:"你的底线", text:"什么会真的让你决定离开——",
+    options:[
+      { t:"承诺被反复打破", s:{ gravity:2, sober:2 } },
+      { t:"长期感觉不到被在乎", s:{ reliant:2, guardian:1 } },
+      { t:"失去自己的空间和判断", s:{ buoyancy:2, sober:2 } },
+      { t:"再也聊不到一起去", s:{ radio:2, deepsea:1 } }
+    ] },
+
+  { id:"q29", scene:"没说出口的话", text:"你心里最常出现、但很少说出口的那句是——",
+    options:[
+      { t:"“我其实很怕你先走。”", s:{ yujiao:1, landmine:1, reliant:1 } },
+      { t:"“我很在意，但我不想显得那么在意。”", s:{ aoshen:2, landmine:1 } },
+      { t:"“我想被认真地选一次。”", s:{ gravity:1, moonlight:1, guardian:1 } },
+      { t:"“别把我绑得太紧。”", s:{ buoyancy:2, light:1 } }
+    ] },
+
+  { id:"q30", scene:"关系稳定之后", text:"关系稳定下来之后，你会——",
+    options:[
+      { t:"更投入，开始想长远的事", s:{ gravity:2, guardian:1 } },
+      { t:"松一口气，终于可以做自己了", s:{ buoyancy:2, sober:1 } },
+      { t:"会需要一点新鲜的东西", s:{ light:2, moonlight:1 } },
+      { t:"想更深地了解对方", s:{ radio:2, deepsea:1 } }
+    ] },
+
+  { id:"q31", scene:"你说“没事”的时候", text:"你说“没事”的时候，通常意味着——",
+    options:[
+      { t:"真的没事，不想把事情放大", s:{ sober:2, buoyancy:1 } },
+      { t:"有事，但不想麻烦别人", s:{ aoshen:2, deepsea:1 } },
+      { t:"有事，希望对方再问一次", s:{ yujiao:2, reliant:1, landmine:1 } },
+      { t:"有事，但我还没想清楚该怎么说", s:{ deepsea:1, radio:1 } }
+    ] },
+
+  { id:"q32", scene:"你想要的关系", text:"最后一题。你最希望这段关系里有的是——",
+    options:[
+      { t:"两个人都确定地选择对方", s:{ gravity:2, sober:1 } },
+      { t:"都能轻松地做自己", s:{ buoyancy:2, light:1 } },
+      { t:"能一直聊下去，被真的懂", s:{ radio:2, deepsea:1 } },
+      { t:"每一天都有被在乎的感觉", s:{ reliant:2, moonlight:1, guardian:1 } }
+    ] }
+];
+
+/* ============================================================
+   应用层
+   ============================================================ */
+var TOTAL = QUESTIONS.length;
+var TYPE_KEYS = TYPE_ORDER.slice();
+var state = { view:"home", cur:0, answers:{}, record:null };
+
+/* ---------------- 本地存储 ---------------- */
+var storageOK = (function(){
+  try{ localStorage.setItem("__probe__","1"); localStorage.removeItem("__probe__"); return true; }
+  catch(e){ return false; }
+})();
+
+function readJSON(key, fallback){
+  if(!storageOK) return fallback;
+  try{
+    var raw = localStorage.getItem(key);
+    if(!raw) return fallback;
+    var val = JSON.parse(raw);
+    return (val === null || val === undefined) ? fallback : val;
+  }catch(e){ return fallback; }
+}
+function writeJSON(key, val){
+  if(!storageOK){ toast("当前浏览器不支持本地存储，进度无法保存"); return false; }
+  try{ localStorage.setItem(key, JSON.stringify(val)); return true; }
+  catch(e){ toast("保存失败：存储空间可能已满，或浏览器处于隐私模式"); return false; }
+}
+function removeKey(key){ try{ localStorage.removeItem(key); }catch(e){} }
+
+/* ---------------- 视图 ---------------- */
+var VIEWS = { home:"view-home", quiz:"view-quiz", result:"view-result", history:"view-history" };
+function showView(name){
+  state.view = name;
+  if(typeof clearAuto === "function") clearAuto();
+  Object.keys(VIEWS).forEach(function(k){
+    var el = document.getElementById(VIEWS[k]);
+    if(el) el.hidden = (k !== name);
+  });
+  var navs = document.querySelectorAll(".topnav button");
+  for(var i=0;i<navs.length;i++){
+    var t = navs[i].getAttribute("data-go");
+    navs[i].setAttribute("aria-current", (t === name ? "true" : "false"));
+  }
+  window.scrollTo({ top:0, behavior:"auto" });
+}
+
+/* ---------------- 通用 UI ---------------- */
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+}
+
+var modalClose = null;
+function openModal(opts){
+  var root = document.getElementById("modalRoot");
+  var acts = (opts.actions || []).map(function(a, i){
+    return '<button type="button" class="btn ' + (a.cls || "ghost") + '" data-act="' + i + '">' + a.label + '</button>';
+  }).join("");
+  root.innerHTML =
+    '<div class="modal-mask" role="dialog" aria-modal="true" aria-label="' + (opts.title || "提示") + '">' +
+      '<div class="modal">' +
+        '<h3>' + (opts.title || "") + '</h3>' +
+        '<div class="body">' + (opts.body || "") + '</div>' +
+        '<div class="acts">' + acts + '</div>' +
+      '</div>' +
+    '</div>';
+  var mask = root.querySelector(".modal-mask");
+  var btns = root.querySelectorAll(".acts .btn");
+  function close(){
+    root.innerHTML = "";
+    modalClose = null;
+    document.removeEventListener("keydown", onKey);
+    document.body.style.overflow = "";
+  }
+  function onKey(e){ if(e.key === "Escape"){ close(); } }
+  modalClose = close;
+  Array.prototype.forEach.call(btns, function(b){
+    b.addEventListener("click", function(){
+      var a = opts.actions[+b.getAttribute("data-act")];
+      var keep = a && a.keepOpen;
+      if(!keep) close();
+      if(a && typeof a.onClick === "function") a.onClick();
+    });
+  });
+  mask.addEventListener("click", function(e){ if(e.target === mask) close(); });
+  document.addEventListener("keydown", onKey);
+  document.body.style.overflow = "hidden";
+  var first = root.querySelector(".acts .btn");
+  if(first) first.focus();
+}
+
+/* ---------------- 计分 ---------------- */
+function scoreAnswers(answers){
+  var raw = {}, k, i;
+  TYPE_KEYS.forEach(function(t){ raw[t] = 0; });
+  QUESTIONS.forEach(function(q){
+    var ai = answers[q.id];
+    if(ai === null || ai === undefined) return;
+    var opt = q.options[ai];
+    if(!opt || !opt.s) return;
+    for(k in opt.s){
+      if(Object.prototype.hasOwnProperty.call(opt.s, k) && raw[k] !== undefined) raw[k] += opt.s[k];
+    }
+  });
+
+  var total = 0;
+  TYPE_KEYS.forEach(function(t){ total += raw[t]; });
+
+  var pct = {};
+  if(total <= 0){
+    TYPE_KEYS.forEach(function(t){ pct[t] = 8.3; });
+  }else{
+    TYPE_KEYS.forEach(function(t){ pct[t] = raw[t] / total * 100; });
+  }
+
+  /* 一位小数，并保证合计为 100 */
+  var sum = 0;
+  TYPE_KEYS.forEach(function(t){ pct[t] = Math.round(pct[t] * 10) / 10; sum += pct[t]; });
+  var diff = Math.round((100 - sum) * 10) / 10;
+  if(diff !== 0){
+    var maxKey = TYPE_KEYS[0];
+    TYPE_KEYS.forEach(function(t){ if(pct[t] > pct[maxKey]) maxKey = t; });
+    pct[maxKey] = Math.round((pct[maxKey] + diff) * 10) / 10;
+  }
+
+  var arr = TYPE_KEYS.map(function(t, idx){
+    return { key:t, pct:pct[t], raw:raw[t], idx:idx };
+  });
+  arr.sort(function(a, b){
+    if(b.pct !== a.pct) return b.pct - a.pct;
+    if(b.raw !== a.raw) return b.raw - a.raw;
+    return a.idx - b.idx;      /* 稳定规则：同分按固定顺序，不随机 */
+  });
+
+  return {
+    raw: raw,
+    pct: pct,
+    order: arr.map(function(x){ return x.key; }),
+    top3: arr.slice(0, 3).map(function(x){ return x.key; }),
+    double: (arr[0].pct - arr[1].pct) < 3
+  };
+}
+
+/* ---------------- 进度读写 ---------------- */
+function emptyProgress(){ return { schemaVersion:SCHEMA_VERSION, testVersion:TEST_VERSION, cur:0, answers:{}, updatedAt:Date.now() }; }
+
+function loadProgress(){
+  var p = readJSON(K_PROGRESS, null);
+  if(!p || typeof p !== "object") return null;
+  if(p.schemaVersion !== SCHEMA_VERSION || p.testVersion !== TEST_VERSION){
+    removeKey(K_PROGRESS);
+    return null;
+  }
+  var answers = {}, count = 0;
+  QUESTIONS.forEach(function(q){
+    var v = p.answers ? p.answers[q.id] : undefined;
+    if(typeof v === "number" && v >= 0 && v < q.options.length){ answers[q.id] = v; count++; }
+  });
+  if(count === 0) return null;
+  var cur = (typeof p.cur === "number" && p.cur >= 0 && p.cur < TOTAL) ? Math.floor(p.cur) : 0;
+  return { cur:cur, answers:answers, updatedAt:p.updatedAt || 0, count:count };
+}
+
+function saveProgress(){
+  if(!storageOK) return;
+  writeJSON(K_PROGRESS, {
+    schemaVersion:SCHEMA_VERSION,
+    testVersion:TEST_VERSION,
+    cur:state.cur,
+    answers:state.answers,
+    updatedAt:Date.now()
+  });
+}
+
+/* ---------------- 历史读写 ---------------- */
+function loadHistory(){
+  var list = readJSON(K_HISTORY, []);
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(r){
+    return r && r.schemaVersion === SCHEMA_VERSION && Array.isArray(r.order) && r.pct && r.at;
+  });
+}
+function saveHistory(list){
+  writeJSON(K_HISTORY, list.slice(0, HISTORY_MAX));
+}
+function pushHistory(record){
+  var list = loadHistory();
+  list.unshift(record);
+  if(list.length > HISTORY_MAX) list = list.slice(0, HISTORY_MAX);
+  saveHistory(list);
+  if(list.length >= HISTORY_MAX) toast("历史记录已达上限，最早的记录会被替换");
+}
+
+/* ---------------- 日期格式 ---------------- */
+function fmtDate(ts, withTime){
+  var d = new Date(ts);
+  var p = function(n){ return n < 10 ? "0" + n : "" + n; };
+  var s = d.getFullYear() + "/" + p(d.getMonth() + 1) + "/" + p(d.getDate());
+  if(withTime) s += " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  return s;
+}
+
+/* ---------------- 首页 ---------------- */
+function renderHome(){
+  var box = document.getElementById("resumeBox");
+  var p = loadProgress();
+  if(!p){
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+  box.hidden = false;
+  box.innerHTML =
+    '<div class="resume-banner">' +
+      '<div class="t">你还有一次没做完的测试' +
+        '<span>上次停在 第 ' + (p.cur + 1) + ' 题 · 已答 ' + p.count + '/' + TOTAL + ' 题 · ' + fmtDate(p.updatedAt, true) + '</span>' +
+      '</div>' +
+      '<div class="resume-actions">' +
+        '<button type="button" class="btn ghost small" id="btnRestart">重新开始</button>' +
+        '<button type="button" class="btn small" id="btnResume">继续答题</button>' +
+      '</div>' +
+    '</div>';
+  document.getElementById("btnResume").addEventListener("click", function(){
+    state.cur = p.cur;
+    state.answers = p.answers;
+    showView("quiz");
+    renderQuiz();
+  });
+  document.getElementById("btnRestart").addEventListener("click", function(){
+    openModal({
+      title:"重新开始？",
+      body:"<p>当前未完成的作答会被清空，已生成的历史结果不受影响。</p>",
+      actions:[
+        { label:"取消", cls:"ghost" },
+        { label:"重新开始", cls:"btn", onClick:function(){
+            removeKey(K_PROGRESS);
+            state.cur = 0; state.answers = {};
+            renderHome();
+            startQuiz();
+          } }
+      ]
+    });
+  });
+  if(!storageOK){
+    box.innerHTML += '<p class="muted" style="margin-top:8px">提示：当前浏览器禁用了本地存储，本次作答无法保存。</p>';
+  }
+}
+
+function startQuiz(){
+  state.cur = 0;
+  state.answers = {};
+  saveProgress();
+  showView("quiz");
+  renderQuiz();
+}
+
+/* ---------------- 答题页 ---------------- */
+function renderQuiz(){
+  var q = QUESTIONS[state.cur];
+  if(!q) return;
+  document.getElementById("qNow").textContent = state.cur + 1;
+  document.getElementById("qTotal").textContent = TOTAL;
+  document.getElementById("qScene").textContent = q.scene;
+
+  var fill = document.getElementById("progressFill");
+  var bar = document.getElementById("progressBar");
+  var pct = (state.cur + 1) / TOTAL * 100;
+  fill.style.width = pct.toFixed(2) + "%";
+  bar.setAttribute("aria-valuenow", state.cur + 1);
+  bar.setAttribute("aria-valuemax", TOTAL);
+
+  var sel = state.answers[q.id];
+  var opts = q.options.map(function(o, i){
+    var on = (sel === i);
+    return '<button type="button" class="opt" role="radio" aria-checked="' + (on ? "true" : "false") + '" data-opt="' + i + '">' +
+             '<span class="key" aria-hidden="true">' + "ABCD".charAt(i) + '</span>' +
+             '<span class="txt">' + o.t + '</span>' +
+           '</button>';
+  }).join("");
+
+  var body = document.getElementById("quizBody");
+  body.innerHTML =
+    '<h2 class="q-text" id="qText"><span class="num" aria-hidden="true">' + (state.cur + 1 < 10 ? "0" : "") + (state.cur + 1) + '</span>' + q.text + '</h2>' +
+    '<div class="options" role="radiogroup" aria-labelledby="qText">' + opts + '</div>';
+
+  var btns = body.querySelectorAll(".opt");
+  Array.prototype.forEach.call(btns, function(b){
+    b.addEventListener("click", function(){ selectOption(+b.getAttribute("data-opt")); });
+  });
+
+  var next = document.getElementById("btnNext");
+  next.textContent = (state.cur === TOTAL - 1) ? "看结果" : "下一题";
+  next.disabled = (sel === undefined || sel === null);
+  document.getElementById("btnPrev").disabled = (state.cur === 0);
+  document.getElementById("quizHint").textContent = next.disabled
+    ? "选择一项，自动进入下一题"
+    : (state.cur === TOTAL - 1 ? "再点一次即生成报告" : "已选好，点选项可改");
+
+  window.scrollTo({ top:0, behavior:"auto" });
+  var first = body.querySelector(".opt");
+  if(first && window.innerWidth > 720) first.focus({ preventScroll:true });
+}
+
+/* 选项后自动跳题的定时器 */
+var autoTimer = null;
+function clearAuto(){ if(autoTimer){ clearTimeout(autoTimer); autoTimer = null; } }
+
+function selectOption(i){
+  var q = QUESTIONS[state.cur];
+  if(!q || !q.options[i]) return;
+  state.answers[q.id] = i;
+  saveProgress();
+  var btns = document.querySelectorAll("#quizBody .opt");
+  Array.prototype.forEach.call(btns, function(b, idx){
+    b.setAttribute("aria-checked", idx === i ? "true" : "false");
+  });
+  document.getElementById("btnNext").disabled = false;
+  document.getElementById("quizHint").textContent = (state.cur === TOTAL - 1)
+    ? "全部答完，正在生成报告…"
+    : "已记录，正在进入下一题…";
+
+  clearAuto();
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var delay = reduced ? 120 : 380;
+  autoTimer = setTimeout(function(){
+    autoTimer = null;
+    if(state.view !== "quiz") return;
+    goNext(true);
+  }, delay);
+}
+
+function goPrev(){
+  clearAuto();
+  if(state.cur === 0) return;
+  state.cur--;
+  saveProgress();
+  renderQuiz();
+}
+function goNext(auto){
+  clearAuto();
+  var q = QUESTIONS[state.cur];
+  if(!q) return;
+  if(state.answers[q.id] === undefined){ return; }
+  if(state.cur === TOTAL - 1){ finish(); return; }
+  state.cur++;
+  saveProgress();
+  renderQuiz();
+  if(auto){ window.scrollTo({ top:0, behavior:"auto" }); }
+}
+
+/* ---------------- 完成测试 ---------------- */
+function finish(){
+  var answered = 0;
+  QUESTIONS.forEach(function(q){ if(state.answers[q.id] !== undefined) answered++; });
+  if(answered < TOTAL){
+    toast("还有 " + (TOTAL - answered) + " 题没有作答");
+    return;
+  }
+  var res = scoreAnswers(state.answers);
+  var record = {
+    id: "r" + Date.now() + Math.floor(Math.random() * 1000),
+    at: Date.now(),
+    schemaVersion: SCHEMA_VERSION,
+    testVersion: TEST_VERSION,
+    reportVersion: REPORT_VERSION,
+    answers: JSON.parse(JSON.stringify(state.answers)),
+    raw: res.raw,
+    pct: res.pct,
+    order: res.order,
+    top3: res.top3,
+    double: res.double
+  };
+  pushHistory(record);
+  removeKey(K_PROGRESS);
+  state.answers = {};
+  state.cur = 0;
+  state.record = record;
+  showView("result");
+  renderResult(record);
+}
+
+/* ---------------- 结果页 ---------------- */
+function sec(idx, title, inner){
+  return '<section class="block">' +
+           '<div class="block-head"><span class="idx">' + idx + '</span><h3>' + title + '</h3></div>' +
+           inner +
+         '</section>';
+}
+
+function renderResult(rec){
+  state.record = rec;
+  var main = TYPES[rec.top3[0]];
+  var second = TYPES[rec.top3[1]];
+  var third = TYPES[rec.top3[2]];
+
+  var chips = rec.top3.map(function(k, i){
+    return '<span class="chip">' + TYPES[k].name + '<span class="p">' + rec.pct[k].toFixed(1) + '%</span></span>';
+  }).join("");
+
+  var duoNote = rec.double
+    ? '<div class="duo-note"><b>复合倾向 · 双主色</b>　前两位的占比很接近，说明你身上同时运行着两套同样有力的策略。' +
+      main.name + ' 更像是你在关系里的默认动作，而 ' + second.name + ' 是它旁边那条一直在起作用的分支——你会在两种状态之间切换，而不是只有一种样子。</div>'
+    : "";
+
+  var html = "";
+
+  /* 封面：主人格 */
+  html += '<div class="cover">' +
+      '<div class="date">' + fmtDate(rec.at) + ' · 报告 v' + (rec.reportVersion || REPORT_VERSION) + '</div>' +
+      '<h2>' + main.name + '</h2>' +
+      '<div class="en">' + main.en + '</div>' +
+      '<p class="tagline">' + main.tagline + '</p>' +
+      '<div class="top3">' + chips + '</div>' +
+      duoNote +
+    '</div>';
+
+  /* 01 主辅组合 */
+  var combo = '这份结果是 <b style="font-weight:600;color:var(--ink)">' + main.name + '</b> 为主，' +
+    second.name + ' 与 ' + third.name + ' 为辅的组合。' + main.name + ' 决定你在关系里最本能的动作，' +
+    second.name + ' 影响你希望被怎样对待，' + third.name + ' 则常在压力上来的时候接管你。';
+
+  html += sec("01", "主辅人格",
+    '<p>' + combo + '</p>' +
+    '<div class="assist" style="margin-top:14px">' +
+      assistCard("第二人格", second, rec.pct[rec.top3[1]]) +
+      assistCard("第三人格", third, rec.pct[rec.top3[2]]) +
+    '</div>');
+
+  /* 02 十二系分布 */
+  html += sec("02", "十二系分布", '<div class="dist-wrap" id="distWrap">' +
+      '<div class="radar-box"><canvas id="radar" role="img" aria-label="十二系占比雷达图"></canvas></div>' +
+      '<div class="bars" id="bars"></div>' +
+      '<p class="muted" style="margin:12px 0 0;font-size:12px">条形长度按最高项等比缩放，右侧百分比为十二系实际占比。</p>' +
+    '</div>');
+
+  /* 03 人格底色 + 四格 */
+  html += sec("03", "人格底色",
+    '<p>' + main.base + '</p>' +
+    '<p style="margin-top:14px;padding-left:14px;border-left:2px solid var(--line);color:var(--muted);font-family:var(--serif)">“' + main.quote + '”</p>');
+
+  html += '<div class="two-col" style="margin-top:16px">' +
+    '<div class="mini-card"><h4>内在渴望</h4><p>' + main.desire + '</p></div>' +
+    '<div class="mini-card"><h4>本能反应</h4><p>' + main.instinct + '</p></div>' +
+    '<div class="mini-card"><h4>隐性担忧</h4><p>' + main.worry + '</p></div>' +
+    '<div class="mini-card"><h4>容易被误读的地方</h4><p>' + main.misread + '</p></div>' +
+  '</div>';
+
+  /* 04 / 05 优势与盲区 */
+  html += sec("04", "关系优势",
+    '<ul class="clean">' + main.strengths.map(function(s){ return '<li>' + s + '</li>'; }).join("") + '</ul>');
+  html += sec("05", "关系盲区",
+    '<ul class="clean warn">' + main.blindspots.map(function(s){ return '<li>' + s + '</li>'; }).join("") + '</ul>');
+
+  /* 06 沟通与互动 */
+  html += sec("06", "沟通与互动", '<p>' + main.manual + '</p>');
+  html += '<div class="two-col" style="margin-top:16px">' +
+    '<div class="mini-card"><h4>适配的互动风格</h4><p>' + main.fit + '</p></div>' +
+    '<div class="mini-card"><h4>容易磨合的互动风格</h4><p>' + main.friction + '</p></div>' +
+  '</div>';
+
+  /* 07 成长提示 */
+  html += sec("07", "成长提示",
+    '<ul class="clean">' + main.growth.map(function(s){ return '<li>' + s + '</li>'; }).join("") + '</ul>');
+
+  /* 收尾 */
+  html += '<div class="closing">' +
+      '<p>' + main.outro + '</p>' +
+      '<div class="sig"><b>@山茶屿洺</b> · 十二系情感人格测试</div>' +
+    '</div>';
+
+  /* 操作：四个按钮等大，两行两列 */
+  html += '<div class="result-actions">' +
+      '<button type="button" class="btn" id="btnSave">保存结果图片</button>' +
+      '<button type="button" class="btn ghost" id="btnCopy">复制结果摘要</button>' +
+      '<button type="button" class="btn ghost" id="btnHist">历史记录</button>' +
+      '<button type="button" class="btn ghost" id="btnRetest">重新测试</button>' +
+    '</div>' +
+    '<p class="muted no-print" style="margin-top:16px">这份结果只保存在当前浏览器，不会上传。清除浏览器数据或更换设备后可能丢失。娱乐向自测，不构成心理诊断。</p>';
+
+  document.getElementById("resultBody").innerHTML = html;
+
+  /* 分布：条形 */
+  var bars = document.getElementById("bars");
+  var rows = rec.order.map(function(k){
+    var top = rec.top3.indexOf(k) === 0;
+    return '<div class="bar-row' + (top ? " top" : "") + '" aria-label="' + TYPES[k].name + ' ' + rec.pct[k].toFixed(1) + '%">' +
+             '<span class="nm">' + TYPES[k].name + '</span>' +
+             '<span class="track"><span class="fill" data-w="' + rec.pct[k].toFixed(1) + '"></span></span>' +
+             '<span class="pct">' + rec.pct[k].toFixed(1) + '%</span>' +
+           '</div>';
+  }).join("");
+  var srText = rec.order.map(function(k){ return TYPES[k].name + " " + rec.pct[k].toFixed(1) + "%"; }).join("，");
+  bars.innerHTML = rows + '<p class="sr-only">十二系占比：' + srText + '。合计约 100%。</p>';
+
+  var barsApplied = false;
+  function applyBars(){
+    if(barsApplied) return;
+    barsApplied = true;
+    var maxP = 1;
+    rec.order.forEach(function(k){ if(rec.pct[k] > maxP) maxP = rec.pct[k]; });
+    var fills = bars.querySelectorAll(".fill");
+    Array.prototype.forEach.call(fills, function(f){
+      var v = +f.getAttribute("data-w");
+      f.style.width = Math.max(4, Math.min(100, v / maxP * 100)).toFixed(1) + "%";
+    });
+  }
+  requestAnimationFrame(applyBars);
+  setTimeout(applyBars, 80);   /* 后台标签页 / 被嵌入时 rAF 可能不触发 */
+
+  drawRadar(document.getElementById("radar"), rec);
+
+  /* 绑定操作 */
+  document.getElementById("btnSave").addEventListener("click", function(){ exportImage(rec); });
+  document.getElementById("btnCopy").addEventListener("click", function(){ copySummary(rec); });
+  document.getElementById("btnHist").addEventListener("click", function(){ showView("history"); renderHistory(); });
+  document.getElementById("btnRetest").addEventListener("click", function(){ confirmRetest(); });
+}
+
+function assistCard(role, type, pct){
+  return '<div class="mini-card">' +
+      '<span class="role">' + role + ' · ' + pct.toFixed(1) + '%</span>' +
+      '<h4>' + type.name + '</h4>' +
+      '<p style="margin-bottom:10px;color:var(--muted)">' + type.tagline + '</p>' +
+      '<p>' + type.modifier + '</p>' +
+      '<p style="margin-top:10px;color:var(--muted)">它通常表现为：' + type.instinct + '</p>' +
+    '</div>';
+}
+
+/* ---------------- 雷达图 ---------------- */
+function drawRadar(canvas, rec){
+  if(!canvas) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var parent = canvas.parentElement;
+  var size = Math.min(parent ? parent.clientWidth : 360, 420);
+  if(size < 200) size = 300;
+
+  canvas.width = Math.round(size * dpr);
+  canvas.height = Math.round(size * dpr);
+  canvas.style.width = size + "px";
+  canvas.style.height = size + "px";
+
+  var ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, size, size);
+
+  var pad = 46;
+  var cx = size / 2, cy = size / 2;
+  var R = size / 2 - pad;
+  var n = TYPE_ORDER.length;
+
+  var maxPct = 0;
+  TYPE_ORDER.forEach(function(k){ if(rec.pct[k] > maxPct) maxPct = rec.pct[k]; });
+  var ringMax = Math.max(5, Math.ceil(maxPct / 5) * 5);
+
+  function point(i, ratio){
+    var ang = -Math.PI / 2 + i * (Math.PI * 2 / n);
+    return { x: cx + Math.cos(ang) * R * ratio, y: cy + Math.sin(ang) * R * ratio, ang: ang };
+  }
+
+  /* 网格 */
+  for(var r = 1; r <= 4; r++){
+    ctx.beginPath();
+    for(var i = 0; i < n; i++){
+      var p = point(i, r / 4);
+      if(i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = r === 4 ? "#D8D3CB" : "#E7E2DA";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    if(r === 2 || r === 4){
+      ctx.fillStyle = "#A7A49B";
+      ctx.font = "10px system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(Math.round(ringMax * r / 4) + "%", cx + 2, cy - R * r / 4 + 3);
+    }
+  }
+
+  /* 轴线 + 标签 */
+  for(var j = 0; j < n; j++){
+    var a = point(j, 1);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(a.x, a.y);
+    ctx.strokeStyle = "#E7E2DA";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    var lb = point(j, 1.145);
+    var key = TYPE_ORDER[j];
+    var isTop = key === rec.top3[0];
+    ctx.fillStyle = isTop ? "#4D514E" : "#8E8C84";
+    ctx.font = (isTop ? "600 " : "") + "11px system-ui, 'PingFang SC', sans-serif";
+    var cosv = Math.cos(a.ang);
+    ctx.textAlign = Math.abs(cosv) < 0.25 ? "center" : (cosv > 0 ? "left" : "right");
+    ctx.textBaseline = "middle";
+    ctx.fillText(TYPES[key].name, lb.x, lb.y);
+  }
+
+  /* 数据面 */
+  ctx.beginPath();
+  TYPE_ORDER.forEach(function(k, i){
+    var p = point(i, Math.min(1, rec.pct[k] / ringMax));
+    if(i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = "rgba(137,150,138,0.16)";
+  ctx.fill();
+  ctx.strokeStyle = "#89968A";
+  ctx.lineWidth = 1.6;
+  ctx.lineJoin = "round";
+  ctx.stroke();
+
+  /* 顶点 */
+  TYPE_ORDER.forEach(function(k, i){
+    var p = point(i, Math.min(1, rec.pct[k] / ringMax));
+    var isTop = k === rec.top3[0];
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, isTop ? 3.6 : 2.4, 0, Math.PI * 2);
+    ctx.fillStyle = isTop ? "#A78370" : "#89968A";
+    ctx.fill();
+  });
+}
+
+/* ---------------- 保存结果图片 ---------------- */
+function exportImage(rec){
+  try{
+    var main = TYPES[rec.top3[0]];
+    var second = TYPES[rec.top3[1]];
+    var third = TYPES[rec.top3[2]];
+
+    var W = 750, PAD = 58, SCALE = 2, MAXH = 2400;
+    var INK = "#4D514E", SOFT = "#6B6F6B", MUTED = "#67655E",
+        LINE = "#DED8CE", OAT = "#E8E1D7", GREEN = "#89968A",
+        GREEN_D = "#5E6B5F", CLAY = "#A78370", BG = "#F3F0EA", CARD = "#FBF9F5";
+    var SERIF = "'Songti SC','STSong','Noto Serif SC','Source Han Serif SC',Georgia,serif";
+    var SANS = "'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',system-ui,sans-serif";
+
+    var scratch = document.createElement("canvas");
+    scratch.width = W * SCALE;
+    scratch.height = MAXH * SCALE;
+    var ctx = scratch.getContext("2d");
+    ctx.scale(SCALE, SCALE);
+    ctx.textBaseline = "alphabetic";
+
+    /* ---- 绘图小工具 ---- */
+    function font(size, weight, family){ ctx.font = (weight || "400") + " " + size + "px " + (family || SANS); }
+    function wrap(text, maxW, size, weight, family){
+      font(size, weight, family);
+      var out = [], line = "";
+      for(var i = 0; i < text.length; i++){
+        var ch = text[i];
+        var test = line + ch;
+        if(ctx.measureText(test).width > maxW && line !== ""){
+          out.push(line);
+          line = (ch === " " ? "" : ch);
+        }else{
+          line = test;
+        }
+      }
+      if(line) out.push(line);
+      return out;
+    }
+    function roundRect(x, y, w, h, r){
+      var rr = Math.min(r, h / 2, w / 2);
+      if(w < 0) w = 0;
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.lineTo(x + w - rr, y);
+      ctx.arcTo(x + w, y, x + w, y + rr, rr);
+      ctx.lineTo(x + w, y + h - rr);
+      ctx.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+      ctx.lineTo(x + rr, y + h);
+      ctx.arcTo(x, y + h, x, y + h - rr, rr);
+      ctx.lineTo(x, y + rr);
+      ctx.arcTo(x, y, x + rr, y, rr);
+      ctx.closePath();
+    }
+    function spaced(text, x, y, spacing){
+      var chars = text.split(""), cx = x;
+      chars.forEach(function(c){
+        ctx.fillText(c, cx, y);
+        cx += ctx.measureText(c).width + spacing;
+      });
+    }
+
+    /* ---- 一次完整绘制，返回内容底部 ---- */
+    function paint(cardH){
+      ctx.fillStyle = BG;
+      ctx.fillRect(0, 0, W, MAXH);
+      ctx.fillStyle = CARD;
+      roundRect(PAD - 18, 26, W - (PAD - 18) * 2, cardH, 18);
+      ctx.fill();
+
+      var x = PAD, y = 96, maxW = W - PAD * 2;
+
+      /* 页眉 */
+      font(12.5, "400", SANS);
+      ctx.fillStyle = MUTED;
+      spaced("十二系情感人格测试", x, y, 3.2);
+      ctx.textAlign = "right";
+      ctx.fillText(fmtDate(rec.at), W - PAD, y);
+      ctx.textAlign = "left";
+
+      y += 26;
+      ctx.strokeStyle = LINE; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(W - PAD, y); ctx.stroke();
+
+      /* 主人格 */
+      y += 74;
+      font(64, "600", SERIF);
+      ctx.fillStyle = INK;
+      ctx.fillText(main.name, x, y);
+
+      y += 32;
+      font(12.5, "400", SANS);
+      ctx.fillStyle = GREEN_D;
+      spaced(main.en, x, y, 4.2);
+
+      /* 一句话 */
+      y += 44;
+      var tagLines = wrap(main.tagline, maxW, 19, "400", SANS);
+      font(19, "400", SANS);
+      ctx.fillStyle = SOFT;
+      tagLines.forEach(function(l){ ctx.fillText(l, x, y); y += 32; });
+
+      /* TOP3 */
+      y += 8;
+      var chipX = x, chipH = 34, chipY = y;
+      rec.top3.forEach(function(k, i){
+        var label = TYPES[k].name;
+        var val = rec.pct[k].toFixed(1) + "%";
+        font(13, i === 0 ? "600" : "400", SANS);
+        var wName = ctx.measureText(label).width;
+        font(11.5, "400", SANS);
+        var wVal = ctx.measureText(val).width;
+        var cw = wName + wVal + 32;
+        if(chipX + cw > W - PAD){ chipX = x; chipY += chipH + 8; }
+        ctx.fillStyle = i === 0 ? "rgba(137,150,138,.16)" : "rgba(232,225,215,.8)";
+        roundRect(chipX, chipY, cw, chipH, chipH / 2);
+        ctx.fill();
+        ctx.strokeStyle = i === 0 ? "rgba(94,107,95,.45)" : LINE;
+        ctx.lineWidth = 1; ctx.stroke();
+
+        font(13, i === 0 ? "600" : "400", SANS);
+        ctx.fillStyle = INK;
+        ctx.fillText(label, chipX + 15, chipY + 22);
+        font(11.5, "400", SANS);
+        ctx.fillStyle = GREEN_D;
+        ctx.fillText(val, chipX + 15 + wName + 7, chipY + 22);
+        chipX += cw + 8;
+      });
+      y = chipY + chipH + 40;
+
+      /* 主辅组合 */
+      ctx.strokeStyle = LINE;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(W - PAD, y); ctx.stroke();
+      y += 36;
+      font(13, "600", SANS);
+      ctx.fillStyle = MUTED;
+      spaced("主辅组合", x, y, 2.6);
+      y += 34;
+
+      [[second, rec.pct[rec.top3[1]] || 0], [third, rec.pct[rec.top3[2]] || 0]].forEach(function(pair){
+        var t = pair[0], p = pair[1];
+        font(15.5, "600", SERIF);
+        var nameW = ctx.measureText(t.name).width;
+        ctx.fillStyle = INK;
+        ctx.fillText(t.name, x, y);
+        font(12, "400", SANS);
+        ctx.fillStyle = GREEN_D;
+        ctx.fillText(p.toFixed(1) + "%", x + nameW + 12, y);
+        y += 25;
+        var lines = wrap(t.tagline, maxW, 14.5, "400", SANS);
+        font(14.5, "400", SANS);
+        ctx.fillStyle = SOFT;
+        lines.forEach(function(l){ ctx.fillText(l, x, y); y += 25; });
+        y += 14;
+      });
+
+      /* 十二系分布 */
+      y += 4;
+      ctx.strokeStyle = LINE;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(W - PAD, y); ctx.stroke();
+      y += 36;
+      font(13, "600", SANS);
+      ctx.fillStyle = MUTED;
+      spaced("十二系分布", x, y, 2.6);
+      y += 32;
+
+      var maxP = 1;
+      rec.order.forEach(function(k){ if(rec.pct[k] > maxP) maxP = rec.pct[k]; });
+      var labelW = 76, pctW = 48;
+      var trackX = x + labelW + 12;
+      var trackW = maxW - labelW - 12 - pctW - 10;
+
+      rec.order.forEach(function(k){
+        var isTop = k === rec.top3[0];
+        font(13, isTop ? "600" : "400", SANS);
+        ctx.fillStyle = isTop ? INK : SOFT;
+        ctx.fillText(TYPES[k].name, x, y + 4);
+
+        ctx.fillStyle = OAT;
+        roundRect(trackX, y - 8, trackW, 8, 4);
+        ctx.fill();
+
+        var ratio = Math.max(0.04, Math.min(1, rec.pct[k] / maxP));
+        ctx.fillStyle = isTop ? CLAY : GREEN;
+        roundRect(trackX, y - 8, trackW * ratio, 8, 4);
+        ctx.fill();
+
+        font(12, "400", SANS);
+        ctx.fillStyle = MUTED;
+        ctx.textAlign = "right";
+        ctx.fillText(rec.pct[k].toFixed(1) + "%", W - PAD, y + 3);
+        ctx.textAlign = "left";
+        y += 28;
+      });
+
+      /* 收尾 */
+      y += 22;
+      ctx.strokeStyle = LINE;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(W - PAD, y); ctx.stroke();
+      y += 40;
+      var outroLines = wrap(main.outro, maxW - 24, 16.5, "400", SERIF);
+      font(16.5, "400", SERIF);
+      ctx.fillStyle = INK;
+      outroLines.forEach(function(l){ ctx.fillText(l, x + 12, y); y += 30; });
+
+      /* 署名 */
+      y += 28;
+      font(12.5, "400", SANS);
+      var sigA = "@山茶屿洺", sigB = " · 十二系情感人格测试";
+      var wA = ctx.measureText(sigA).width, wB = ctx.measureText(sigB).width;
+      var sigX = W / 2 - (wA + wB) / 2;
+      ctx.fillStyle = GREEN_D;
+      ctx.fillText(sigA, sigX, y);
+      ctx.fillStyle = MUTED;
+      ctx.fillText(sigB, sigX + wA, y);
+
+      y += 30;
+      font(11, "400", SANS);
+      ctx.fillStyle = "#8C8A82";
+      ctx.textAlign = "center";
+      ctx.fillText("娱乐向自测，非心理诊断 · 内容与设计 @山茶屿洺", W / 2, y);
+      ctx.textAlign = "left";
+
+      return y;
+    }
+
+    /* 两遍绘制：先量高度，再按实际高度画卡片背景 */
+    var yEnd = paint(MAXH - 52);
+    var usedH = Math.round(yEnd + 46);
+    paint(usedH - 52);
+
+    var out = document.createElement("canvas");
+    out.width = W * SCALE;
+    out.height = usedH * SCALE;
+    var octx = out.getContext("2d");
+    octx.drawImage(scratch, 0, 0, W * SCALE, usedH * SCALE, 0, 0, W * SCALE, usedH * SCALE);
+
+    var fname = "十二系情感人格测试_" + main.name + "_" + fmtDate(rec.at).replace(/\//g, "") + ".png";
+
+    function download(url, revoke){
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if(revoke) setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+      toast("图片已保存到下载文件夹");
+    }
+
+    if(out.toBlob){
+      out.toBlob(function(blob){
+        if(!blob){ toast("生成图片失败，请换一个浏览器再试"); return; }
+        download(URL.createObjectURL(blob), true);
+      }, "image/png");
+    }else{
+      download(out.toDataURL("image/png"), false);
+    }
+    return out;
+  }catch(e){
+    toast("生成图片失败：" + e.message);
+    return null;
+  }
+}
+
+/* ---------------- 复制摘要 ---------------- */
+function copySummary(rec){
+  var main = TYPES[rec.top3[0]];
+  var lines = [];
+  lines.push("【十二系情感人格测试】@山茶屿洺");
+  lines.push("主人格：" + main.name + " " + rec.pct[rec.top3[0]].toFixed(1) + "%");
+  lines.push("辅助人格：" + rec.top3.slice(1).map(function(k){ return TYPES[k].name + " " + rec.pct[k].toFixed(1) + "%"; }).join(" · "));
+  lines.push("测试日期：" + fmtDate(rec.at));
+  lines.push("十二系占比：" + rec.order.map(function(k){ return TYPES[k].name + " " + rec.pct[k].toFixed(1) + "%"; }).join("，"));
+  lines.push("—— 娱乐向自测，非心理诊断。数据仅保存在本机浏览器。");
+  var text = lines.join("\n");
+
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? "已复制到剪贴板" : "复制失败，请手动选择文本复制");
+  }
+
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast("已复制到剪贴板"); }, fallback);
+  }else{
+    fallback();
+  }
+}
+
+/* ---------------- 重新测试 ---------------- */
+function confirmRetest(){
+  openModal({
+    title:"开始新一轮测试？",
+    body:"<p>你之前的结果会保留在历史记录里，不会被覆盖。新的一轮会作为一条新记录保存。</p><p class=\"sig\" style=\"margin:14px 0 0\"><b>@山茶屿洺</b> · 十二系情感人格测试</p>",
+    actions:[
+      { label:"再想想", cls:"ghost" },
+      { label:"开始新一轮", cls:"btn", onClick:function(){ startQuiz(); } }
+    ]
+  });
+}
+
+/* ---------------- 历史记录 ---------------- */
+function renderHistory(){
+  var list = loadHistory();
+  var box = document.getElementById("histList");
+  if(!list.length){
+    box.innerHTML = '<div class="empty"><p>还没有记录。完成一次测试后，结果会自动保存在这里。</p>' +
+      '<button type="button" class="btn" id="btnEmptyStart">去测试</button></div>';
+    var b = document.getElementById("btnEmptyStart");
+    if(b) b.addEventListener("click", function(){
+      var p = loadProgress();
+      if(p){ showView("home"); renderHome(); } else { startQuiz(); }
+    });
+    return;
+  }
+  box.innerHTML = list.map(function(r, i){
+    var main = TYPES[r.top3[0]] || { name:"未知" };
+    var subs = r.top3.slice(1).map(function(k){ return TYPES[k] ? TYPES[k].name : ""; }).filter(Boolean).join(" · ");
+    return '<div class="hist-item">' +
+        '<div class="hist-main">' +
+          '<div class="hist-date">' + fmtDate(r.at, true) + '</div>' +
+          '<div class="hist-type">' + main.name + ' <span style="font-size:12px;color:var(--green-deep)">' + (r.pct[r.top3[0]] || 0).toFixed(1) + '%</span></div>' +
+          '<div class="hist-sub">' + (subs ? "辅助：" + subs : "") + '</div>' +
+        '</div>' +
+        '<div class="hist-acts">' +
+          '<button type="button" class="btn small" data-view="' + i + '">查看报告</button>' +
+          '<button type="button" class="btn ghost small" data-del="' + i + '">删除</button>' +
+        '</div>' +
+      '</div>';
+  }).join("");
+
+  Array.prototype.forEach.call(box.querySelectorAll("[data-view]"), function(b){
+    b.addEventListener("click", function(){
+      var rec = loadHistory()[+b.getAttribute("data-view")];
+      if(!rec) return;
+      showView("result");
+      renderResult(rec);
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-del]"), function(b){
+    b.addEventListener("click", function(){
+      var idx = +b.getAttribute("data-del");
+      var target = loadHistory()[idx];
+      if(!target) return;
+      openModal({
+        title:"删除这条记录？",
+        body:"<p>" + fmtDate(target.at, true) + " · " + (TYPES[target.top3[0]] || {}).name + "</p><p>删除后无法恢复。</p>",
+        actions:[
+          { label:"取消", cls:"ghost" },
+          { label:"删除", cls:"btn danger", onClick:function(){
+              var l = loadHistory();
+              l.splice(idx, 1);
+              saveHistory(l);
+              renderHistory();
+              toast("已删除");
+            } }
+        ]
+      });
+    });
+  });
+}
+
+/* ---------------- 事件 ---------------- */
+function bindGlobal(){
+  document.getElementById("btnStart").addEventListener("click", function(){
+    var p = loadProgress();
+    if(p){
+      openModal({
+        title:"你还有一次没做完的测试",
+        body:"<p>上次停在 第 " + (p.cur + 1) + " 题，已答 " + p.count + "/" + TOTAL + " 题。</p><p>要从头开始，还是接着上次继续？</p>",
+        actions:[
+          { label:"从头开始", cls:"ghost", onClick:function(){ removeKey(K_PROGRESS); startQuiz(); } },
+          { label:"继续答题", cls:"btn", onClick:function(){
+              state.cur = p.cur; state.answers = p.answers; showView("quiz"); renderQuiz();
+            } }
+        ]
+      });
+    }else{
+      startQuiz();
+    }
+  });
+
+  document.getElementById("btnPrev").addEventListener("click", goPrev);
+  document.getElementById("btnNext").addEventListener("click", goNext);
+
+  Array.prototype.forEach.call(document.querySelectorAll(".topnav button"), function(b){
+    b.addEventListener("click", function(){
+      var go = b.getAttribute("data-go");
+      if(go === "home"){ showView("home"); renderHome(); }
+      else{ showView("history"); renderHistory(); }
+    });
+  });
+
+  document.getElementById("btnClearAll").addEventListener("click", function(){
+    var list = loadHistory();
+    if(!list.length){ toast("还没有可以清空的记录"); return; }
+    openModal({
+      title:"清空全部历史？",
+      body:"<p>共 " + list.length + " 条记录会被永久删除，无法恢复。</p>",
+      actions:[
+        { label:"取消", cls:"ghost" },
+        { label:"确认清空", cls:"btn danger", onClick:function(){
+            saveHistory([]);
+            renderHistory();
+            toast("已清空全部记录");
+          } }
+      ]
+    });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(state.view !== "quiz" || modalClose) return;
+    if(e.key === "ArrowRight"){ if(!document.getElementById("btnNext").disabled) goNext(); }
+    else if(e.key === "ArrowLeft"){ goPrev(); }
+    else if(["1","2","3","4"].indexOf(e.key) > -1){
+      var idx = parseInt(e.key, 10) - 1;
+      var q = QUESTIONS[state.cur];
+      if(q && q.options[idx]){ selectOption(idx); }
+    }
+  });
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    if(state.view !== "result") return;
+    if(resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      var canvas = document.getElementById("radar");
+      if(canvas && state.record) drawRadar(canvas, state.record);
+    }, 160);
+  });
+}
+
+/* ---------------- 启动 ---------------- */
+(function init(){
+  bindGlobal();
+  if(!storageOK){
+    var warn = document.createElement("div");
+    warn.className = "muted";
+    warn.style.cssText = "max-width:760px;margin:12px auto 0;padding:10px 22px;color:#9A6B64;font-size:12.5px";
+    warn.textContent = "当前浏览器禁用了本地存储（可能是隐私模式），答题进度和历史结果将无法保存。";
+    document.getElementById("app").insertBefore(warn, document.getElementById("view-home"));
+  }
+  showView("home");
+  renderHome();
+})();
+</script>
+</body>
+</html>
