@@ -102,6 +102,7 @@
     border:1px solid var(--line-2);
   }
   .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .btn-ghost.confirming{color:#FFB3A8;border-color:rgba(255,107,82,.6);background:rgba(255,107,82,.1)}
 
   /* ---------- 首页 ---------- */
   .home{text-align:center;padding:8px 0 0}
@@ -437,6 +438,97 @@
     box-shadow:0 16px 40px -16px rgba(0,0,0,.9);
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
+  [hidden]{display:none!important}
+
+  /* ---------- 首页：继续作答 / 历史入口 ---------- */
+  .home-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .btn-sm{font-size:13px;padding:11px 18px;border-radius:12px;font-weight:500}
+  .resume-meta{font-size:12px;color:var(--sub);letter-spacing:.03em;margin-top:-4px}
+  .resume-meta b{color:var(--gold);font-weight:700}
+
+  /* ---------- 答题页：退出并保存 ---------- */
+  .quiz-right{display:flex;align-items:center;gap:14px}
+  .quit-btn{
+    background:none;border:1px solid var(--line);cursor:pointer;
+    color:var(--sub);font-family:inherit;font-size:11.5px;letter-spacing:.08em;
+    padding:5px 12px;border-radius:999px;
+    transition:color .2s,border-color .2s,background .2s;
+  }
+  .quit-btn:hover{color:var(--gold);border-color:rgba(242,200,121,.45);background:rgba(242,200,121,.06)}
+
+  /* ---------- 结果页：历史返回 / 入口 ---------- */
+  .res-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;min-height:28px}
+  .res-nav .tag{font-size:11px;letter-spacing:.14em;color:var(--sub-2)}
+  .res-history-link{
+    display:block;margin:14px auto 0;background:none;border:0;cursor:pointer;
+    font-family:inherit;font-size:12.5px;color:var(--sub);letter-spacing:.04em;
+    border-bottom:1px dashed var(--line-2);padding:2px 2px 3px;
+    transition:color .2s,border-color .2s;
+  }
+  .res-history-link:hover{color:var(--gold);border-color:rgba(242,200,121,.5)}
+
+  /* ---------- 历史记录 ---------- */
+  .his-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 18px}
+  .his-head h2{font-size:clamp(24px,6.4vw,30px);font-weight:800;letter-spacing:.01em;line-height:1.25}
+  .his-head h2 em{font-style:normal;color:var(--gold)}
+  .his-clear{
+    flex:0 0 auto;background:none;border:1px solid var(--line);cursor:pointer;
+    color:var(--sub-2);font-family:inherit;font-size:11.5px;padding:6px 12px;border-radius:999px;
+    transition:color .2s,border-color .2s,background .2s;white-space:nowrap;
+  }
+  .his-clear:hover{color:#FF8E7E;border-color:rgba(255,107,82,.45)}
+  .his-clear.confirming{color:#FFB3A8;border-color:rgba(255,107,82,.6);background:rgba(255,107,82,.1)}
+  .his-summary{padding:16px 18px;border-radius:16px;margin-bottom:16px}
+  .his-sum-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;margin-bottom:12px;flex-wrap:wrap}
+  .his-sum-top span{font-size:12.5px;color:var(--sub);letter-spacing:.03em}
+  .his-sum-top span b{color:var(--text);font-weight:700}
+  .his-sum-top em{font-style:normal;font-size:11.5px;color:var(--sub-2)}
+  .his-dist{display:flex;gap:5px;height:7px}
+  .his-dist i{display:block;height:100%;border-radius:999px;min-width:5px;transition:flex-grow .6s cubic-bezier(.2,.8,.3,1)}
+  .his-dist-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:11px}
+  .his-dist-legend span{font-size:11px;color:var(--sub-2);display:inline-flex;align-items:center;gap:5px}
+  .his-dist-legend i{width:6px;height:6px;border-radius:50%;display:block;flex:0 0 auto}
+  .his-list{display:flex;flex-direction:column;gap:10px}
+  .his-item{
+    position:relative;display:flex;align-items:center;gap:13px;
+    padding:15px 12px 15px 17px;border-radius:16px;cursor:pointer;
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.028));
+    border:1px solid var(--line);
+    transition:border-color .2s, background .2s, transform .18s;
+    animation:optIn .4s cubic-bezier(.22,.8,.3,1) both;animation-delay:calc(var(--i,0) * 45ms);
+    outline:none;
+  }
+  .his-item:focus-visible{border-color:rgba(242,200,121,.6)}
+  .his-item::before{
+    content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;
+    background:var(--c,#F2C879);box-shadow:0 0 12px -2px var(--c,#F2C879);
+  }
+  .his-item:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.075);transform:translateY(-1px)}
+  .his-emb{
+    flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    color:var(--c,#F2C879);border:1px solid currentColor;background:rgba(255,255,255,.03);
+    box-shadow:0 0 22px -8px currentColor;
+  }
+  .his-emb svg{width:21px;height:21px}
+  .his-main{flex:1;min-width:0}
+  .his-title{display:flex;align-items:baseline;gap:7px}
+  .his-title b{font-size:16px;font-weight:700;letter-spacing:.04em;flex:0 0 auto}
+  .his-title span{font-size:11.5px;color:var(--sub-2);letter-spacing:.06em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .his-title em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--c,#F2C879);font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .his-quote{font-size:12.5px;color:var(--sub);margin-top:5px;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .his-time{font-size:11px;color:var(--sub-2);margin-top:6px;letter-spacing:.05em}
+  .his-del{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid transparent;
+    background:none;color:var(--sub-2);cursor:pointer;font-size:16px;line-height:1;
+    display:grid;place-items:center;transition:all .2s;font-family:inherit;
+  }
+  .his-del:hover{color:#FF8E7E;border-color:rgba(255,107,82,.4);background:rgba(255,107,82,.1)}
+  .his-empty{text-align:center;padding:56px 20px 46px}
+  .his-empty .big{color:var(--gold);display:flex;justify-content:center;margin-bottom:18px}
+  .his-empty .big svg{width:54px;height:54px;filter:drop-shadow(0 0 18px rgba(242,200,121,.35))}
+  .his-empty h3{font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:.02em}
+  .his-empty p{font-size:13px;color:var(--sub);line-height:1.85;margin-bottom:24px}
+  .his-foot{text-align:center;font-size:11px;color:var(--sub-2);margin-top:18px;letter-spacing:.04em;line-height:1.7}
 
   @media (max-width:420px){
     .opt{font-size:14.5px;padding:14px 15px;gap:11px}
@@ -490,6 +582,11 @@
 
     <div class="home-cta" data-page-node-id="i4ZyQFrUdctUtPPvMEd5Sq">
       <button class="btn btn-primary" id="btnStart" data-page-node-id="KFhD8yCUHosnHQlyr3Joul">开始测试</button>
+      <p class="resume-meta" id="resumeMeta" hidden></p>
+      <div class="home-links">
+        <button class="btn btn-ghost btn-sm" id="btnFresh" hidden>重新开始</button>
+        <button class="btn btn-ghost btn-sm" id="btnHistory">查看历史记录</button>
+      </div>
       <p class="home-note" data-page-node-id="gC7cpLV5QGF3lsi9SoXBkO">结果仅供娱乐，不构成任何心理学诊断。<br  data-page-node-id="QR0klHSKJ59B88pnALsJo8"/>请凭第一反应作答，别想太久。</p>
     </div>
   </div>
@@ -499,7 +596,10 @@
 <section class="screen" id="screen-quiz" data-page-node-id="3LEYkOxvQ8YHFLerrNE9TN">
   <div class="quiz-top" data-page-node-id="eMR0BPTbJMOxPuEgs3IRnY">
     <div class="brand" data-page-node-id="AENQeWdexsNJnbAJZB1g5g"><b data-page-node-id="OOUZwAixmulbR1IGUJrvQC">LANE</b> TEST</div>
-    <div id="quizCounter" data-page-node-id="Sa1CYtEH8DitqDlhl5jdgQ">01 / 20</div>
+    <div class="quiz-right">
+      <button class="quit-btn" id="btnQuit" type="button">退出并保存</button>
+      <div id="quizCounter" data-page-node-id="Sa1CYtEH8DitqDlhl5jdgQ">01 / 20</div>
+    </div>
   </div>
   <div class="prog-track" data-page-node-id="YRA86xBi9qY03FyNwEnIVO"><div class="prog-fill" id="progFill" style="width:0%" data-page-node-id="RgIVNIslNXJcsskEW82xKX"></div></div>
   <div class="prog-meta" data-page-node-id="j4T0HTDdmdNU8VFGHDsqaW">
@@ -511,6 +611,10 @@
 
 <!-- ============ 结果 ============ -->
 <section class="screen" id="screen-result" data-page-node-id="srwJgQ4977JEJL4HccEOZY">
+  <div class="res-nav" id="resNav" hidden>
+    <button class="back-btn" id="btnBackHistory" type="button">‹ 返回历史记录</button>
+    <span class="tag" id="resNavTag">历史记录</span>
+  </div>
   <div class="res-card card" id="resCard" data-page-node-id="lATpu2KjjXT4YEes01fXST">
     <div class="res-top" id="resTop" data-page-node-id="f7rfEHgywCFZLxVNh7umSK">
       <div class="res-eyebrow" data-page-node-id="UvGRGS5F1teJ9DOp9Lkykf">Your Lane Identity</div>
@@ -560,6 +664,33 @@
     <button class="btn btn-ghost" id="btnRestart" data-page-node-id="xALpgchkDYFdZBBAHDz0cg">重新测一次</button>
   </div>
   <p class="res-hint" id="saveHint" data-page-node-id="GLJaepDZZlmEfNE2CilW0F">一键生成适配小红书 / 朋友圈的竖版长图<br  data-page-node-id="iyoV1wRsl36FUAa0I8NAUx"/>看看你们五个人是不是刚好凑一队</p>
+  <button class="res-history-link" id="btnResHistory" type="button">查看历史记录</button>
+</section>
+
+<!-- ============ 历史记录 ============ -->
+<section class="screen" id="screen-history">
+  <div class="quiz-top">
+    <div class="brand"><b>HISTORY</b> 测试记录</div>
+    <button class="back-btn" id="btnHistoryHome" type="button">‹ 返回首页</button>
+  </div>
+  <div class="his-head">
+    <h2>我的<em>分路档案</em></h2>
+    <button class="his-clear" id="btnClearHistory" type="button" hidden>清空记录</button>
+  </div>
+  <div class="his-summary card" id="hisSummary" hidden></div>
+  <div class="his-list" id="hisList"></div>
+  <div class="his-empty" id="hisEmpty" hidden>
+    <div class="big">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="24" cy="24" r="17" stroke-dasharray="4 5"/>
+        <path d="M24 14.5V24l6.5 4"/>
+      </svg>
+    </div>
+    <h3>还没有测试记录</h3>
+    <p>完成一次测试后，结果会自动保存在这里，<br />随时可以回来翻看。</p>
+    <button class="btn btn-primary btn-sm" id="btnHistoryStart" type="button">去测一次</button>
+  </div>
+  <p class="his-foot" id="hisFoot" hidden>记录只保存在当前浏览器本地，不会上传；清除浏览器数据会一并清空。</p>
 </section>
 
 <div class="toast" id="toast" data-page-node-id="fsvEFzEgC2qWreXsVYhTUn">已复制</div>
@@ -1061,6 +1192,7 @@ function pickResult(answers){
   const screenHome = $('#screen-home');
   const screenQuiz = $('#screen-quiz');
   const screenResult = $('#screen-result');
+  const screenHistory = $('#screen-history');
   const qBox = $('#qBox');
   const progFill = $('#progFill');
   const progText = $('#progText');
@@ -1069,13 +1201,114 @@ function pickResult(answers){
 
   const TOTAL = QUIZ.length;
   let idx = 0;
-  let answers = [];
+  let answers = new Array(TOTAL).fill(null);
   let locked = false;
   let resultKey = null;
   let curFit = 0;
   let curPct = { solo:0, jungle:0, mid:0, adc:0, roam:0 };
+  let viewingHistoryId = null;
 
   const pad = n => (n < 10 ? '0' + n : '' + n);
+
+  /* ---------- 本地存储：答题进度 / 历史记录 ---------- */
+  const LS_PROGRESS = 'moba_lane_progress_v1';
+  const LS_HISTORY  = 'moba_lane_history_v1';
+  const MAX_HISTORY = 30;
+
+  function lsRead(key, fallback){
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const v = JSON.parse(raw);
+      return v == null ? fallback : v;
+    } catch (e){ return fallback; }
+  }
+  function lsWrite(key, val){
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e){ return false; }
+  }
+  function lsRemove(key){
+    try { localStorage.removeItem(key); } catch (e){}
+  }
+
+  function answeredCount(){
+    let n = 0;
+    for (let i = 0; i < TOTAL; i++) if (answers[i] !== null) n++;
+    return n;
+  }
+
+  /* 每答一题就写一次，关掉页面也不丢进度 */
+  function saveProgress(){
+    const n = answeredCount();
+    if (n === 0){ lsRemove(LS_PROGRESS); return true; }
+    return lsWrite(LS_PROGRESS, { answers: answers, at: Date.now() });
+  }
+  function clearProgress(){ lsRemove(LS_PROGRESS); }
+
+  function loadProgress(){
+    const p = lsRead(LS_PROGRESS, null);
+    if (!p || !Array.isArray(p.answers)) return null;
+    const arr = new Array(TOTAL).fill(null);
+    let n = 0;
+    for (let i = 0; i < TOTAL; i++){
+      const v = p.answers[i];
+      if (Number.isInteger(v) && v >= 0 && v < QUIZ[i].opts.length){ arr[i] = v; n++; }
+    }
+    if (n === 0) return null;
+    return { answers: arr, answered: n, at: p.at || 0, complete: n === TOTAL };
+  }
+
+  function fitOf(key, pct){
+    const p = pct && typeof pct[key] === 'number' ? pct[key] : 0;
+    return Math.max(60, Math.min(99, Math.round(58 + p * 44)));
+  }
+  function normPct(p){
+    const out = { solo:0, jungle:0, mid:0, adc:0, roam:0 };
+    if (p && typeof p === 'object'){
+      LANES.forEach(k => {
+        const v = Number(p[k]);
+        out[k] = (isFinite(v) && v > 0) ? Math.min(1, v) : 0;
+      });
+    }
+    return out;
+  }
+
+  function loadHistory(){
+    const h = lsRead(LS_HISTORY, []);
+    if (!Array.isArray(h)) return [];
+    return h.filter(r => r && typeof r.key === 'string' && RESULTS[r.key] && typeof r.at === 'number');
+  }
+  function saveHistory(list){
+    if (list.length === 0){ lsRemove(LS_HISTORY); return true; }
+    return lsWrite(LS_HISTORY, list);
+  }
+  function addHistory(key, pct){
+    const list = loadHistory();
+    const rec = {
+      id: 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      key: key,
+      fit: fitOf(key, pct),
+      pct: pct,
+      answers: answers.slice(),
+      at: Date.now()
+    };
+    list.unshift(rec);
+    if (list.length > MAX_HISTORY) list.length = MAX_HISTORY;
+    return saveHistory(list);
+  }
+
+  function fmtTime(ts){
+    const d = new Date(ts);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function fmtAgo(ts){
+    const diff = Math.max(0, Date.now() - ts);
+    if (diff < 60000) return '刚刚';
+    if (diff < 3600000) return Math.floor(diff / 60000) + ' 分钟前';
+    if (diff < 86400000) return Math.floor(diff / 3600000) + ' 小时前';
+    if (diff < 7 * 86400000) return Math.floor(diff / 86400000) + ' 天前';
+    return fmtTime(ts).slice(0, 10);
+  }
 
   /* ---------- 首页分路预览 ---------- */
   (function buildPreview(){
@@ -1091,19 +1324,86 @@ function pickResult(answers){
 
   /* ---------- 屏幕切换 ---------- */
   function show(el){
-    [screenHome, screenQuiz, screenResult].forEach(s => s.classList.remove('active'));
+    [screenHome, screenQuiz, screenResult, screenHistory].forEach(s => s.classList.remove('active'));
     el.classList.add('active');
     window.scrollTo({ top:0, behavior:'smooth' });
   }
 
-  /* ---------- 开始 ---------- */
-  function start(){
+  /* ---------- 首页状态：继续作答 / 历史入口 ---------- */
+  function refreshHome(){
+    const prog = loadProgress();
+    const hist = loadHistory();
+    const startBtn = $('#btnStart');
+    const freshBtn = $('#btnFresh');
+    const meta = $('#resumeMeta');
+    const hisBtn = $('#btnHistory');
+
+    // 清掉上一次"重新开始"的二次确认状态
+    freshArmed = false;
+    clearTimeout(freshTimer);
+    freshBtn.classList.remove('confirming');
+    freshBtn.textContent = '重新开始';
+
+    if (prog){
+      startBtn.textContent = '继续上次作答';
+      startBtn.dataset.resume = '1';
+      freshBtn.hidden = false;
+      meta.hidden = false;
+      meta.innerHTML = '已答 <b>' + prog.answered + ' / ' + TOTAL + '</b> 题 · 上次作答：' + (prog.at ? fmtAgo(prog.at) : '刚刚');
+    } else {
+      startBtn.textContent = '开始测试';
+      delete startBtn.dataset.resume;
+      freshBtn.hidden = true;
+      meta.hidden = true;
+    }
+    hisBtn.textContent = hist.length ? '查看历史记录 · ' + hist.length + ' 条' : '查看历史记录';
+  }
+
+  function goHome(){
+    refreshHome();
+    show(screenHome);
+  }
+
+  /* ---------- 开始（全新） / 继续 ---------- */
+  function startFresh(){
     idx = 0;
-    answers = [];
+    answers = new Array(TOTAL).fill(null);
     locked = false;
     resultKey = null;
+    viewingHistoryId = null;
+    clearProgress();
     show(screenQuiz);
     renderQuestion();
+  }
+
+  function resume(){
+    const prog = loadProgress();
+    if (!prog){ startFresh(); return; }
+    answers = prog.answers;
+    if (prog.complete){ finish(); return; }   // 上次答完最后一题但没来得及出结果
+    // 跳到第一道还没作答的题
+    let first = 0;
+    while (first < TOTAL && answers[first] !== null) first++;
+    idx = Math.min(first, TOTAL - 1);
+    locked = false;
+    resultKey = null;
+    viewingHistoryId = null;
+    show(screenQuiz);
+    renderQuestion();
+    showToast('已回到上次的进度');
+  }
+
+  /* ---------- 退出并保存 ---------- */
+  function quitQuiz(){
+    if (locked) return;
+    const n = answeredCount();
+    if (n > 0){
+      const ok = saveProgress();
+      goHome();
+      showToast(ok ? '进度已保存，下次可以接着答' : '当前浏览器无法保存进度');
+    } else {
+      goHome();
+    }
   }
 
   /* ---------- 渲染题目 ---------- */
@@ -1130,8 +1430,8 @@ function pickResult(answers){
         '</div>' +
       '</div>';
 
-    // 恢复已选项高亮（从上一题返回时）
-    if (answers[idx] !== undefined){
+    // 恢复已选项高亮（从上一题返回 / 继续作答时）
+    if (answers[idx] !== null){
       const picked = qBox.querySelector('.opt[data-i="' + answers[idx] + '"]');
       if (picked) picked.classList.add('picked');
     }
@@ -1154,6 +1454,7 @@ function pickResult(answers){
     if (locked) return;
     locked = true;
     answers[idx] = i;
+    saveProgress();   // 立即落盘：答题途中关掉页面，下次回来还能接着答
 
     const opts = $$('.opt', qBox);
     opts.forEach((b, k) => {
@@ -1193,16 +1494,39 @@ function pickResult(answers){
   /* ---------- 出结果 ---------- */
   function finish(){
     qBox.classList.remove('fading');
-    const { raw, pct } = computePercents(answers);
+    const { pct } = computePercents(answers);
     const key = pickResult(answers);
+    clearProgress();
+    const saved = addHistory(key, pct);   // 自动记入历史记录
+    presentResult(key, pct, null);
+    showToast(saved ? '结果已保存到历史记录' : '当前浏览器无法保存记录');
+  }
+
+  /* 统一的"展示结果"入口：新测完 / 查看历史记录 都走这里 */
+  function presentResult(key, pct, historyId){
     resultKey = key;
-    paintResult(key, raw, pct);
+    viewingHistoryId = historyId || null;
+    pct = normPct(pct);
+    paintResult(key, null, pct);
+    syncResultNav();
     show(screenResult);
     requestAnimationFrame(() => {
       setTimeout(() => {
         $$('.bar-fill').forEach(el => { el.style.width = el.dataset.w + '%'; });
       }, 160);
     });
+  }
+
+  function syncResultNav(){
+    const hist = loadHistory();
+    const inHistory = !!viewingHistoryId;
+    $('#resNav').hidden = !inHistory;
+    $('#btnResHistory').hidden = inHistory;
+    $('#btnResHistory').textContent = hist.length ? '查看历史记录 · ' + hist.length + ' 条' : '查看历史记录';
+    if (inHistory){
+      const rec = hist.find(r => r.id === viewingHistoryId);
+      $('#resNavTag').textContent = rec ? fmtTime(rec.at) : '历史记录';
+    }
   }
 
   function paintResult(key, raw, pct){
@@ -1233,8 +1557,7 @@ function pickResult(answers){
     $('#resComicCap').textContent = comic.cap;
 
     // 契合度：把归一化占比映射到一个好看的区间，保留区分度
-    const p = pct[key];
-    const fit = Math.max(60, Math.min(99, Math.round(58 + p * 44)));
+    const fit = fitOf(key, pct);
     curFit = fit;
     curPct = pct;
     $('#resFitNum').textContent = fit + '%';
@@ -1548,13 +1871,179 @@ function pickResult(answers){
     }
   });
 
+  /* ---------- 历史记录 ---------- */
+  function renderHistory(){
+    const list = loadHistory();
+    const wrap = $('#hisList');
+    const empty = $('#hisEmpty');
+    const clearBtn = $('#btnClearHistory');
+    const sum = $('#hisSummary');
+    const foot = $('#hisFoot');
+
+    resetClearBtn();
+
+    if (!list.length){
+      wrap.innerHTML = '';
+      wrap.hidden = true;
+      empty.hidden = false;
+      sum.hidden = true;
+      clearBtn.hidden = true;
+      foot.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    empty.hidden = true;
+    clearBtn.hidden = false;
+    foot.hidden = false;
+
+    // 顶部汇总：总次数 + 最常抽到的分路 + 分布条
+    const counts = { solo:0, jungle:0, mid:0, adc:0, roam:0 };
+    list.forEach(r => { counts[r.key]++; });
+    const total = list.length;
+    const topKey = LANES.slice().sort((a, b) => counts[b] - counts[a])[0];
+    sum.hidden = false;
+    sum.innerHTML =
+      '<div class="his-sum-top"><span>共完成 <b>' + total + '</b> 次测试' +
+        (total > 1 ? ' · 最常抽到 <b style="color:' + RESULTS[topKey].color + '">' + RESULTS[topKey].name + '</b>' : '') +
+      '</span><em>最近一次 ' + fmtAgo(list[0].at) + '</em></div>' +
+      '<div class="his-dist">' + LANES.map(k => {
+        const c = counts[k];
+        return '<i style="flex-grow:' + c + ';background:' + RESULTS[k].color + ';opacity:' + (c ? 1 : .16) + '" title="' + RESULTS[k].name + ' ×' + c + '"></i>';
+      }).join('') + '</div>' +
+      '<div class="his-dist-legend">' + LANES.map(k =>
+        '<span><i style="background:' + RESULTS[k].color + '"></i>' + RESULTS[k].name + ' ×' + counts[k] + '</span>'
+      ).join('') + '</div>';
+
+    wrap.innerHTML = list.map((r, i) => {
+      const rl = RESULTS[r.key];
+      const fit = (typeof r.fit === 'number' && r.fit > 0) ? r.fit : fitOf(r.key, r.pct);
+      return '<div class="his-item" data-id="' + r.id + '" role="button" tabindex="0" style="--c:' + rl.color + ';--i:' + i + '">' +
+               '<div class="his-emb">' + EMBLEM[r.key] + '</div>' +
+               '<div class="his-main">' +
+                 '<div class="his-title"><b>' + rl.name + '</b><span>· ' + rl.alias + '</span><em>' + fit + '%</em></div>' +
+                 '<div class="his-quote">“' + rl.quote + '”</div>' +
+                 '<div class="his-time">' + fmtTime(r.at) + ' · ' + fmtAgo(r.at) + '</div>' +
+               '</div>' +
+               '<button class="his-del" type="button" title="删除这条记录" aria-label="删除这条记录">×</button>' +
+             '</div>';
+    }).join('');
+  }
+
+  function deleteHistory(id){
+    const list = loadHistory().filter(r => r.id !== id);
+    saveHistory(list);
+    renderHistory();
+    refreshHome();
+    showToast('已删除这条记录');
+  }
+
+  function openHistory(id){
+    const rec = loadHistory().find(r => r.id === id);
+    if (!rec){ renderHistory(); show(screenHistory); return; }
+    presentResult(rec.key, rec.pct, rec.id);
+  }
+
+  let clearArmed = false, clearTimer = null;
+  function resetClearBtn(){
+    clearArmed = false;
+    clearTimeout(clearTimer);
+    const btn = $('#btnClearHistory');
+    if (!btn) return;
+    btn.classList.remove('confirming');
+    btn.textContent = '清空记录';
+  }
+  function onClearClick(){
+    const btn = $('#btnClearHistory');
+    if (!clearArmed){
+      clearArmed = true;
+      btn.classList.add('confirming');
+      btn.textContent = '再点一次确认清空';
+      clearTimer = setTimeout(resetClearBtn, 3200);
+      return;
+    }
+    resetClearBtn();
+    saveHistory([]);
+    renderHistory();
+    refreshHome();
+    showToast('历史记录已清空');
+  }
+
+  let freshArmed = false, freshTimer = null;
+
   /* ---------- 绑定 ---------- */
-  $('#btnStart').addEventListener('click', start);
+  $('#btnStart').addEventListener('click', () => {
+    if ($('#btnStart').dataset.resume === '1') resume();
+    else startFresh();
+  });
+  $('#btnQuit').addEventListener('click', quitQuiz);
+  $('#btnFresh').addEventListener('click', () => {
+    const btn = $('#btnFresh');
+    if (!freshArmed){
+      freshArmed = true;
+      btn.classList.add('confirming');
+      btn.textContent = '再点一次，清空进度';
+      freshTimer = setTimeout(() => {
+        freshArmed = false;
+        btn.classList.remove('confirming');
+        btn.textContent = '重新开始';
+      }, 3200);
+      return;
+    }
+    freshArmed = false;
+    clearTimeout(freshTimer);
+    btn.classList.remove('confirming');
+    btn.textContent = '重新开始';
+    startFresh();
+    showToast('已重新开始');
+  });
+  $('#btnHistory').addEventListener('click', () => {
+    renderHistory();
+    show(screenHistory);
+  });
+  $('#btnHistoryHome').addEventListener('click', goHome);
+  $('#btnHistoryStart').addEventListener('click', startFresh);
+  $('#btnClearHistory').addEventListener('click', onClearClick);
+  $('#btnBackHistory').addEventListener('click', () => {
+    renderHistory();
+    show(screenHistory);
+  });
+  $('#btnResHistory').addEventListener('click', () => {
+    renderHistory();
+    show(screenHistory);
+  });
+  $('#hisList').addEventListener('click', e => {
+    const item = e.target.closest('.his-item');
+    if (!item) return;
+    if (e.target.closest('.his-del')){
+      deleteHistory(item.dataset.id);
+      return;
+    }
+    openHistory(item.dataset.id);
+  });
+  $('#hisList').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const item = e.target.closest('.his-item');
+    if (!item || e.target.closest('.his-del')) return;
+    e.preventDefault();
+    openHistory(item.dataset.id);
+  });
   $('#btnRestart').addEventListener('click', () => {
     $('#resBars').innerHTML = '';
-    start();
+    startFresh();
   });
   $('#btnSave').addEventListener('click', saveShare);
+
+  /* ---------- 初始化 ---------- */
+  (function boot(){
+    const prog = loadProgress();
+    if (prog && prog.complete){
+      // 上次答完了最后一题、还没来得及出结果：直接补出结果并入档
+      answers = prog.answers;
+      finish();
+      return;
+    }
+    refreshHome();
+  })();
 })();
 </script>
 </body>
